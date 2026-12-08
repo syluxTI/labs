@@ -1,0 +1,17 @@
+-- Academia — disciplinas, parte 1 de 2: só o valor novo do enum de escopo.
+--
+-- Sozinho de propósito, pela terceira vez neste produto: `ALTER TYPE ... ADD
+-- VALUE` roda dentro de uma transação, mas o valor criado NÃO pode ser USADO na
+-- mesma — e o Supabase aplica cada arquivo de migração numa transação. Juntar
+-- isto com o CHECK que menciona 'disciplina' daria:
+--
+--   ERROR: unsafe use of new value "disciplina" of enum type avaliacao_scope
+--
+-- A tabela, as colunas e a cadeia de liberação vêm no arquivo seguinte.
+--
+-- Contexto: o conteúdo ganha um nível acima do módulo. Uma DISCIPLINA reúne
+-- módulos, cada módulo reúne aulas, e cada nível fecha com uma prova — a do
+-- módulo libera o módulo seguinte, a da disciplina libera a disciplina
+-- seguinte. Antes disso o bloqueio era só "aula anterior concluída", e a prova
+-- do módulo existia sem barrar nada.
+ALTER TYPE academia.avaliacao_scope ADD VALUE IF NOT EXISTS 'disciplina';

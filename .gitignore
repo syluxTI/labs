@@ -1,0 +1,75 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+coverage
+e2e/videos
+
+1 
+
+# Environment variables (contains API keys)
+.env
+.env.*
+.mcp.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Playwright MCP screenshots
+.playwright-mcp/
+
+# Test screenshots and temp files
+test-screenshots/
+demo-videos/
+temp/
+
+# Supabase CLI temp
+supabase/.temp/
+trilhas-pdfs/
+
+# Claude Code local state
+.claude/
+.agents/
+skills-lock.json
+supabase/functions/.env*
+
+# Reference repos cloned for inspiration (not part of the app)
+/whatsapp-web-ui/
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+
+# Artefatos gerados do glossário (exports xlsx/csv/pdf para revisão)
+glossario-export/
+
+# Artefatos do tsc -b (npm run typecheck)
+*.tsbuildinfo
+
+# Vite timestamp files
+vite.config.ts.timestamp-*.mjs
+video/M1A6_ravell_planejamento_orcamentario_definicao_de_orcamento_V2.mp4
+video/M1A7_ravell_monitoramento de performance_V2.mp4
+video/M1A7_ravell_monitoramento de performance_V2.txt
+docs/core/A-Jornada-CORE-ilustrada.pdf
+
+# acompanhamento do desenvolvimento (painel de progresso: scripts/acompanhar.sh)
+.progresso/

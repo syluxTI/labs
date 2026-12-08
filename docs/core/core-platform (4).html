@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CORE — Plataforma</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{--y:#FFCD01;--yd:rgba(255,205,1,.1);--yb:rgba(255,205,1,.22);--blk:#0D0D0D;--bg:#111;--s1:#181818;--s2:#1F1F1F;--s3:#272727;--b1:#232323;--b2:#2E2E2E;--b3:#3A3A3A;--t1:#F0F0F0;--t2:#A0A0A0;--t3:#5E5E5E;--t4:#3A3A3A;--g:#22C55E;--gd:rgba(34,197,94,.1);--gb:rgba(34,197,94,.22);--r:#EF4444;--rd:rgba(239,68,68,.1);--rb:rgba(239,68,68,.22);--o:#F97316;--od:rgba(249,115,22,.1);--ob:rgba(249,115,22,.22);--bl:#3B82F6;--bld:rgba(59,130,246,.1);--blb:rgba(59,130,246,.22);--sw:224px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--blk);color:var(--t1);display:flex;height:100vh;overflow:hidden;font-size:12.5px;line-height:1.5}
+.sb{width:var(--sw);background:var(--bg);border-right:1px solid var(--b1);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sb-logo{padding:13px 15px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lbox{width:24px;height:24px;background:var(--y);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px;color:#000;flex-shrink:0}
+.ltxt{font-size:13px;font-weight:700}
+.stf{background:var(--s3);color:var(--t3);font-size:8.5px;font-weight:600;padding:2px 5px;border-radius:3px;margin-left:auto}
+.sb-srch{padding:9px 11px;border-bottom:1px solid var(--b1)}
+.srch{display:flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--b1);border-radius:5px;padding:5px 9px;cursor:pointer;color:var(--t3);font-size:11.5px}
+.srch kbd{margin-left:auto;background:var(--s3);color:var(--t4);font-size:9.5px;padding:1px 4px;border-radius:3px;font-family:inherit}
+.sb-sec{padding:4px 0}
+.sb-lbl{padding:8px 13px 3px;font-size:9px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.8px}
+.nav{display:flex;align-items:center;gap:7px;padding:6px 11px;cursor:pointer;color:var(--t3);font-size:11.5px;border-left:2px solid transparent;transition:all .12s;user-select:none}
+.nav:hover{background:var(--s2);color:var(--t2)}
+.nav.on{background:var(--yd);color:var(--y);border-left-color:var(--y);font-weight:500}
+.nav svg{width:13px;height:13px;flex-shrink:0;opacity:.55}
+.nav.on svg,.nav:hover svg{opacity:.9}
+.nav-sub{display:flex;align-items:center;gap:5px;padding:4px 11px 4px 30px;cursor:pointer;color:var(--t4);font-size:11px;transition:all .12s}
+.nav-sub:hover{color:var(--t2)}.nav-sub.on{color:var(--y)}
+.sb-ft{padding:10px 13px;border-top:1px solid var(--b1);margin-top:auto;flex-shrink:0}
+.sb-ft-l{font-size:9px;text-transform:uppercase;color:var(--t4);letter-spacing:.6px;margin-bottom:2px}
+.sb-ft-v{font-size:11px;color:var(--y);font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:44px;border-bottom:1px solid var(--b1);background:var(--bg);flex-shrink:0}
+.tb-cl{font-size:13.5px;font-weight:600}
+.tb-cs{font-size:10.5px;color:var(--t3)}
+.tb-r{display:flex;align-items:center;gap:5px}
+.tab{padding:3px 9px;border-radius:4px;font-size:11px;cursor:pointer;color:var(--t3);transition:all .12s}
+.tab:hover{background:var(--s2);color:var(--t2)}.tab.on{background:var(--s3);color:var(--t1);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:4px;font-size:9.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;border:1px solid;white-space:nowrap}
+.cy{background:var(--yd);color:var(--y);border-color:var(--yb)}.cg{background:var(--gd);color:var(--g);border-color:var(--gb)}
+.cr{background:var(--rd);color:var(--r);border-color:var(--rb)}.co{background:var(--od);color:var(--o);border-color:var(--ob)}
+.cb{background:var(--bld);color:var(--bl);border-color:var(--blb)}.cn{background:var(--s2);color:var(--t3);border-color:var(--b2)}
+.pg{display:none;flex:1;overflow-y:auto;flex-direction:column}.pg.on{display:flex}
+.ph{padding:16px 22px;border-bottom:1px solid var(--b1);background:var(--bg);flex-shrink:0}
+.ph-t{font-size:16px;font-weight:700;margin-bottom:2px}.ph-s{font-size:11px;color:var(--t3)}
+.body{padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+.st{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);padding-bottom:8px;border-bottom:1px solid var(--b1);margin-bottom:12px}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:16px}
+.row{display:flex;align-items:center;gap:8px}.row-b{display:flex;align-items:center;justify-content:space-between}
+.lbl{font-size:9.5px;color:var(--t3);font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.bt{background:var(--y);color:#000;border:none;padding:7px 14px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.bt:hover{opacity:.85}
+.btg{background:transparent;color:var(--y);border:1px solid var(--yb);padding:7px 14px;border-radius:5px;font-size:11.5px;font-weight:500;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.btg:hover{background:var(--yd)}
+.bts{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:5px 10px;font-size:11px;color:var(--t2);cursor:pointer;font-family:inherit}
+.bts:hover{border-color:var(--yb);color:var(--y)}
+.btrack{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.bfill{height:100%;border-radius:inherit}
+.by{background:var(--y)}.bg2{background:var(--g)}.br2{background:var(--r)}.bbl{background:var(--bl)}
+.wk{display:flex;gap:2px;margin-top:8px}.ws{height:3px;flex:1;border-radius:1px;background:var(--s3)}
+.ws.d{background:var(--y)}.ws.n{background:rgba(255,205,1,.35)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.pls::before{content:'';display:inline-block;width:5px;height:5px;background:var(--y);border-radius:50%;margin-right:5px;animation:pl 2s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+.dbanner{background:linear-gradient(135deg,#191600,#1B1900,#131100);border-bottom:1px solid rgba(255,205,1,.14);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dbtitle{font-size:19px;font-weight:700}.dbtitle span{color:var(--y)}
+.dpillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);border-top:1px solid var(--b1);flex-shrink:0}
+.dpillar{background:var(--bg);padding:12px 22px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);flex:1}
+.dcell{background:var(--bg);padding:16px 22px}
+.dcell-t{font-size:12px;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.dcell-s{font-size:10px;color:var(--t3);margin-bottom:12px}
+.aok{display:flex;align-items:center;gap:5px;color:var(--g);font-size:11.5px}
+.phi{display:flex;border:1px solid var(--b1);border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color .12s;margin-bottom:2px}
+.phi:hover{border-color:var(--b3)}
+.phi-n{width:36px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--t4);border-right:1px solid var(--b1);flex-shrink:0}
+.phi-i{flex:1;padding:10px 14px;background:var(--s1)}.phi-name{font-size:12.5px;font-weight:600;margin-bottom:1px}.phi-desc{font-size:10.5px;color:var(--t3)}
+.phi-d{padding:10px 12px;background:var(--s1);font-size:10.5px;color:var(--t3);border-left:1px solid var(--b1);min-width:200px}
+.phi-d strong{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--t4);margin-bottom:3px;font-weight:600}
+.phi-s{padding:10px 12px;background:var(--s1);display:flex;align-items:center;border-left:1px solid var(--b1)}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--t2);margin-bottom:5px}
+.ck{width:15px;height:15px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.ck-g{background:var(--gd);border:1px solid var(--gb);color:var(--g)}.ck-o{background:var(--od);border:1px solid var(--ob);color:var(--o)}.ck-n{background:var(--s3);border:1px solid var(--b2);color:var(--t4)}
+.mtx{width:100%;border-collapse:collapse;font-size:11px}
+.mtx th{padding:7px 10px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);border-bottom:1px solid var(--b1);font-weight:600;background:var(--s2)}
+.mtx td{padding:8px 10px;border-bottom:1px solid var(--b1);color:var(--t2);vertical-align:top;line-height:1.45}
+.mtx tr:last-child td{border-bottom:none}
+.td-ok{color:var(--g)}.td-gap{color:var(--r)}.td-par{color:var(--o)}
+.p5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pc{background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:12px}
+.pc.psd{opacity:.4;border-style:dashed}.pc.pval{border-color:rgba(255,205,1,.18)}
+.pn{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);font-weight:600;margin-bottom:6px}
+.ps{font-size:24px;font-weight:700;line-height:1;margin-bottom:8px}
+.pr{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;margin-bottom:3px}
+.pr-n{color:var(--t3)}.pr-v{color:var(--y);font-weight:500}
+.ftbl{border:1px solid var(--b1);border-radius:6px;overflow:hidden}
+.ftr{display:grid;grid-template-columns:1fr auto;padding:8px 13px;border-bottom:1px solid var(--b1);align-items:center;font-size:11.5px}
+.ftr:last-child{border-bottom:none}.ftr.fth{background:var(--s2);font-size:9px;text-transform:uppercase;color:var(--t3);font-weight:600}
+.fc{color:var(--g);font-size:14px}
+.ig4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic{background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:14px}
+.in{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);font-weight:600;margin-bottom:4px}
+.inum{font-size:22px;font-weight:700;line-height:1}.icr{color:var(--r)}.ica{color:var(--o)}
+.ibr{display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:3px}
+.ibl{color:var(--t3);width:80px;flex-shrink:0}.ibv{color:var(--t2);font-weight:500;width:16px;text-align:right}
+.vpills{display:flex;gap:6px;flex-wrap:wrap}
+.vp{flex:1;min-width:90px;background:var(--s2);border:1px solid var(--b1);border-radius:6px;padding:10px;text-align:center}
+.vp-l{font-size:9.5px;color:var(--t3);margin-bottom:3px}.vp-v{font-size:18px;font-weight:700;color:var(--y)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pilbox{background:rgba(255,205,1,.06);border:1px solid rgba(255,205,1,.18);border-radius:7px;padding:14px 18px}
+.pilbox-o{background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.18)}
+.pb-l{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--y);font-weight:600;margin-bottom:3px}
+.pb-l2{color:var(--o)}
+.tree-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center}
+.tree-card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:14px}
+.tree-arr{font-size:20px;color:var(--t4);text-align:center;padding:0 8px}
+.bp-canvas{background:var(--s1);border:1px solid var(--b1);border-radius:10px;overflow:hidden}
+.bp-h{padding:12px 18px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;background:var(--s2)}
+.bp-body{padding:18px;display:flex;flex-direction:column;gap:12px}
+.bp-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bp-node{background:var(--bg);border:1px solid var(--b2);border-radius:7px;padding:12px}
+.bp-ntitle{font-size:11px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.bp-item{font-size:10.5px;color:var(--t2);display:flex;align-items:flex-start;gap:5px;margin-bottom:2px;line-height:1.45}
+.bp-item::before{content:'·';color:var(--y);flex-shrink:0}
+.bp-conn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.bp-dot{width:6px;height:6px;border-radius:50%;background:var(--y)}.bp-line{width:1px;height:18px;background:var(--b3)}
+.bp-mid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:start}
+.bp-arr{display:flex;align-items:center;justify-content:center;color:var(--t4);font-size:14px;padding-top:14px}
+.flow-row{display:flex;align-items:center;gap:0}
+.flow-step{flex:1;background:var(--bg);border:1px solid var(--b2);border-radius:6px;padding:9px 10px;text-align:center}
+.flow-sn{font-size:9px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.flow-sv{font-size:11.5px;font-weight:600;color:var(--t1)}.flow-a{padding:0 5px;color:var(--t4);font-size:12px;flex-shrink:0}
+.okr-card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.okr-h{padding:11px 14px;background:var(--s2);border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center}
+.okr-obj{font-size:12px;font-weight:600}.okr-b{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.kr{display:flex;align-items:flex-start;gap:8px;font-size:11.5px}
+.kr-n{color:var(--y);font-weight:600;font-size:10px;width:22px;flex-shrink:0;padding-top:2px}
+.kr-d{color:var(--t2);flex:1;line-height:1.5}.kr-v{color:var(--t3);font-size:10.5px;white-space:nowrap}
+.ktbl,.rtbl{width:100%;border-collapse:collapse;font-size:11px}
+.ktbl th,.rtbl th{padding:7px 11px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);border-bottom:1px solid var(--b1);font-weight:600;background:var(--s2)}
+.ktbl td,.rtbl td{padding:8px 11px;border-bottom:1px solid var(--b1);color:var(--t2)}
+.ktbl tr:last-child td,.rtbl tr:last-child td{border-bottom:none}
+.kn{color:var(--t1);font-weight:500}
+.rR{color:var(--r);font-weight:700}.rA{color:var(--o);font-weight:700}.rC{color:var(--bl);font-weight:700}.rI{color:var(--t3)}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.kc{background:var(--s1);border:1px solid var(--b1);border-radius:7px;overflow:hidden}
+.kch{padding:9px 11px;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center}
+.kct{font-size:10.5px;font-weight:600;color:var(--t2)}.kcc{background:var(--s3);color:var(--t3);font-size:9.5px;font-weight:600;padding:1px 5px;border-radius:3px}
+.kcb{padding:7px;display:flex;flex-direction:column;gap:5px;min-height:100px}
+.kcard{background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:9px}
+.kcard-t{font-size:11px;font-weight:500;margin-bottom:4px;color:var(--t1)}.kcard-m{font-size:9.5px;color:var(--t3);display:flex;gap:7px}
+.kempty{padding:10px;text-align:center;color:var(--t4);font-size:10.5px;font-style:italic}
+.tl-r{display:flex;align-items:center;gap:10px;font-size:11.5px;padding:8px 0;border-bottom:1px solid var(--b1)}
+.tl-r:last-child{border-bottom:none}.tl-w{width:58px;flex-shrink:0;font-size:10px;color:var(--t3);font-weight:600}
+.tl-info{flex:1;color:var(--t2);line-height:1.5}
+.kpi-dash{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kd{background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:13px}
+.kd-n{font-size:10px;color:var(--t3);margin-bottom:3px;font-weight:500}
+.kd-v{font-size:20px;font-weight:700;line-height:1;margin-bottom:3px}
+.kd-m{font-size:10px;color:var(--t3);display:flex;align-items:center;justify-content:space-between}
+.spark{display:flex;align-items:flex-end;gap:1.5px;height:24px;margin-top:6px}
+.sb2{flex:1;border-radius:1px;opacity:.65}
+.reus{display:flex;flex-direction:column;gap:6px}
+.reu{display:flex;gap:10px;padding:10px 13px;background:var(--s1);border:1px solid var(--b1);border-radius:7px;align-items:flex-start}
+.reu-dt{font-size:10px;color:var(--t3);width:58px;flex-shrink:0;padding-top:2px}
+.reu-t{font-size:12px;font-weight:500;margin-bottom:2px}.reu-m{font-size:10.5px;color:var(--t3);line-height:1.5}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bac{background:var(--s1);border:1px solid var(--b1);border-radius:7px;overflow:hidden}
+.bah{padding:9px 14px;border-bottom:1px solid var(--b1);font-size:11px;font-weight:600}
+.bab{padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.bar2{display:flex;justify-content:space-between;font-size:11.5px}
+.bvb{color:var(--r)}.bva{color:var(--g)}
+.evl{display:flex;flex-direction:column;gap:8px}
+.ev-r{display:flex;align-items:center;gap:10px;font-size:11.5px}
+.ev-l{color:var(--t3);width:130px;flex-shrink:0}
+.ev-bars{flex:1;position:relative;height:7px}
+.ev-bg{position:absolute;top:0;left:0;right:0;height:7px;background:var(--s3);border-radius:4px}
+.ev-b{position:absolute;top:0;left:0;height:7px;background:var(--r);border-radius:4px;opacity:.55}
+.ev-a{position:absolute;top:0;left:0;height:7px;background:var(--g);border-radius:4px}
+.ev-v{width:80px;text-align:right;color:var(--t2);font-size:11px}
+.perdas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.perda-card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:14px}
+.perda-icon{font-size:20px;margin-bottom:8px}.perda-t{font-size:12px;font-weight:600;margin-bottom:4px}
+.perda-val{font-size:22px;font-weight:700;color:var(--r);margin-bottom:4px}.perda-d{font-size:11px;color:var(--t3);line-height:1.55}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:16px;cursor:pointer;transition:border-color .12s}
+.pcard:hover{border-color:var(--b3)}
+.pct{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pic{width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pcn{font-size:13px;font-weight:600}.pcd{font-size:11.5px;color:var(--t3);margin-bottom:10px;line-height:1.55}
+.pcfi{font-size:10.5px;color:var(--t2);display:flex;align-items:flex-start;gap:5px;margin-bottom:3px;line-height:1.45}
+.pcfi::before{content:'·';color:var(--y)}
+</style>
+</head>
+<body>
+<aside class="sb">
+  <div class="sb-logo"><div class="lbox">C</div><span class="ltxt">CORE</span><span class="stf">Staff</span></div>
+  <div class="sb-srch"><div class="srch">🔍 <span>Buscar cliente…</span><kbd>⌘K</kbd></div></div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Palomares Advogados</div>
+    <div class="nav on" onclick="go('dash')"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="0" width="5.5" height="5.5" rx="1"/><rect x="7.5" y="0" width="5.5" height="5.5" rx="1"/><rect x="0" y="7.5" width="5.5" height="5.5" rx="1"/><rect x="7.5" y="7.5" width="5.5" height="5.5" rx="1"/></svg>Dashboard</div>
+    <div class="nav" onclick="go('mapa')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 11V3l4-2 4 2 4-2v8l-4 2-4-2-4 2z"/><line x1="5" y1="1" x2="5" y2="11"/><line x1="9" y1="3" x2="9" y2="13"/></svg>Mapa do CORE</div>
+    <div class="nav" onclick="go('imersao')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="5" r="2.5"/><path d="M1 13c0-3 2.7-4.5 6-4.5S13 10 13 13"/></svg>Imersão</div>
+    <div class="nav" onclick="go('diag')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="6"/><path d="M4 7h2l1.5-3 2 6 1.5-3H11" stroke-linecap="round" stroke-linejoin="round"/></svg>Diagnóstico</div>
+    <div class="nav" onclick="go('prio')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 1l2 4h4l-3 2 1 4-4-2-4 2 1-4-3-2h4z" stroke-linejoin="round"/></svg>Priorização</div>
+    <div class="nav" onclick="go('arq')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="12" height="3.5" rx="1"/><rect x="1" y="6.5" width="5.5" height="6.5" rx="1"/><rect x="7.5" y="6.5" width="5.5" height="6.5" rx="1"/></svg>Arquitetura</div>
+    <div class="nav-sub" onclick="go('blueprint')">⬡ Blueprint</div>
+    <div class="nav-sub" onclick="go('okr')">◎ OKRs + KPIs</div>
+    <div class="nav-sub" onclick="go('raci')">⊞ Matriz RACI</div>
+    <div class="nav" onclick="go('exec')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 4h10M2 7h7M2 10h9" stroke-linecap="round"/></svg>Execução Guiada</div>
+    <div class="nav" onclick="go('ctrl')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 10L4 6l3 3 3-5 3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>Controle</div>
+    <div class="nav" onclick="go('consol')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L5 10 1 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Consolidação</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Entregáveis</div>
+    <div class="nav" onclick="go('perfil')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 11h10M2 7h7M2 3h10" stroke-linecap="round"/></svg>Perfil Ideal</div>
+    <div class="nav" onclick="go('perdas')"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12L7 4l5 8H2z"/><line x1="7" y1="7" x2="7" y2="10" stroke-linecap="round"/></svg>Mapa de Perdas</div>
+  </div>
+  <div class="sb-ft"><div class="sb-ft-l">Em andamento</div><div class="sb-ft-v">Fase 2 — Imersão</div></div>
+</aside>
+<div class="main">
+<div class="tbar">
+  <div><div class="tb-cl">Palomares Advogados</div><div class="tb-cs">Dono: Caroline Palomares · Ciclo 1 · Semana 4 de 16</div></div>
+  <div class="tb-r">
+    <div class="tab on" onclick="go('dash')">Dashboard</div>
+    <div class="tab" onclick="go('imersao')">Imersão</div>
+    <div class="tab" onclick="go('arq')">Arquitetura</div>
+    <div class="tab" onclick="go('ctrl')">Controle</div>
+    <div class="tab" onclick="go('consol')">Consolidação</div>
+    <div class="chip cn">onboarding</div>
+    <div class="chip cy">Maturidade — definição</div>
+  </div>
+</div>
+<div class="pg on" id="pg-dash">
+  <div class="dbanner">
+    <div>
+      <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--y);font-weight:600;margin-bottom:4px" class="pls">Ciclo em andamento</div>
+      <div class="dbtitle">Palomares Advogados · <span>Semana 4 de 16</span></div>
+      <div style="font-size:10.5px;color:var(--t3);margin-top:2px">Iniciado 15 jun · término previsto 05 out · Fase 2 — Imersão</div>
+      <div class="wk" style="width:280px"><div class="ws d"></div><div class="ws d"></div><div class="ws d"></div><div class="ws n"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div><div class="ws"></div></div>
+    </div>
+    <div style="text-align:right">
+      <div class="lbl">Execução do plano</div>
+      <div style="font-size:28px;font-weight:700;color:var(--t4)">0<span style="font-size:15px">%</span></div>
+      <div class="btrack" style="width:160px;margin:6px 0 3px auto"><div class="bfill by" style="width:0%"></div></div>
+      <div style="font-size:10px;color:var(--t3)">0/0 tarefas concluídas</div>
+    </div>
+  </div>
+  <div class="dpillars">
+    <div class="dpillar"><div class="lbl">Pilar principal</div><div style="font-size:12px;color:var(--t3);font-style:italic">Não definido — aguardando Priorização</div></div>
+    <div class="dpillar"><div class="lbl">Pilar secundário</div><div style="font-size:12px;color:var(--t3);font-style:italic">Sem pilar secundário neste ciclo</div></div>
+  </div>
+  <div class="dgrid">
+    <div class="dcell"><div class="dcell-t">📈 KPIs principais</div><div class="dcell-s">Ativados após Arquitetura</div><div style="border:1px dashed var(--b2);border-radius:6px;padding:20px;text-align:center;color:var(--t3);font-size:11.5px;line-height:1.8">KPIs definidos na Arquitetura<br><span style="font-size:10.5px">Diagnóstico → Priorização → Arquitetura → <strong style="color:var(--y)">KPIs ativos</strong></span></div></div>
+    <div class="dcell"><div class="dcell-t" style="justify-content:space-between;display:flex"><span>📅 Tarefas</span><span style="font-size:10.5px;color:var(--y);cursor:pointer" onclick="go('exec')">Kanban →</span></div><div class="dcell-s">Execução inicia após Arquitetura</div><div style="color:var(--t3);font-size:11.5px">Nenhuma tarefa programada.</div></div>
+    <div class="dcell"><div class="dcell-t">⚠️ Alertas</div><div class="dcell-s">Atrasos, bloqueios e desvios</div><div class="aok"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#22C55E" stroke-width="1.3"/><path d="M3.5 6.5l2 2 4-4" stroke="#22C55E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nada para resolver agora.</div></div>
+    <div class="dcell"><div class="dcell-t">📄 Atas</div><div class="dcell-s">Disponíveis após aprovação BRL</div><div style="color:var(--t3);font-size:11.5px">Nenhuma ata registrada.</div></div>
+    <div class="dcell" style="grid-column:1/-1"><div class="dcell-t">🗺️ Jornada — onde estamos</div><div class="dcell-s">9 fases do Ciclo 1</div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px"><span class="chip cn">Fase 0 · Pré-venda ✓</span><span class="chip cg">Fase 1 · Onboarding ✓</span><span class="chip cy" style="cursor:pointer" onclick="go('imersao')">Fase 2 · Imersão ●</span><span class="chip cn" style="cursor:pointer" onclick="go('diag')">Fase 3 · Diagnóstico</span><span class="chip cn" style="cursor:pointer" onclick="go('prio')">Fase 4 · Priorização</span><span class="chip cn" style="cursor:pointer" onclick="go('arq')">Fase 5 · Arquitetura</span><span class="chip cn" style="cursor:pointer" onclick="go('exec')">Fase 6 · Execução</span><span class="chip cn" style="cursor:pointer" onclick="go('ctrl')">Fase 7 · Controle</span><span class="chip cn" style="cursor:pointer" onclick="go('consol')">Fase 8 · Consolidação</span></div></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-mapa">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Mapa do CORE</div><div class="ph-s">Jornada completa — do primeiro contato ao fim do Ciclo 1</div></div></div></div>
+  <div class="body">
+    <div style="background:rgba(255,205,1,.06);border:1px solid rgba(255,205,1,.18);border-radius:6px;padding:9px 13px;font-size:11.5px;color:var(--y)">⚡ Pilar não definido — aguardando Priorização para ativar Arquitetura</div>
+    <div style="display:flex;gap:18px"><div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:6px;height:6px;border-radius:50%;background:var(--t4);display:inline-block"></span><span>Não iniciado</span></div><div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:6px;height:6px;border-radius:50%;background:var(--y);display:inline-block"></span><span>Em andamento</span></div><div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:6px;height:6px;border-radius:50%;background:var(--g);display:inline-block"></span><span>Concluído</span></div></div>
+    <div>
+      <div class="phi" onclick="go('dash')"><div class="phi-n">0</div><div class="phi-i"><div class="phi-name">Pré-venda</div><div class="phi-desc">Diagnóstico comercial · Apresentação do CORE · Fechamento · Briefing ao CS</div></div><div class="phi-d"><strong>Entregáveis</strong>Proposta aceita · Briefing ao CS sem lacunas</div><div class="phi-s"><span class="chip cg">Concluído</span></div></div>
+      <div class="phi" onclick="go('dash')"><div class="phi-n">1</div><div class="phi-i"><div class="phi-name">Onboarding</div><div class="phi-desc">Alinhamento de expectativas · O que o CORE faz e não faz · Regras do ciclo</div></div><div class="phi-d"><strong>Entregáveis</strong>Cliente com clareza de papel e regras</div><div class="phi-s"><span class="chip cg">Concluído</span></div></div>
+      <div class="phi" onclick="go('imersao')"><div class="phi-n">2</div><div class="phi-i"><div class="phi-name">Imersão</div><div class="phi-desc">Entrevistas dono + líderes · Coleta de KPIs · Matriz de Coerência · Matriz de Validação</div></div><div class="phi-d"><strong>Entregáveis</strong>Diagnóstico inicial · Hipóteses de gargalo documentadas</div><div class="phi-s"><span class="chip cy">Em andamento</span></div></div>
+      <div class="phi" onclick="go('diag')"><div class="phi-n">3</div><div class="phi-i"><div class="phi-name">Diagnóstico</div><div class="phi-desc">Score de maturidade · Cruzamento dono vs líder vs dados · Mapa de perdas · Causa raiz</div></div><div class="phi-d"><strong>Entregáveis</strong>Score de maturidade · Diagnóstico estrutural · Mapa de perdas</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+      <div class="phi" onclick="go('prio')"><div class="phi-n">4</div><div class="phi-i"><div class="phi-name">Priorização</div><div class="phi-desc">Matriz de impacto · Filtro de viabilidade · Definição de 1 ou 2 pilares · Alinhamento</div></div><div class="phi-d"><strong>Entregáveis</strong>Mapa de decisão · Pilares definidos · Árvore de problema</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+      <div class="phi" onclick="go('arq')"><div class="phi-n">5</div><div class="phi-i"><div class="phi-name">Arquitetura</div><div class="phi-desc">Blueprint da área · OKRs + KRs · KPIs com meta · Matriz RACI · Playbook</div></div><div class="phi-d"><strong>Entregáveis</strong>Blueprint · OKR · KPIs · RACI · Playbook</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+      <div class="phi" onclick="go('exec')"><div class="phi-n">6</div><div class="phi-i"><div class="phi-name">Execução Guiada</div><div class="phi-desc">Plano 16 semanas · Ensino de aplicação · Checklists · Acompanhamento quinzenal</div></div><div class="phi-d"><strong>Entregáveis</strong>Plano · Checklists · Templates · Guia de implementação</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+      <div class="phi" onclick="go('ctrl')"><div class="phi-n">7</div><div class="phi-i"><div class="phi-name">Controle</div><div class="phi-desc">Dashboard de KPIs · Reuniões quinzenais · Relatório de evolução · Correção de desvios</div></div><div class="phi-d"><strong>Entregáveis</strong>Dashboard · Relatórios de evolução por reunião</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+      <div class="phi" onclick="go('consol')"><div class="phi-n">8</div><div class="phi-i"><div class="phi-name">Consolidação</div><div class="phi-desc">Relatório final antes vs depois · Score de evolução · Nova leitura · Plano Ciclo 2</div></div><div class="phi-d"><strong>Entregáveis</strong>Relatório final · Score de evolução · Plano próximos passos</div><div class="phi-s"><span class="chip cn">Aguardando</span></div></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="bts" onclick="go('imersao')">📋 Imersão</button><button class="bts" onclick="go('diag')">🔍 Diagnóstico</button><button class="bts" onclick="go('prio')">🎯 Priorização</button><button class="bts" onclick="go('blueprint')">🏗️ Blueprint</button><button class="bts" onclick="go('exec')">⚡ Execução</button><button class="bts" onclick="go('perdas')">📉 Perdas</button></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-imersao">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 2 — Imersão</div><div class="ph-s">Semanas 1–2 · CS conduz · Obrigatório: Dono/Sócio + Equipe</div></div><div class="row" style="gap:7px"><span class="chip cy">Em andamento</span><button class="bt" onclick="go('diag')">Gerar Diagnóstico →</button></div></div></div>
+  <div class="body">
+    <div class="igrid">
+      <div class="card"><div class="st">Checklist de Maturidade — Dono</div>
+        <div class="chk"><div class="ck ck-g">✓</div><span>Crescimento e Direção — concluído</span></div>
+        <div class="chk"><div class="ck ck-g">✓</div><span>Receita — concluído</span></div>
+        <div class="chk"><div class="ck ck-g">✓</div><span>Financeiro — concluído</span></div>
+        <div class="chk"><div class="ck ck-o">!</div><span>Operação — respondido parcialmente</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Pessoas — pendente</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Gestão — pendente</span></div>
+      </div>
+      <div class="card"><div class="st">Entrevista com Líderes</div>
+        <div class="chk"><div class="ck ck-g">✓</div><span>Receita / Comercial / Marketing</span></div>
+        <div class="chk"><div class="ck ck-g">✓</div><span>Financeiro</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Operação — pendente</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Gestão — pendente</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Pessoas — pendente</span></div>
+        <div class="chk"><div class="ck ck-n"></div><span>Execução — pendente</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="st">Matriz de Coerência — O que o dono diz vs. o que os dados mostram</div>
+      <table class="mtx">
+        <thead><tr><th>Área</th><th>Dono disse</th><th>Dados mostram</th><th>Coerente?</th><th>Risco identificado</th></tr></thead>
+        <tbody>
+          <tr><td>Receita</td><td>"Faturamento crescendo"</td><td>Variação de ±40% ao mês, sem previsibilidade</td><td class="td-gap">❌ Divergente</td><td>Confunde volume pontual com crescimento estrutural</td></tr>
+          <tr><td>Operação</td><td>"Processos bem definidos"</td><td>Retrabalho recorrente, nenhum POP documentado</td><td class="td-gap">❌ Divergente</td><td>Operação sustentada por memória individual, não por sistema</td></tr>
+          <tr><td>Financeiro</td><td>"Margens boas"</td><td>Margem bruta abaixo de 18%, precificação sem método</td><td class="td-gap">❌ Divergente</td><td>Dono não distingue receita de lucro real</td></tr>
+          <tr><td>Pessoas</td><td>"Time engajado"</td><td>Rotatividade alta, 2 saídas key nos últimos 6 meses</td><td class="td-par">⚠️ Parcial</td><td>Engajamento percebido não reflete retenção real</td></tr>
+          <tr><td>Gestão</td><td>"Tenho controle"</td><td>Zero KPIs formais, sem ritmo de revisão</td><td class="td-gap">❌ Divergente</td><td>Gestão por intuição — decisões sem base em dado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card"><div class="st">Matriz de Validação — Dono vs Líder vs Dados vs Realidade</div>
+      <table class="mtx">
+        <thead><tr><th>Área</th><th>Dono</th><th>Líder</th><th>Dados</th><th>Realidade consolidada</th><th>Classificação</th></tr></thead>
+        <tbody>
+          <tr><td>Operação</td><td>"Funciona bem"</td><td>"Muito retrabalho, prazo sempre estourado"</td><td>Eficiência abaixo de 60%</td><td>Gargalo estrutural crítico — entrega não tem padrão replicável</td><td class="td-gap">Problema real</td></tr>
+          <tr><td>Pessoas</td><td>"Time ok, questão é motivação"</td><td>"Falta clareza de função"</td><td>Alta rotatividade, 2 saídas em 3 meses</td><td>Problema de sistema, não de pessoa — falta estrutura de responsabilidade</td><td class="td-gap">Problema real</td></tr>
+          <tr><td>Gestão</td><td>"Tenho controle"</td><td>"Sem rotina, reuniões sem pauta"</td><td>Zero KPIs, nenhum dashboard</td><td>Gestão inexistente — decisões por percepção, não por dado</td><td class="td-gap">Problema real</td></tr>
+          <tr><td>Financeiro</td><td>"Margens boas"</td><td>"Não tenho acesso a relatório"</td><td>Margem 17,8%, meta do setor 28%+</td><td>Precificação não cobre custo real — controle financeiro precário</td><td class="td-par">Risco alto</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-diag">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 3 — Diagnóstico Estrutural</div><div class="ph-s">Score 0–5 por subcritério · Receita pausado neste ciclo</div></div><div class="row" style="gap:7px"><div style="background:var(--y);color:#000;padding:5px 13px;border-radius:5px;font-size:12px;font-weight:700">Índice CORE 2.20</div><div class="chip cr">Instável</div><button class="bt" onclick="go('prio')">Priorização →</button></div></div></div>
+  <div style="padding:8px 22px;background:var(--rd);border-bottom:1px solid var(--rb);font-size:11px;color:#f87171;flex-shrink:0">⚠️ Receita pausado — Índice = média de Operação + Pessoas + Gestão ÷3. Financeiro é validador transversal.</div>
+  <div class="body">
+    <div><div class="st">§A3 — Score de Maturidade por Pilar (0–5)</div>
+      <div class="p5">
+        <div class="pc psd"><div class="pn">Receita <span style="color:var(--r);font-size:8px">pausado</span></div><div class="ps" style="color:var(--t4)">—</div><div class="pr"><span class="pr-n">Previsibilidade</span><span class="pr-v" style="color:var(--t4)">—</span></div><div class="pr"><span class="pr-n">Conversão</span><span class="pr-v" style="color:var(--t4)">—</span></div><div class="pr"><span class="pr-n">Canal</span><span class="pr-v" style="color:var(--t4)">—</span></div><div class="pr"><span class="pr-n">Ticket</span><span class="pr-v" style="color:var(--t4)">—</span></div><div class="pr"><span class="pr-n">Expansão</span><span class="pr-v" style="color:var(--t4)">—</span></div></div>
+        <div class="pc"><div class="pn">Operação</div><div class="ps">2.2</div><div class="pr"><span class="pr-n">Padronização</span><span class="pr-v">2.8</span></div><div class="pr"><span class="pr-n">Eficiência</span><span class="pr-v">2.0</span></div><div class="pr"><span class="pr-n">Qualidade</span><span class="pr-v">2.0</span></div><div class="pr"><span class="pr-n">Capacidade</span><span class="pr-v">2.5</span></div><div class="pr"><span class="pr-n">Gargalos</span><span class="pr-v">2.6</span></div></div>
+        <div class="pc"><div class="pn">Pessoas</div><div class="ps">2.2</div><div class="pr"><span class="pr-n">Liderança</span><span class="pr-v">2.0</span></div><div class="pr"><span class="pr-n">Clareza</span><span class="pr-v">2.0</span></div><div class="pr"><span class="pr-n">Cultura</span><span class="pr-v">2.8</span></div><div class="pr"><span class="pr-n">Produtividade</span><span class="pr-v">2.0</span></div><div class="pr"><span class="pr-n">Retenção</span><span class="pr-v">2.3</span></div></div>
+        <div class="pc"><div class="pn">Gestão</div><div class="ps">2.2</div><div class="pr"><span class="pr-n">KPIs</span><span class="pr-v">2.3</span></div><div class="pr"><span class="pr-n">Rotina</span><span class="pr-v">2.5</span></div><div class="pr"><span class="pr-n">Decisão</span><span class="pr-v">2.8</span></div><div class="pr"><span class="pr-n">Accountability</span><span class="pr-v">2.2</span></div><div class="pr"><span class="pr-n">Estratégia</span><span class="pr-v">2.3</span></div></div>
+        <div class="pc pval"><div class="pn" style="color:var(--y)">Financeiro <span style="color:var(--t3);font-size:8px">validador</span></div><div class="ps" style="color:var(--y)">2.4</div><div class="pr"><span class="pr-n">Margem</span><span class="pr-v">1.8</span></div><div class="pr"><span class="pr-n">Caixa</span><span class="pr-v">2.3</span></div><div class="pr"><span class="pr-n">Precificação</span><span class="pr-v">1.5</span></div><div class="pr"><span class="pr-n">Separação</span><span class="pr-v">3.3</span></div><div class="pr"><span class="pr-n">Leitura</span><span class="pr-v">2.3</span></div></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><div class="st">§A4 — Filtro Financeiro</div>
+        <div class="ftbl">
+          <div class="ftr fth"><div>Pilar</div><div>Qualificado?</div></div>
+          <div class="ftr"><div>Operação</div><div class="fc">✓</div></div>
+          <div class="ftr"><div>Pessoas</div><div class="fc">✓</div></div>
+          <div class="ftr"><div>Gestão</div><div class="fc">✓</div></div>
+          <div class="ftr"><div style="color:var(--t4)">Receita (pausado)</div><div style="color:var(--t4)">—</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--t3);margin-top:7px;line-height:1.5">Qualifica se atende ao menos 1 de 3: impacta caixa · comprime margem · resolver libera receita</div>
+      </div>
+      <div><div class="st">Conclusões</div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px">
+          <div><div class="lbl">Problema real</div><div style="font-size:12px;color:var(--t1);font-weight:500">Entrega inconsistente com dependência total do dono</div></div>
+          <div><div class="lbl">Causa raiz</div><div style="font-size:11.5px;color:var(--t2);line-height:1.55">Ausência de processos documentados + gestão sem indicadores — operação sustentada por memória individual</div></div>
+          <div><div class="lbl">Efeito sistêmico</div><div style="font-size:11.5px;color:var(--t2);line-height:1.55">Operação desorganizada limita crescimento de Receita e consome o tempo de Gestão</div></div>
+        </div>
+      </div>
+    </div>
+    <div><div class="st">§A5 — Score de Impacto por Pilar (4–20)</div>
+      <div class="ig4">
+        <div class="ic"><div class="row-b" style="margin-bottom:10px"><div><div class="in">Operação</div><div style="font-size:10px;color:var(--t3)">Receita · Entrega · Dep. dono · Efeito dominó</div></div><div class="row" style="gap:6px"><div class="inum icr">17</div><div class="chip cr">Crítico</div></div></div><div class="ibr"><span class="ibl">Impacto receita</span><div class="btrack"><div class="bfill by" style="width:80%"></div></div><span class="ibv">4</span></div><div class="ibr"><span class="ibl">Cap. entrega</span><div class="btrack"><div class="bfill by" style="width:100%"></div></div><span class="ibv">5</span></div><div class="ibr"><span class="ibl">Dep. dono</span><div class="btrack"><div class="bfill by" style="width:80%"></div></div><span class="ibv">4</span></div><div class="ibr"><span class="ibl">Efeito dominó</span><div class="btrack"><div class="bfill by" style="width:80%"></div></div><span class="ibv">4</span></div></div>
+        <div class="ic"><div class="row-b" style="margin-bottom:10px"><div><div class="in">Gestão</div><div style="font-size:10px;color:var(--t3)">Receita · Entrega · Dep. dono · Efeito dominó</div></div><div class="row" style="gap:6px"><div class="inum ica">15</div><div class="chip co">Alto</div></div></div><div class="ibr"><span class="ibl">Impacto receita</span><div class="btrack"><div class="bfill by" style="width:60%"></div></div><span class="ibv">3</span></div><div class="ibr"><span class="ibl">Cap. entrega</span><div class="btrack"><div class="bfill by" style="width:60%"></div></div><span class="ibv">3</span></div><div class="ibr"><span class="ibl">Dep. dono</span><div class="btrack"><div class="bfill by" style="width:100%"></div></div><span class="ibv">5</span></div><div class="ibr"><span class="ibl">Efeito dominó</span><div class="btrack"><div class="bfill by" style="width:80%"></div></div><span class="ibv">4</span></div></div>
+        <div class="ic"><div class="row-b" style="margin-bottom:10px"><div><div class="in">Pessoas</div><div style="font-size:10px;color:var(--t3)">Receita · Entrega · Dep. dono · Efeito dominó</div></div><div class="row" style="gap:6px"><div class="inum ica">14</div><div class="chip co">Alto</div></div></div><div class="ibr"><span class="ibl">Impacto receita</span><div class="btrack"><div class="bfill by" style="width:60%"></div></div><span class="ibv">3</span></div><div class="ibr"><span class="ibl">Cap. entrega</span><div class="btrack"><div class="bfill by" style="width:100%"></div></div><span class="ibv">5</span></div><div class="ibr"><span class="ibl">Dep. dono</span><div class="btrack"><div class="bfill by" style="width:80%"></div></div><span class="ibv">4</span></div><div class="ibr"><span class="ibl">Efeito dominó</span><div class="btrack"><div class="bfill by" style="width:60%"></div></div><span class="ibv">3</span></div></div>
+        <div class="ic" style="opacity:.38;border-style:dashed"><div class="row-b"><div><div class="in" style="color:var(--r)">Receita — pausado</div></div><div class="inum" style="color:var(--t4)">—</div></div><div style="font-size:11px;color:var(--t3);margin-top:8px">Aguardando ativação do pilar para cálculo.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-prio">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 4 — Priorização</div><div class="ph-s">Dia 30 · Consultor conduz · Obrigatório: Dono/Sócio</div></div><div class="row" style="gap:7px"><span class="chip cn">Aguardando</span><button class="bt" onclick="go('blueprint')">Arquitetura →</button></div></div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="card"><div class="st">§A6 — Viabilidade (5–25)</div>
+        <div class="row-b" style="margin-bottom:12px"><div><div style="font-size:22px;font-weight:700;color:var(--g)">16</div><div style="font-size:11px;color:var(--t3)">Clareza + Acesso + Decisão + Execução + Aderência</div></div><span class="chip cg">Viável</span></div>
+        <div class="vpills"><div class="vp"><div class="vp-l">Clareza</div><div class="vp-v">3</div></div><div class="vp"><div class="vp-l">Acesso</div><div class="vp-v">4</div></div><div class="vp"><div class="vp-l">Decisão</div><div class="vp-v">3</div></div><div class="vp"><div class="vp-l">Execução</div><div class="vp-v">3</div></div><div class="vp"><div class="vp-l">Aderência</div><div class="vp-v">3</div></div></div>
+      </div>
+      <div class="card"><div class="st">§A7 — Sustentação (15–75)</div>
+        <div class="row-b" style="margin-bottom:12px"><div><div style="font-size:22px;font-weight:700;color:var(--bl)">46</div><div style="font-size:11px;color:var(--t3)">Centralização + Responsabilidade + Cap. crescimento</div></div><span class="chip cb">Funcional</span></div>
+        <div class="sg"><div><div class="lbl">Centralização</div><div class="btrack" style="height:6px;margin-bottom:3px"><div class="bfill by" style="width:76%"></div></div><div style="font-size:10.5px;color:var(--t2)">19 / 25</div></div><div><div class="lbl">Responsabilidade</div><div class="btrack" style="height:6px;margin-bottom:3px"><div class="bfill by" style="width:60%"></div></div><div style="font-size:10.5px;color:var(--t2)">15 / 25</div></div><div><div class="lbl">Cap. crescimento</div><div class="btrack" style="height:6px;margin-bottom:3px"><div class="bfill by" style="width:48%"></div></div><div style="font-size:10.5px;color:var(--t2)">12 / 25</div></div></div>
+      </div>
+    </div>
+    <div><div class="st">Definição de Pilares</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="pilbox"><div class="pb-l">▶ Pilar principal</div><div style="font-size:18px;font-weight:700">Operação</div><div style="font-size:11px;color:var(--t3);margin-top:3px">Score <strong style="color:var(--r)">17 — Crítico</strong> · Viabilidade 16 — Viável</div></div>
+        <div class="pilbox pilbox-o"><div class="pb-l pb-l2">▶ Pilar secundário</div><div style="font-size:18px;font-weight:700">Gestão</div><div style="font-size:11px;color:var(--t3);margin-top:3px">Score <strong style="color:var(--o)">15 — Alto</strong> · Sustenta a Operação</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="card" style="opacity:.65"><div class="lbl" style="color:var(--r);margin-bottom:4px">Excluído — Ciclo 1</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px">Pessoas</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Consequência de Operação e Gestão desestruturadas. Reavaliado no Ciclo 2 se Operação estabilizar.</div></div>
+        <div class="card" style="opacity:.65"><div class="lbl" style="color:var(--r);margin-bottom:4px">Excluído — Ciclo 1</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px">Receita</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Instabilidade é sintoma de Operação sem padrão. Endereçar base antes de atuar em aquisição.</div></div>
+      </div>
+    </div>
+    <div><div class="st">Árvore de Problema</div>
+      <div class="tree-grid">
+        <div class="tree-card" style="border-left:3px solid var(--r)"><div class="lbl" style="color:var(--r);margin-bottom:5px">Sintoma</div><div style="font-size:12.5px;font-weight:600;margin-bottom:5px">Entrega inconsistente · Dependência total do dono</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Retrabalho recorrente · Prazo estourado · Qualidade varia por quem executa · Dono resolve tudo</div></div>
+        <div class="tree-arr">→</div>
+        <div class="tree-card" style="border-left:3px solid var(--o)"><div class="lbl" style="color:var(--o);margin-bottom:5px">Estrutura comprometida</div><div style="font-size:12.5px;font-weight:600;margin-bottom:5px">Sem processos · Sem papéis definidos</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Operação depende de memória individual · Nenhum processo crítico escrito · Responsabilidades ambíguas</div></div>
+        <div class="tree-arr">→</div>
+        <div class="tree-card" style="border-left:3px solid var(--g)"><div class="lbl" style="color:var(--g);margin-bottom:5px">Causa raiz</div><div style="font-size:12.5px;font-weight:600;margin-bottom:5px">Gestão sem indicadores · Decisão por percepção</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Sem KPI não há desvio · Sem desvio não há correção · Dono decide por urgência, não por dado</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-arq">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 5 — Arquitetura</div><div class="ph-s">Pilar principal: Operação · Pilar secundário: Gestão</div></div><span class="chip cn">Aguardando</span></div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div class="card" style="cursor:pointer" onclick="go('blueprint')" onmouseover="this.style.borderColor='var(--y)'" onmouseout="this.style.borderColor='var(--b1)'"><div style="font-size:20px;margin-bottom:8px">⬡</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Blueprint da Área</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Desenho estrutural de como a área deve funcionar — fluxo, responsabilidades e padrões</div><div style="margin-top:10px"><span class="chip cy">Abrir →</span></div></div>
+      <div class="card" style="cursor:pointer" onclick="go('okr')" onmouseover="this.style.borderColor='var(--y)'" onmouseout="this.style.borderColor='var(--b1)'"><div style="font-size:20px;margin-bottom:8px">◎</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">OKRs + KPIs</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Objetivos com resultados-chave mensuráveis e KPIs com meta, fórmula e responsável</div><div style="margin-top:10px"><span class="chip cy">Abrir →</span></div></div>
+      <div class="card" style="cursor:pointer" onclick="go('raci')" onmouseover="this.style.borderColor='var(--y)'" onmouseout="this.style.borderColor='var(--b1)'"><div style="font-size:20px;margin-bottom:8px">⊞</div><div style="font-size:13px;font-weight:600;margin-bottom:4px">Matriz RACI</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Responsável · Aprova · Consultado · Informado para cada processo crítico da área</div><div style="margin-top:10px"><span class="chip cy">Abrir →</span></div></div>
+    </div>
+    <div class="card"><div class="st">Playbook da Área — Operação</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"><div><div class="lbl">Estrutura de entrega</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Recebimento → triagem → execução → revisão → entrega. Cada etapa com responsável e critério de aceite.</div></div><div><div class="lbl">Processos críticos</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">(1) abertura e triagem, (2) acompanhamento de prazo judicial, (3) comunicação formal com cliente.</div></div><div><div class="lbl">Padrão de qualidade</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Checklist de aceite por tipo de serviço · Revisão obrigatória antes da entrega · Protocolo de prazo.</div></div></div></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btg" onclick="go('blueprint')">⬡ Blueprint →</button><button class="btg" onclick="go('okr')">◎ OKRs →</button><button class="btg" onclick="go('raci')">⊞ RACI →</button><button class="bt" onclick="go('exec')">Execução →</button></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-blueprint">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Blueprint — Operação</div><div class="ph-s">Palomares Advogados · Ciclo 1 · Desenho estrutural da área</div></div><div class="row" style="gap:7px"><button class="btg" onclick="go('arq')">← Arquitetura</button><button class="bt" onclick="go('okr')">OKRs →</button></div></div></div>
+  <div class="body">
+    <div class="bp-canvas">
+      <div class="bp-h"><div style="font-size:12px;font-weight:600">Operação · Blueprint Estrutural</div><div class="row" style="gap:6px"><span class="chip cn">Palomares Advogados</span><span class="chip cy">Ciclo 1</span></div></div>
+      <div class="bp-body">
+        <div>
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);font-weight:600;margin-bottom:8px;text-align:center">ENTRADA DO SISTEMA</div>
+          <div class="bp-row3">
+            <div class="bp-node" style="border-top:2px solid var(--bl)"><div class="bp-ntitle"><span style="color:var(--bl)">📥</span> Triagem de Demanda</div><div class="bp-item">Toda demanda entra por canal único (WhatsApp/Email)</div><div class="bp-item">Responsável: Advogado Jr. faz triagem inicial</div><div class="bp-item">Critério: tipo de caso, urgência, cliente ativo?</div><div class="bp-item">Prazo máximo: triagem em até 4 horas úteis</div></div>
+            <div class="bp-node" style="border-top:2px solid var(--bl)"><div class="bp-ntitle"><span style="color:var(--bl)">📋</span> Abertura de Processo</div><div class="bp-item">Ficha de abertura padronizada (modelo fixo)</div><div class="bp-item">Responsável: Advogado do caso</div><div class="bp-item">Dados: partes, fatos, documentos, prazo estimado</div><div class="bp-item">Registro no sistema com código único</div></div>
+            <div class="bp-node" style="border-top:2px solid var(--bl)"><div class="bp-ntitle"><span style="color:var(--bl)">👤</span> Atribuição</div><div class="bp-item">Critério: tipo de caso + carga de trabalho atual</div><div class="bp-item">Aprovação: Líder operacional confirma</div><div class="bp-item">Cliente informado: responsável + prazo</div><div class="bp-item">SLA acordado registrado no sistema</div></div>
+          </div>
+        </div>
+        <div class="bp-conn" style="align-items:center;display:flex;flex-direction:column"><div class="bp-dot"></div><div class="bp-line"></div><div class="bp-dot"></div></div>
+        <div>
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);font-weight:600;margin-bottom:8px;text-align:center">EXECUÇÃO E CONTROLE</div>
+          <div class="bp-mid">
+            <div class="bp-node" style="border-top:2px solid var(--y)"><div class="bp-ntitle"><span style="color:var(--y)">⚙️</span> Execução do Caso</div><div class="bp-item">Executa conforme processo documentado</div><div class="bp-item">Checklist de etapas obrigatórias por tipo</div><div class="bp-item">Registra status a cada etapa concluída</div><div class="bp-item">Alerta automático 72h antes do prazo</div><div style="margin-top:8px"><span class="chip cn" style="font-size:9px">R: Adv. Responsável</span></div></div>
+            <div class="bp-arr">→</div>
+            <div class="bp-node" style="border-top:2px solid var(--y)"><div class="bp-ntitle"><span style="color:var(--y)">🔍</span> Revisão de Qualidade</div><div class="bp-item">Adv. Sênior revisa antes de qualquer entrega</div><div class="bp-item">Checklist de qualidade preenchido e arquivado</div><div class="bp-item">Critério: conteúdo + prazo + conformidade</div><div class="bp-item">Devolução ao executor se reprovar</div><div style="margin-top:8px"><span class="chip cn" style="font-size:9px">R: Adv. Sênior</span></div></div>
+            <div class="bp-arr">→</div>
+            <div class="bp-node" style="border-top:2px solid var(--y)"><div class="bp-ntitle"><span style="color:var(--y)">📊</span> Acompanhamento</div><div class="bp-item">Dashboard atualizado semanalmente</div><div class="bp-item">Reunião quinzenal: todos os casos abertos</div><div class="bp-item">Casos em risco: escalados ao Líder Op.</div><div class="bp-item">KPI: % entregas no prazo — semanal</div><div style="margin-top:8px"><span class="chip cn" style="font-size:9px">R: Líder Op.</span></div></div>
+          </div>
+        </div>
+        <div class="bp-conn" style="align-items:center;display:flex;flex-direction:column"><div class="bp-dot"></div><div class="bp-line"></div><div class="bp-dot"></div></div>
+        <div>
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);font-weight:600;margin-bottom:8px;text-align:center">SAÍDA E FEEDBACK</div>
+          <div class="bp-row3">
+            <div class="bp-node" style="border-top:2px solid var(--g)"><div class="bp-ntitle"><span style="color:var(--g)">📤</span> Entrega ao Cliente</div><div class="bp-item">Comunicação formal via email padrão</div><div class="bp-item">Líder Operacional assina a comunicação</div><div class="bp-item">Confirmação de recebimento registrada</div><div class="bp-item">Retorno do cliente: máximo 5 dias úteis</div></div>
+            <div class="bp-node" style="border-top:2px solid var(--g)"><div class="bp-ntitle"><span style="color:var(--g)">✅</span> Encerramento</div><div class="bp-item">Registro de conclusão com data e responsável</div><div class="bp-item">Dados alimentam KPIs: prazo, retrabalho</div><div class="bp-item">Arquivo organizado em pasta padrão</div><div class="bp-item">Acesso garantido por 5 anos (regra jurídica)</div></div>
+            <div class="bp-node" style="border-top:2px solid var(--g)"><div class="bp-ntitle"><span style="color:var(--g)">🔄</span> Aprendizado</div><div class="bp-item">Casos com retrabalho documentados como Lição</div><div class="bp-item">Revisão mensal: padrões a atualizar</div><div class="bp-item">Atualização dos processos a cada revisão</div><div class="bp-item">Dono recebe relatório quinzenalmente</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><div class="st">Fluxo Resumido</div>
+      <div class="flow-row">
+        <div class="flow-step"><div class="flow-sn">Entrada</div><div class="flow-sv">Triagem</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Abertura</div><div class="flow-sv">Processo</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Atribuição</div><div class="flow-sv">Responsável</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Execução</div><div class="flow-sv">Caso</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Revisão</div><div class="flow-sv">Qualidade</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Entrega</div><div class="flow-sv">Cliente</div></div><div class="flow-a">→</div>
+        <div class="flow-step"><div class="flow-sn">Encer.</div><div class="flow-sv">+ KPIs</div></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="card" style="border-left:3px solid var(--r)"><div class="lbl" style="color:var(--r);margin-bottom:4px">Gargalo atual</div><div style="font-size:12px;font-weight:600;margin-bottom:4px">Revisão centralizada no dono</div><div style="font-size:11px;color:var(--t3);line-height:1.55">100% dos casos passam pelo dono antes de sair. Eliminar isso é o KR3 do Ciclo 1.</div></div>
+      <div class="card" style="border-left:3px solid var(--y)"><div class="lbl" style="color:var(--y);margin-bottom:4px">Intervenção CORE</div><div style="font-size:12px;font-weight:600;margin-bottom:4px">Adv. Sênior assume revisão</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Critério documentado permite que outro sênior aprove. Dono só em casos excepcionais.</div></div>
+      <div class="card" style="border-left:3px solid var(--g)"><div class="lbl" style="color:var(--g);margin-bottom:4px">Meta do ciclo</div><div style="font-size:12px;font-weight:600;margin-bottom:4px">Dono fora da operação diária</div><div style="font-size:11px;color:var(--t3);line-height:1.55">Em 16 semanas: processos documentados + Sênior autônomo + Líder gerindo KPIs.</div></div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-okr">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">OKRs + KPIs — Operação + Gestão</div><div class="ph-s">Ciclo 1 · Palomares Advogados</div></div><div class="row" style="gap:7px"><button class="btg" onclick="go('blueprint')">← Blueprint</button><button class="bt" onclick="go('raci')">RACI →</button></div></div></div>
+  <div class="body">
+    <div class="okr-card"><div class="okr-h"><div><div style="font-size:9.5px;color:var(--t3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px">OKR 1 — Operação (Pilar Principal)</div><div class="okr-obj">Estruturar o sistema de entrega para operar com padrão, sem depender do dono</div></div><span class="chip cn">Não iniciado</span></div><div class="okr-b"><div class="kr"><span class="kr-n">KR 1</span><span class="kr-d">Documentar 100% dos processos críticos de entrega com responsável, checklist e critério de qualidade</span><span class="kr-v">0 / 3 processos</span></div><div class="kr"><span class="kr-n">KR 2</span><span class="kr-d">Reduzir taxa de retrabalho de ~40% para no máximo 10% até a semana 12 do ciclo</span><span class="kr-v">Baseline: ~40%</span></div><div class="kr"><span class="kr-n">KR 3</span><span class="kr-d">Adv. Sênior operando como revisor autônomo sem intervenção do dono a partir da semana 8</span><span class="kr-v">Prazo: Sem. 8</span></div><div class="kr"><span class="kr-n">KR 4</span><span class="kr-d">90% das entregas dentro do prazo acordado com o cliente (KPI ativo semanalmente)</span><span class="kr-v">Baseline: ~62%</span></div></div></div>
+    <div class="okr-card"><div class="okr-h"><div><div style="font-size:9.5px;color:var(--t3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.5px">OKR 2 — Gestão (Pilar Secundário)</div><div class="okr-obj">Implantar sistema de gestão com indicadores reais que elimine decisão por percepção</div></div><span class="chip cn">Não iniciado</span></div><div class="okr-b"><div class="kr"><span class="kr-n">KR 1</span><span class="kr-d">Definir e ativar 5 KPIs operacionais com frequência de revisão semanal e responsável por cada um</span><span class="kr-v">0 / 5 KPIs</span></div><div class="kr"><span class="kr-n">KR 2</span><span class="kr-d">Realizar 100% das 8 reuniões quinzenais com pauta estruturada, ata registrada e desvios corrigidos</span><span class="kr-v">0 / 8 reuniões</span></div><div class="kr"><span class="kr-n">KR 3</span><span class="kr-d">Dono tomando 100% das decisões operacionais recorrentes com base em dado — sem decisão por urgência</span><span class="kr-v">Baseline: ~20%</span></div></div></div>
+    <div class="card" style="padding:0;overflow:hidden"><table class="ktbl">
+      <thead><tr><th>KPI</th><th>Pilar</th><th>Fórmula</th><th>Meta</th><th>Baseline</th><th>Frequência</th><th>Responsável</th></tr></thead>
+      <tbody>
+        <tr><td class="kn">Taxa de retrabalho</td><td>Operação</td><td>Casos reabertos / Total concluídos</td><td><span style="color:var(--g)">≤ 10%</span></td><td style="color:var(--r)">~40%</td><td>Semanal</td><td>Líder Op.</td></tr>
+        <tr><td class="kn">Prazo de entrega</td><td>Operação</td><td>Entregas no prazo / Total de entregas</td><td><span style="color:var(--g)">≥ 90%</span></td><td style="color:var(--r)">~62%</td><td>Semanal</td><td>Líder Op.</td></tr>
+        <tr><td class="kn">Tempo médio de ciclo</td><td>Operação</td><td>Média dias: abertura → conclusão</td><td><span style="color:var(--g)">≤ 45 dias</span></td><td style="color:var(--r)">~68 dias</td><td>Mensal</td><td>Líder Op.</td></tr>
+        <tr><td class="kn">Processos documentados</td><td>Operação</td><td>POPs escritos com responsável / Total mapeado</td><td><span style="color:var(--g)">3 / 3</span></td><td style="color:var(--r)">0 / 3</td><td>Por sprint</td><td>Consultor</td></tr>
+        <tr><td class="kn">Reuniões com ata</td><td>Gestão</td><td>Reuniões realizadas com ata / Total previsto</td><td><span style="color:var(--g)">100%</span></td><td style="color:var(--r)">0%</td><td>Quinzenal</td><td>Dono</td></tr>
+        <tr><td class="kn">Decisões com critério</td><td>Gestão</td><td>Decisões com base em dado / Total decisões</td><td><span style="color:var(--g)">≥ 95%</span></td><td style="color:var(--r)">~20%</td><td>Mensal</td><td>Dono</td></tr>
+        <tr><td class="kn">Margem bruta</td><td>Financeiro</td><td>(Receita - Custo direto) / Receita × 100</td><td><span style="color:var(--g)">≥ 28%</span></td><td style="color:var(--r)">17.8%</td><td>Mensal</td><td>Financeiro</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-raci">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Matriz RACI — Operação</div><div class="ph-s">R = Responsável · A = Aprova · C = Consultado · I = Informado</div></div><div class="row" style="gap:7px"><button class="btg" onclick="go('okr')">← OKRs</button><button class="bt" onclick="go('exec')">Execução →</button></div></div></div>
+  <div class="body">
+    <div style="display:flex;gap:16px;margin-bottom:4px"><span style="font-size:11px"><span class="rR">R</span> <span style="color:var(--t3)">Executa</span></span><span style="font-size:11px"><span class="rA">A</span> <span style="color:var(--t3)">Aprova</span></span><span style="font-size:11px"><span class="rC">C</span> <span style="color:var(--t3)">Consultado</span></span><span style="font-size:11px"><span class="rI">I</span> <span style="color:var(--t3)">Informado</span></span></div>
+    <div class="card" style="padding:0;overflow:hidden"><table class="rtbl">
+      <thead><tr><th>Processo</th><th>Adv. Jr.</th><th>Adv. Resp.</th><th>Adv. Sênior</th><th>Líder Op.</th><th>Dono / Caroline</th><th>Cliente</th></tr></thead>
+      <tbody>
+        <tr><td class="kn">Triagem de demanda</td><td class="rR">R</td><td class="rI">I</td><td class="rI">I</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Abertura e registro</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Atribuição de responsável</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rA">A</td><td class="rC">C</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Execução do caso</td><td class="rI">I</td><td class="rR">R</td><td class="rC">C</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Revisão de qualidade</td><td class="rI">I</td><td class="rC">C</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Comunicação com cliente</td><td class="rI">I</td><td class="rC">C</td><td class="rI">I</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Entrega formal</td><td class="rI">I</td><td class="rC">C</td><td class="rI">I</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Registro encerramento + KPIs</td><td class="rI">I</td><td class="rR">R</td><td class="rI">I</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Reunião quinzenal</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rC">C</td><td class="rR">R</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Revisão de processos</td><td class="rI">I</td><td class="rC">C</td><td class="rC">C</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Monitoramento de KPIs</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td></tr>
+        <tr><td class="kn">Decisões excepcionais</td><td class="rI">I</td><td class="rC">C</td><td class="rC">C</td><td class="rC">C</td><td class="rA">A</td><td class="rI">I</td></tr>
+      </tbody>
+    </table></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="card"><div class="lbl" style="color:var(--y);margin-bottom:6px">Regras inegociáveis</div><div style="font-size:11.5px;color:var(--t2);line-height:1.7">· Toda atividade tem exatamente 1 R — nunca dois<br>· Toda atividade tem exatamente 1 A — desempate é do A<br>· Dono em todas as linhas como A = centralização — ajustar</div></div>
+      <div class="card"><div class="lbl" style="color:var(--r);margin-bottom:6px">Ponto crítico</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Caroline está como Aprovadora em 7 de 12 atividades. Meta do Ciclo 1: reduzir para no máximo 3 — transferindo aprovação operacional para o Líder Op.</div></div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-exec">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 6 — Execução Guiada</div><div class="ph-s">16 semanas · Cliente executa, Consultor acompanha · Ajustes quinzenais</div></div><div class="row" style="gap:7px"><span class="chip cn">Não iniciado</span><button class="bt" onclick="go('ctrl')">Controle →</button></div></div></div>
+  <div class="body">
+    <div><div class="st">Kanban — Semana 4</div>
+      <div class="kanban">
+        <div class="kc"><div class="kch"><span class="kct">Backlog</span><span class="kcc">5</span></div><div class="kcb">
+          <div class="kcard"><div class="kcard-t">Mapear fluxo real de entrega (início ao fim)</div><div class="kcard-m"><span>KR1</span><span>Operação</span><span>Sem 1</span></div></div>
+          <div class="kcard"><div class="kcard-t">Documentar Processo 1: Abertura e triagem</div><div class="kcard-m"><span>KR1</span><span>Operação</span><span>Sem 2</span></div></div>
+          <div class="kcard"><div class="kcard-t">Definir critérios de qualidade por tipo de serviço</div><div class="kcard-m"><span>KR2</span><span>Operação</span><span>Sem 3</span></div></div>
+          <div class="kcard"><div class="kcard-t">Ativar 5 KPIs com responsável e frequência</div><div class="kcard-m"><span>KR1</span><span>Gestão</span><span>Sem 4</span></div></div>
+          <div class="kcard"><div class="kcard-t">Primeira reunião quinzenal com pauta estruturada</div><div class="kcard-m"><span>KR2</span><span>Gestão</span><span>Sem 4</span></div></div>
+        </div></div>
+        <div class="kc"><div class="kch"><span class="kct">Em execução</span><span class="kcc">0</span></div><div class="kcb"><div class="kempty">Execução inicia após Arquitetura</div></div></div>
+        <div class="kc"><div class="kch"><span class="kct">Em validação</span><span class="kcc">0</span></div><div class="kcb"><div class="kempty">Aguardando primeiras entregas</div></div></div>
+        <div class="kc"><div class="kch"><span class="kct">Concluído</span><span class="kcc">0</span></div><div class="kcb"><div class="kempty">0 tarefas concluídas</div></div></div>
+      </div>
+    </div>
+    <div class="card"><div class="st">Plano de 16 Semanas</div>
+      <div class="tl-r"><div class="tl-w">Sem 1–2</div><div class="tl-info">Mapeamento do fluxo real · Entrevista com equipe · Identificação dos 3 processos críticos · Coleta do baseline de KPIs</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 3–4</div><div class="tl-info">Documentação Processo 1 (Abertura) · Checklist definido · RACI validado com equipe · Ativação do primeiro KPI</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 5–6</div><div class="tl-info">Documentação Processo 2 (Prazo judicial) · Checklist de qualidade implantado · Reunião quinzenal 1 · Primeiro relatório de KPIs</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 7–8</div><div class="tl-info">Documentação Processo 3 (Comunicação cliente) · Adv. Sênior assume revisão · Dono sai do fluxo de aprovação operacional</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 9–10</div><div class="tl-info">Reunião quinzenal 2 · Ajuste de rota com base nos primeiros dados · Retrabalho deve estar abaixo de 25%</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 11–12</div><div class="tl-info">Revisão de maturidade dos processos · Autonomia da equipe validada · Prazo de entrega ≥ 80%</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r"><div class="tl-w">Sem 13–14</div><div class="tl-info">Rotina de gestão consolidada · Dashboard autônomo · Reunião quinzenal 3 · Retrabalho ≤ 12%</div><span class="chip cn">Aguardando</span></div>
+      <div class="tl-r" style="border:none"><div class="tl-w">Sem 15–16</div><div class="tl-info">Estabilização do sistema · Score de maturidade revisado · Preparação para Consolidação · Prazo ≥ 90%, Retrabalho ≤ 10%</div><span class="chip cn">Aguardando</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-ctrl">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 7 — Controle</div><div class="ph-s">Dashboard de KPIs · Reuniões quinzenais · Correção de desvios</div></div><div class="row" style="gap:7px"><span class="chip cn">Não iniciado</span><button class="bt" onclick="go('consol')">Consolidação →</button></div></div></div>
+  <div class="body">
+    <div><div class="st">Dashboard KPIs — Operação</div>
+      <div class="kpi-dash">
+        <div class="kd"><div class="kd-n">Taxa de retrabalho</div><div class="kd-v" style="color:var(--t4)">—</div><div class="kd-m"><span>Meta: ≤ 10%</span><span style="color:var(--r)">Baseline: ~40%</span></div><div class="spark"><div class="sb2" style="height:60%;background:var(--y)"></div><div class="sb2" style="height:80%;background:var(--y)"></div><div class="sb2" style="height:50%;background:var(--y)"></div><div class="sb2" style="height:70%;background:var(--y)"></div><div class="sb2" style="height:45%;background:var(--y)"></div><div class="sb2" style="height:85%;background:var(--y)"></div><div class="sb2" style="height:55%;background:var(--y)"></div><div class="sb2" style="height:90%;background:var(--y)"></div></div></div>
+        <div class="kd"><div class="kd-n">Prazo de entrega</div><div class="kd-v" style="color:var(--t4)">—</div><div class="kd-m"><span>Meta: ≥ 90%</span><span style="color:var(--r)">Baseline: ~62%</span></div><div class="spark"><div class="sb2" style="height:40%;background:var(--y)"></div><div class="sb2" style="height:55%;background:var(--y)"></div><div class="sb2" style="height:60%;background:var(--y)"></div><div class="sb2" style="height:50%;background:var(--y)"></div><div class="sb2" style="height:70%;background:var(--y)"></div><div class="sb2" style="height:65%;background:var(--y)"></div><div class="sb2" style="height:75%;background:var(--y)"></div><div class="sb2" style="height:80%;background:var(--y)"></div></div></div>
+        <div class="kd"><div class="kd-n">Tempo médio de ciclo</div><div class="kd-v" style="color:var(--t4)">—</div><div class="kd-m"><span>Meta: ≤ 45 dias</span><span style="color:var(--r)">Baseline: ~68d</span></div><div class="spark"><div class="sb2" style="height:90%;background:var(--y)"></div><div class="sb2" style="height:80%;background:var(--y)"></div><div class="sb2" style="height:75%;background:var(--y)"></div><div class="sb2" style="height:70%;background:var(--y)"></div><div class="sb2" style="height:65%;background:var(--y)"></div><div class="sb2" style="height:60%;background:var(--y)"></div><div class="sb2" style="height:55%;background:var(--y)"></div><div class="sb2" style="height:50%;background:var(--y)"></div></div></div>
+        <div class="kd"><div class="kd-n">Decisões com critério</div><div class="kd-v" style="color:var(--t4)">—</div><div class="kd-m"><span>Meta: ≥ 95%</span><span style="color:var(--r)">Baseline: ~20%</span></div><div class="spark"><div class="sb2" style="height:20%;background:var(--y)"></div><div class="sb2" style="height:25%;background:var(--y)"></div><div class="sb2" style="height:30%;background:var(--y)"></div><div class="sb2" style="height:38%;background:var(--y)"></div><div class="sb2" style="height:45%;background:var(--y)"></div><div class="sb2" style="height:55%;background:var(--y)"></div><div class="sb2" style="height:65%;background:var(--y)"></div><div class="sb2" style="height:75%;background:var(--y)"></div></div></div>
+      </div>
+    </div>
+    <div><div class="st">Dashboard Financeiro — Validador Transversal</div>
+      <div class="kpi-dash">
+        <div class="kd"><div class="kd-n">Margem bruta</div><div class="kd-v" style="color:var(--r)">17.8%</div><div class="kd-m"><span>Meta: ≥ 28%</span><span style="color:var(--r)">↓ 10.2pp abaixo</span></div><div class="spark"><div class="sb2" style="height:60%;background:var(--r)"></div><div class="sb2" style="height:55%;background:var(--r)"></div><div class="sb2" style="height:65%;background:var(--r)"></div><div class="sb2" style="height:58%;background:var(--r)"></div><div class="sb2" style="height:62%;background:var(--r)"></div><div class="sb2" style="height:60%;background:var(--r)"></div><div class="sb2" style="height:63%;background:var(--r)"></div><div class="sb2" style="height:60%;background:var(--r)"></div></div></div>
+        <div class="kd"><div class="kd-n">Caixa</div><div class="kd-v" style="color:var(--o)">2.3<span style="font-size:11px;color:var(--t3)">/5</span></div><div class="kd-m">Score maturidade financeira</div><div class="spark"><div class="sb2" style="height:45%;background:var(--o)"></div><div class="sb2" style="height:50%;background:var(--o)"></div><div class="sb2" style="height:42%;background:var(--o)"></div><div class="sb2" style="height:48%;background:var(--o)"></div><div class="sb2" style="height:46%;background:var(--o)"></div><div class="sb2" style="height:50%;background:var(--o)"></div><div class="sb2" style="height:44%;background:var(--o)"></div><div class="sb2" style="height:46%;background:var(--o)"></div></div></div>
+        <div class="kd"><div class="kd-n">Precificação</div><div class="kd-v" style="color:var(--r)">1.5<span style="font-size:11px;color:var(--t3)">/5</span></div><div class="kd-m">Score mais crítico do Financeiro</div><div class="spark"><div class="sb2" style="height:30%;background:var(--r)"></div><div class="sb2" style="height:32%;background:var(--r)"></div><div class="sb2" style="height:28%;background:var(--r)"></div><div class="sb2" style="height:30%;background:var(--r)"></div><div class="sb2" style="height:31%;background:var(--r)"></div><div class="sb2" style="height:30%;background:var(--r)"></div><div class="sb2" style="height:29%;background:var(--r)"></div><div class="sb2" style="height:30%;background:var(--r)"></div></div></div>
+        <div class="kd"><div class="kd-n">Separação PJ/PF</div><div class="kd-v" style="color:var(--g)">3.3<span style="font-size:11px;color:var(--t3)">/5</span></div><div class="kd-m">Melhor score do Financeiro</div><div class="spark"><div class="sb2" style="height:65%;background:var(--g)"></div><div class="sb2" style="height:62%;background:var(--g)"></div><div class="sb2" style="height:68%;background:var(--g)"></div><div class="sb2" style="height:64%;background:var(--g)"></div><div class="sb2" style="height:66%;background:var(--g)"></div><div class="sb2" style="height:65%;background:var(--g)"></div><div class="sb2" style="height:67%;background:var(--g)"></div><div class="sb2" style="height:66%;background:var(--g)"></div></div></div>
+      </div>
+    </div>
+    <div><div class="st">Reuniões Quinzenais</div>
+      <div class="reus">
+        <div class="reu"><div class="reu-dt">—</div><div><div class="reu-t">Reunião 1 — Kick-off de Execução</div><div class="reu-m">Apresentação do plano · Prioridades sem 1–2 · Alinhamento de responsabilidades RACI</div></div><span class="chip cn">Não agendada</span></div>
+        <div class="reu"><div class="reu-dt">—</div><div><div class="reu-t">Reunião 2 — Semanas 5–6</div><div class="reu-m">Primeiros dados de KPI · Status processos documentados · Desvios · Ajuste de rota</div></div><span class="chip cn">Não agendada</span></div>
+        <div class="reu"><div class="reu-dt">—</div><div><div class="reu-t">Reunião 3 — Semanas 9–10</div><div class="reu-m">Revisão de KPIs · Retrabalho abaixo de 25% · Saída do dono da revisão operacional</div></div><span class="chip cn">Não agendada</span></div>
+        <div class="reu"><div class="reu-dt">—</div><div><div class="reu-t">Reunião 4 — Semanas 13–14</div><div class="reu-m">Validação de estabilização · Rotina autônoma · Preparo para Consolidação · Score revisado</div></div><span class="chip cn">Não agendada</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-consol">
+  <div class="ph"><div class="row-b"><div><div class="ph-t">Fase 8 — Consolidação</div><div class="ph-s">Mês 6 · Relatório final · Validação de evolução · Direcionamento Ciclo 2</div></div><span class="chip cn">Não iniciado</span></div></div>
+  <div class="body">
+    <div><div class="st">Antes vs Depois — Ciclo 1</div>
+      <div class="ba">
+        <div class="bac"><div class="bah" style="color:var(--r)">● Antes — Semana 0</div><div class="bab">
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Índice CORE</span><span class="bvb">2.20 — Instável</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Taxa de retrabalho</span><span class="bvb">~40%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Prazo de entrega</span><span class="bvb">~62%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Processos documentados</span><span class="bvb">0 / 3</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">KPIs ativos</span><span class="bvb">0</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Reuniões com pauta</span><span class="bvb">0%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Decisões com critério</span><span class="bvb">~20%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Margem bruta</span><span class="bvb">17.8%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Dependência do dono</span><span class="bvb">Crítica — 7/12</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Tempo médio de ciclo</span><span class="bvb">~68 dias</span></div>
+        </div></div>
+        <div class="bac"><div class="bah" style="color:var(--g)">● Depois — Semana 16</div><div class="bab">
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Índice CORE</span><span class="bva">— / Aguardando</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Taxa de retrabalho</span><span class="bva">Meta: ≤ 10%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Prazo de entrega</span><span class="bva">Meta: ≥ 90%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Processos documentados</span><span class="bva">Meta: 3 / 3</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">KPIs ativos</span><span class="bva">Meta: 5 KPIs</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Reuniões com pauta</span><span class="bva">Meta: 100%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Decisões com critério</span><span class="bva">Meta: ≥ 95%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Margem bruta</span><span class="bva">Meta: ≥ 28%</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Dependência do dono</span><span class="bva">Meta: ≤ 3/12</span></div>
+          <div class="bar2"><span style="font-size:11px;color:var(--t3)">Tempo médio de ciclo</span><span class="bva">Meta: ≤ 45 dias</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="card"><div class="st">Score de Evolução por Pilar</div>
+      <div class="evl">
+        <div class="ev-r"><span class="ev-l">Operação</span><div class="ev-bars"><div class="ev-bg"></div><div class="ev-b" style="width:44%"></div><div class="ev-a" style="width:0%"></div></div><span class="ev-v">2.2 → —</span></div>
+        <div class="ev-r"><span class="ev-l">Gestão</span><div class="ev-bars"><div class="ev-bg"></div><div class="ev-b" style="width:44%"></div><div class="ev-a" style="width:0%"></div></div><span class="ev-v">2.2 → —</span></div>
+        <div class="ev-r"><span class="ev-l">Pessoas</span><div class="ev-bars"><div class="ev-bg"></div><div class="ev-b" style="width:44%"></div><div class="ev-a" style="width:0%"></div></div><span class="ev-v">2.2 → —</span></div>
+        <div class="ev-r"><span class="ev-l">Financeiro</span><div class="ev-bars"><div class="ev-bg"></div><div class="ev-b" style="width:48%"></div><div class="ev-a" style="width:0%"></div></div><span class="ev-v">2.4 → —</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:10px;font-size:10.5px;color:var(--t3)"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:4px;background:var(--r);border-radius:2px;opacity:.55;display:inline-block"></span>Início</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:4px;background:var(--g);border-radius:2px;display:inline-block"></span>Fim (aguardando)</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div class="card"><div class="lbl" style="margin-bottom:5px">Nova leitura</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">CS realiza novo diagnóstico ao final do Ciclo 1 para verificar maturidade atual com base em evidência.</div></div>
+      <div class="card"><div class="lbl" style="margin-bottom:5px">Pilares candidatos — Ciclo 2</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6"><strong style="color:var(--t1)">Pessoas</strong> — se Operação estabilizou.<br><strong style="color:var(--t1)">Receita</strong> — se base consolidada e faturamento instável.</div></div>
+      <div class="card"><div class="lbl" style="margin-bottom:5px">Critério de avanço</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Processo documentado + responsável definido + KPI acompanhado + execução consistente.<br><span style="color:var(--r)">Se não: trava e corrige.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-perfil">
+  <div class="ph"><div class="ph-t">Perfil Ideal por Área</div><div class="ph-s">Base: imersão · Referência para contratação e promoção</div></div>
+  <div class="body"><div class="pgrid">
+    <div class="pcard"><div class="pct"><div class="pic" style="background:var(--yd)">🛒</div><div class="pcn">Comercial / Marketing</div></div><div class="pcd">Vendas, prospecção, branding, geração de demanda e relacionamento.</div><div class="pcfi">Processo comercial documentado — não vende por talento individual</div><div class="pcfi">Gestão de funil com métricas — sabe taxa de conversão por etapa</div><div class="pcfi">Comunicação orientada a resultado, não a volume de atividade</div><div class="pcfi">Experiência com gestão de equipe comercial e metas</div><div style="margin-top:10px"><span class="chip co">Em revisão</span></div></div>
+    <div class="pcard"><div class="pct"><div class="pic" style="background:var(--bld)">💰</div><div class="pcn">Financeiro</div></div><div class="pcd">Controle financeiro, fluxo de caixa, planejamento e indicadores.</div><div class="pcfi">Leitura de DRE, fluxo de caixa e margem real — não só lançamento</div><div class="pcfi">Separação clara entre receita operacional e caixa disponível</div><div class="pcfi">Estrutura rotina de acompanhamento financeiro semanal</div><div class="pcfi">Experiência com precificação baseada em custo real + valor percebido</div><div style="margin-top:10px"><span class="chip co">Em revisão</span></div></div>
+    <div class="pcard"><div class="pct"><div class="pic" style="background:rgba(168,85,247,.1)">🏛️</div><div class="pcn">Gestão</div></div><div class="pcd">Estratégia, governança, rituais de gestão e tomada de decisão por dados.</div><div class="pcfi">Define KPIs e mantém dashboard atualizado semanalmente</div><div class="pcfi">Conduz reuniões com pauta, registra decisões, cobra execução</div><div class="pcfi">Toma decisões com base em dado — não por urgência ou intuição</div><div class="pcfi">Identifica desvio operacional antes de virar crise</div><div style="margin-top:10px"><span class="chip co">Em revisão</span></div></div>
+    <div class="pcard"><div class="pct"><div class="pic" style="background:var(--gd)">👥</div><div class="pcn">Pessoas</div></div><div class="pcd">Cultura, desenvolvimento, recrutamento e estrutura de responsabilidade.</div><div class="pcfi">Estrutura equipe com base em função e responsabilidade — não em organograma</div><div class="pcfi">Define critério de avaliação de performance com dado, não percepção</div><div class="pcfi">Recrutamento com critério técnico por função</div><div class="pcfi">Identifica se o problema é de pessoa ou de sistema antes de agir</div><div style="margin-top:10px"><span class="chip co">Em revisão</span></div></div>
+  </div></div>
+</div>
+
+<div class="pg" id="pg-perdas">
+  <div class="ph"><div class="ph-t">Mapa de Perdas</div><div class="ph-s">Onde a empresa está perdendo com a estrutura atual — base para a decisão de priorização</div></div>
+  <div class="body">
+    <div class="perdas-grid">
+      <div class="perda-card" style="border-top:3px solid var(--r)"><div class="perda-icon">💸</div><div class="perda-t">Retrabalho Operacional</div><div class="perda-val">~40%</div><div class="perda-d">dos casos reabrem por erro. Retrabalho em escritório jurídico = hora técnica cobrada e refeita = margem destruída sem faturamento adicional.</div></div>
+      <div class="perda-card" style="border-top:3px solid var(--r)"><div class="perda-icon">⏱️</div><div class="perda-t">Prazo Estourado</div><div class="perda-val">~38%</div><div class="perda-d">das entregas saem fora do prazo. Além do risco jurídico de perda processual, impacta percepção de qualidade e retenção de cliente.</div></div>
+      <div class="perda-card" style="border-top:3px solid var(--o)"><div class="perda-icon">🧠</div><div class="perda-t">Dependência do Dono</div><div class="perda-val">Alta</div><div class="perda-d">Caroline aprova 7 de 12 atividades críticas. Cada demanda que passa por ela é tempo estratégico perdido e capacidade operacional limitada.</div></div>
+      <div class="perda-card" style="border-top:3px solid var(--o)"><div class="perda-icon">📉</div><div class="perda-t">Margem Comprimida</div><div class="perda-val">-10.2pp</div><div class="perda-d">Margem bruta 17.8% vs meta mínima 28%. Precificação sem método corrói margem de contribuição real do escritório.</div></div>
+      <div class="perda-card" style="border-top:3px solid var(--y)"><div class="perda-icon">📋</div><div class="perda-t">Ausência de Processo</div><div class="perda-val">0 / 3</div><div class="perda-d">Nenhum dos 3 processos críticos documentado. Qualidade varia conforme quem executa. Impossível treinar ou escalar.</div></div>
+      <div class="perda-card" style="border-top:3px solid var(--y)"><div class="perda-icon">🎯</div><div class="perda-t">Gestão sem Dado</div><div class="perda-val">~80%</div><div class="perda-d">das decisões tomadas sem indicador. Problemas corrigidos reativamente quando já viraram crise — não identificados com antecedência.</div></div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--y)"><div class="st">Leitura Consolidada</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+        <div><div class="lbl" style="color:var(--r)">O que está sangrando agora</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Retrabalho consome margem. Prazo estourado compromete reputação. Dependência do dono limita crescimento sem caos.</div></div>
+        <div><div class="lbl" style="color:var(--o)">Onde está a causa raiz</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Operação sem processo + Gestão sem indicador. Resolvendo esses dois, as perdas reduzem e o dono se libera para o estratégico.</div></div>
+        <div><div class="lbl" style="color:var(--g)">O que muda em 16 semanas</div><div style="font-size:11.5px;color:var(--t2);line-height:1.6">Processos documentados + KPIs ativos + gestão quinzenal = retrabalho cai, prazo melhora, margem começa a subir.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav,.nav-sub').forEach(n=>n.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  var p=document.getElementById('pg-'+id);
+  if(p)p.classList.add('on');
+  var nm={dash:0,mapa:1,imersao:2,diag:3,prio:4,arq:5,exec:7,ctrl:8,consol:9,perfil:11,perdas:12};
+  var navs=document.querySelectorAll('.nav');
+  if(nm[id]!==undefined&&navs[nm[id]])navs[nm[id]].classList.add('on');
+  var subs={blueprint:0,okr:1,raci:2};
+  var nsubs=document.querySelectorAll('.nav-sub');
+  if(subs[id]!==undefined&&nsubs[subs[id]])nsubs[subs[id]].classList.add('on');
+  var tm={dash:0,imersao:1,arq:2,ctrl:3,consol:4};
+  var tabs=document.querySelectorAll('.tab');
+  if(tm[id]!==undefined&&tabs[tm[id]])tabs[tm[id]].classList.add('on');
+}
+</script>
+</body>
+</html>

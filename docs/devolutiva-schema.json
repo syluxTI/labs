@@ -1,0 +1,329 @@
+{
+  "name": "submit_devolutiva",
+  "description": "Submete o relatório Insight 360° Estratégico completo com todas as 13 seções do diagnóstico de maturidade empresarial.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "capa",
+      "perfil_empresa",
+      "resumo_executivo",
+      "priorizacao_matematica",
+      "ranking_urgencia",
+      "visao_360",
+      "analise_gap",
+      "pontos_criticos",
+      "contradicoes",
+      "diagnostico_completo",
+      "objetivos_anuais",
+      "cronograma",
+      "conclusao"
+    ],
+    "properties": {
+      "capa": {
+        "type": "object",
+        "required": ["empresa", "subtitulo", "marca", "data"],
+        "properties": {
+          "empresa": { "type": "string", "description": "Nome da empresa" },
+          "subtitulo": { "type": "string", "description": "Insight 360° Estratégico — Diagnóstico de Maturidade Empresarial" },
+          "marca": { "type": "string", "description": "BRL Vanguard" },
+          "data": { "type": "string", "description": "Data no formato YYYY-MM-DD" }
+        }
+      },
+      "perfil_empresa": {
+        "type": "object",
+        "required": ["descricao", "classificacao_nivel", "citacao"],
+        "properties": {
+          "descricao": { "type": "string", "description": "Parágrafo profissional descrevendo a empresa, seu contexto e momento atual" },
+          "proprietario": { "type": "string", "description": "Nome do proprietário (extrair das respostas ou 'Não informado')" },
+          "faturamento_medio": { "type": "string", "description": "Ex: R$ 85.000/mês" },
+          "segmento": { "type": "string", "description": "Segmento de atuação" },
+          "momento_estrategico": { "type": "string", "description": "Ex: Expansão, Reestruturação, Consolidação" },
+          "localizacao": { "type": "string", "description": "Cidade/Estado" },
+          "classificacao_geral": { "type": "string", "description": "Ex: Fragilidade Relevante (2,87)" },
+          "classificacao_nivel": {
+            "type": "string",
+            "enum": ["critico", "fragilidade_relevante", "em_desenvolvimento", "estruturado"]
+          },
+          "citacao": { "type": "string", "description": "Frase de destaque que sintetize o momento da empresa (estilo citação)" }
+        }
+      },
+      "resumo_executivo": {
+        "type": "object",
+        "required": ["titulo", "descricao", "pontos_chave", "nota_media_geral"],
+        "properties": {
+          "titulo": { "type": "string", "description": "Título forte do resumo executivo" },
+          "descricao": { "type": "string", "description": "Parágrafo introdutório do diagnóstico" },
+          "pontos_chave": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "3 pontos-chave como strings (não objetos)"
+          },
+          "nota_media_geral": { "type": "number", "description": "Média Likert das 5 áreas (escala 0-5)" }
+        }
+      },
+      "priorizacao_matematica": {
+        "type": "object",
+        "required": ["titulo", "tabela", "foco_estrategico", "foco_estrategico_indice"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "tabela": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "maturidade", "status", "peso", "gap", "indice", "ranking"],
+              "properties": {
+                "area": { "type": "string" },
+                "maturidade": { "type": "number" },
+                "status": {
+                  "type": "string",
+                  "enum": ["critico", "maior_gap", "alerta", "em_desenvolvimento", "estruturado"]
+                },
+                "peso": { "type": "integer" },
+                "gap": { "type": "number" },
+                "indice": { "type": "number" },
+                "ranking": { "type": "integer" }
+              }
+            }
+          },
+          "foco_estrategico": { "type": "string" },
+          "foco_estrategico_indice": { "type": "number" }
+        }
+      },
+      "ranking_urgencia": {
+        "type": "object",
+        "required": ["titulo", "descricao", "ranking", "insight_estrategico"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "descricao": { "type": "string" },
+          "ranking": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "indice"],
+              "properties": {
+                "area": { "type": "string" },
+                "indice": { "type": "number" }
+              }
+            }
+          },
+          "insight_estrategico": { "type": "string" }
+        }
+      },
+      "visao_360": {
+        "type": "object",
+        "required": ["titulo", "diagnostico_geral", "maior_gap", "media_geral", "meta_minima", "radar"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "diagnostico_geral": { "type": "string" },
+          "maior_gap": {
+            "type": "object",
+            "required": ["area", "nota", "descricao"],
+            "properties": {
+              "area": { "type": "string" },
+              "nota": { "type": "number", "description": "Nota de maturidade da área com maior gap" },
+              "descricao": { "type": "string" }
+            }
+          },
+          "media_geral": { "type": "number" },
+          "meta_minima": { "type": "number" },
+          "radar": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "nota"],
+              "properties": {
+                "area": { "type": "string" },
+                "nota": { "type": "number" }
+              }
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        }
+      },
+      "analise_gap": {
+        "type": "object",
+        "required": ["titulo", "tabela"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "tabela": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "maturidade", "gap", "observacao"],
+              "properties": {
+                "area": { "type": "string" },
+                "maturidade": { "type": "number" },
+                "gap": { "type": "number" },
+                "observacao": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "pontos_criticos": {
+        "type": "object",
+        "required": ["titulo", "pontos"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "pontos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["titulo", "descricao", "risco", "nivel"],
+              "properties": {
+                "titulo": { "type": "string" },
+                "descricao": { "type": "string" },
+                "risco": { "type": "integer", "minimum": 0, "maximum": 10 },
+                "nivel": { "type": "string", "enum": ["CRÍTICO", "ALTO", "MÉDIO"] }
+              }
+            }
+          }
+        }
+      },
+      "contradicoes": {
+        "type": "object",
+        "required": ["titulo", "internas", "cruzadas", "percepcao_inflada"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "internas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "evidencia", "interpretacao"],
+              "properties": {
+                "area": { "type": "string" },
+                "evidencia": { "type": "string" },
+                "interpretacao": { "type": "string" }
+              }
+            }
+          },
+          "cruzadas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area_a", "area_b", "evidencia", "risco"],
+              "properties": {
+                "area_a": { "type": "string" },
+                "area_b": { "type": "string" },
+                "evidencia": { "type": "string" },
+                "risco": { "type": "string" }
+              }
+            }
+          },
+          "percepcao_inflada": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["area", "pontos_criticos", "impacto"],
+              "properties": {
+                "area": { "type": "string" },
+                "pontos_criticos": { "type": "string" },
+                "impacto": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "diagnostico_completo": {
+        "type": "object",
+        "required": ["titulo", "tabela", "acao_imediata_30_dias"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "tabela": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ponto_critico", "risco_principal", "causa_raiz", "solucao_imediata"],
+              "properties": {
+                "ponto_critico": { "type": "string" },
+                "risco_principal": { "type": "string" },
+                "causa_raiz": { "type": "string" },
+                "solucao_imediata": { "type": "string" }
+              }
+            }
+          },
+          "acao_imediata_30_dias": { "type": "string" }
+        }
+      },
+      "objetivos_anuais": {
+        "type": "object",
+        "required": ["titulo", "objetivo_anual", "key_results", "kpis"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "objetivo_anual": { "type": "string" },
+          "key_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "descricao", "meta"],
+              "properties": {
+                "id": { "type": "string", "description": "Ex: KR1, KR2, KR3" },
+                "descricao": { "type": "string" },
+                "meta": { "type": "string" },
+                "prazo": { "type": "string" }
+              }
+            }
+          },
+          "kpis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["nome", "meta"],
+              "properties": {
+                "nome": { "type": "string" },
+                "meta": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "cronograma": {
+        "type": "object",
+        "required": ["titulo", "fases"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "fases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["fase", "nome", "periodo", "foco"],
+              "properties": {
+                "fase": { "type": "integer" },
+                "nome": { "type": "string" },
+                "periodo": { "type": "string", "description": "Ex: M1–M2" },
+                "foco": { "type": "string" }
+              }
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        }
+      },
+      "conclusao": {
+        "type": "object",
+        "required": ["titulo", "descricao", "diretrizes", "resultado_esperado"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "descricao": { "type": "string" },
+          "diretrizes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["titulo", "descricao"],
+              "properties": {
+                "titulo": { "type": "string" },
+                "descricao": { "type": "string" }
+              }
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "resultado_esperado": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário Editorial — Academia Empresarial</title>
+<style>
+:root{
+  color-scheme:light;
+  --verde:#233F26;--verde-900:#18301B;--verde-700:#2E5A34;--verde-500:#3F7A47;--verde-300:#6B9E73;
+  --cinza:#686969;--cinza-700:#4D4E4E;--cinza-300:#9A9B9B;
+  --creme:#F4F6F4;--creme-2:#E6EBE6;--borda:#CFD6CF;
+  --texto:#1F241F;--texto-suave:#5C665D;--branco:#FFFFFF;--alerta:#7A2E2E;
+  --f-alc:#6B9E73;--f-ide:#686969;--f-dif:#3F7A47;--f-ven:#233F26;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--creme)}
+.pnc-root{font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:var(--creme);min-height:100vh;display:flex;line-height:1.5}
+.pnc-root h1,.pnc-root h2,.pnc-root h3{font-family:Arial,Helvetica,sans-serif;color:var(--verde);margin:0}
+::selection{background:var(--creme-2);color:var(--verde)}
+
+.pnc-sidebar{width:260px;flex-shrink:0;background:linear-gradient(180deg,var(--verde) 0%,var(--verde-900) 100%);color:var(--creme);padding:28px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.pnc-logo{display:block;width:100%;max-width:196px;height:auto;color:var(--creme);margin-bottom:12px}
+.pnc-brand-sub{font-size:12px;color:var(--creme-2);opacity:.8;margin:0 0 26px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.pnc-steps{list-style:none;margin:0;padding:0}
+.pnc-step{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:10px;cursor:pointer;position:relative;transition:background .15s}
+.pnc-step:hover{background:rgba(255,255,255,.06)}
+.pnc-step.active{background:rgba(244,246,244,.14)}
+.pnc-step:focus-visible{outline:2px solid var(--creme-2)}
+.pnc-step-marker{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600;color:rgba(255,255,255,.55);background:rgba(0,0,0,.15)}
+.pnc-step.active .pnc-step-marker{border-color:var(--creme-2);color:var(--verde);background:var(--creme-2)}
+.pnc-step.done .pnc-step-marker{border-color:var(--creme-2);color:var(--creme-2);background:transparent}
+.pnc-step.active.done .pnc-step-marker{color:var(--verde);background:var(--creme-2)}
+.pnc-step-label{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.8);padding-top:3px}
+.pnc-step.active .pnc-step-label{color:var(--creme);font-weight:600}
+.pnc-step-line{position:absolute;left:21px;top:36px;width:2px;height:calc(100% - 10px);background:rgba(255,255,255,.12)}
+.pnc-step:last-child .pnc-step-line{display:none}
+.pnc-step.done .pnc-step-line{background:rgba(244,246,244,.4)}
+.pnc-progress-wrap{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15)}
+.pnc-progress-label{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:8px}
+.pnc-progress-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.pnc-progress-fill{height:100%;background:linear-gradient(90deg,var(--verde-500),var(--verde-300));border-radius:4px;transition:width .3s}
+.pnc-progress-pct{font-variant-numeric:tabular-nums;font-size:12px;color:var(--creme-2);margin-top:6px}
+
+.pnc-main{flex:1;padding:44px 56px 100px;max-width:1060px}
+.pnc-header{margin-bottom:28px}
+.pnc-eyebrow{font-size:12.5px;color:var(--verde-500);font-weight:600;margin-bottom:8px}
+.pnc-header h1{font-size:32px;font-weight:600;margin-bottom:8px;line-height:1.1}
+.pnc-header p{color:var(--texto-suave);font-size:15px;max-width:64ch;margin:0}
+.pnc-panel{background:var(--branco);border:1px solid var(--borda);border-radius:16px;padding:30px 34px;box-shadow:0 1px 2px rgba(35,63,38,.05)}
+.pnc-panel+.pnc-panel{margin-top:20px}
+.pnc-panel h3{font-size:17px;margin-bottom:12px}
+.pnc-hint{font-size:13px;color:var(--texto-suave)}
+.pnc-field{margin-bottom:22px}
+.pnc-field:last-child{margin-bottom:0}
+.pnc-field>label{display:block;font-size:13.5px;font-weight:600;color:var(--verde);margin-bottom:4px}
+.pnc-field .pnc-hint{margin-bottom:8px}
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;border:1.5px solid var(--borda);background:var(--creme);border-radius:9px;padding:10px 12px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:var(--texto);transition:border-color .15s,background .15s;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde-500);background:var(--branco)}
+textarea{resize:vertical;min-height:76px}
+.pnc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+
+.pnc-callout{border:1.5px solid var(--verde-500);background:var(--creme-2);border-radius:13px;padding:16px 18px;font-size:14px;margin-bottom:22px}
+.pnc-callout b{color:var(--verde)}
+.pnc-callout p{margin:0}
+.pnc-steplist{list-style:none;counter-reset:ps;margin:0;padding:0}
+.pnc-steplist>li{counter-increment:ps;position:relative;padding:0 0 26px 44px;border-left:2px solid var(--creme-2);margin-left:14px}
+.pnc-steplist>li:last-child{border-left-color:transparent;padding-bottom:0}
+.pnc-steplist>li::before{content:counter(ps);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--verde);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pnc-steplist .onde{display:inline-block;font-size:11.5px;font-weight:700;color:var(--verde-500);background:var(--creme-2);border-radius:20px;padding:2px 10px;margin-bottom:6px;letter-spacing:.02em}
+.pnc-steplist h4{margin:0 0 5px;font-size:16px;color:var(--verde)}
+.pnc-steplist>li>p{margin:0;font-size:14.5px}
+.pnc-steplist dl{margin:10px 0 0;display:grid;gap:7px}
+.pnc-steplist dl>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;font-size:13.8px}
+.pnc-steplist dt{font-weight:700;color:var(--verde-700)}
+.pnc-steplist dd{margin:0;color:var(--texto-suave)}
+
+.pnc-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pnc-rule{border:1.5px solid var(--borda);border-radius:13px;padding:18px;background:var(--creme)}
+.pnc-rule b{display:block;color:var(--verde);font-size:16px;margin-bottom:6px}
+.pnc-rule p{margin:0;font-size:14px}
+.pnc-ol{margin:0;padding-left:20px}
+.pnc-ol li{margin-bottom:8px;font-size:14.5px}
+.pnc-cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pnc-cycle span.arrow{color:var(--texto-suave)}
+.pnc-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pnc-checks h4{color:var(--verde-500);font-size:15px;margin:0 0 8px}
+.pnc-checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0;cursor:pointer}
+.pnc-checkline input{accent-color:var(--verde-500);width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.pnc-checkline.on span{color:var(--texto-suave);text-decoration:line-through}
+
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.tag.f-ALCANCE{background:var(--creme-2);color:#2F5C36;border:1px solid #C3D8C6}
+.tag.f-IDENTIDADE{background:#EDEEED;color:var(--cinza-700);border:1px solid #D3D5D3}
+.tag.f-DIFERENCIACAO{background:var(--verde-500);color:#fff}
+.tag.f-VENDA{background:var(--verde);color:#fff}
+
+.pnc-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;align-items:start}
+.pnc-mix{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pnc-mini{border:1.5px solid var(--borda);border-radius:11px;padding:8px 14px;background:var(--creme);min-width:124px}
+.pnc-mini.ok{border-color:var(--verde-500)}
+.pnc-mini .l{font-size:12px;color:var(--texto-suave)}
+.pnc-mini .v{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;color:var(--verde)}
+.pnc-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1.5px solid var(--borda);background:var(--creme);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--texto);min-height:38px}
+.chip.on{border-color:var(--verde);background:var(--verde);color:#fff;font-weight:600}
+.chip:focus-visible{outline:2px solid var(--verde-500)}
+.pnc-filters .sep{width:1px;background:var(--borda);margin:0 4px}
+
+.pnc-days{display:grid;gap:14px;margin-top:20px}
+.day{background:var(--branco);border:1.5px solid var(--borda);border-left:5px solid var(--f-alc);border-radius:14px;padding:18px 22px}
+.day.f-IDENTIDADE{border-left-color:var(--f-ide)}
+.day.f-DIFERENCIACAO{border-left-color:var(--f-dif)}
+.day.f-VENDA{border-left-color:var(--f-ven)}
+.day.st-Publicado{background:var(--creme)}
+.day-top{display:grid;grid-template-columns:72px minmax(0,1fr) 150px;gap:16px;align-items:start}
+.day-num{text-align:center;border-right:1px solid var(--borda);padding-right:12px}
+.day-num .n{font-size:30px;font-weight:600;color:var(--verde);line-height:1;font-variant-numeric:tabular-nums}
+.day-num .d{font-variant-numeric:tabular-nums;font-size:12px;color:var(--texto-suave);margin-top:4px;white-space:nowrap}
+.day-num .w{font-size:12px;color:var(--verde-500);font-weight:600}
+.day-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.minilabel{display:block;font-size:11px;font-weight:700;color:var(--texto-suave);margin-bottom:3px;letter-spacing:.02em}
+.day-selects select,.day-status select{min-height:38px;padding:7px 9px;font-size:13.5px}
+.day-status select{font-weight:600}
+.day-status select.s-Gravado{border-color:var(--verde-500);color:var(--verde-700);background:var(--creme-2)}
+.day-status select.s-Publicado{border-color:var(--verde);color:#fff;background:var(--verde)}
+.day-main{margin-top:16px;display:grid;gap:12px}
+.day-main .pnc-field{margin-bottom:0}
+.day-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.day details{margin-top:14px}
+.day summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--verde);padding:6px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.day summary::-webkit-details-marker{display:none}
+.day summary::before{content:"+";display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--creme-2);align-items:center;justify-content:center;color:var(--verde-500);font-size:14px;font-weight:700}
+.day details[open] summary::before{content:"\2013"}
+.day-body{display:grid;gap:14px;padding-top:8px}
+.ficha-pull{border:1.5px dashed var(--verde-500);border-radius:10px;padding:10px 14px;font-size:14px;background:var(--creme)}
+.ficha-pull .l{font-size:11.5px;font-weight:700;color:var(--verde-500);margin-bottom:3px;letter-spacing:.02em}
+.ficha-pull .empty{color:var(--texto-suave);font-style:italic}
+.roteiro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roteiro .pnc-field{margin-bottom:0}
+.roteiro textarea{min-height:64px;font-size:14px}
+.empty-list{text-align:center;padding:40px;color:var(--texto-suave);font-style:italic}
+
+.pnc-table{width:100%;border-collapse:collapse}
+.pnc-table th{text-align:left;font-size:12px;color:var(--texto-suave);font-weight:600;padding:0 10px 8px;border-bottom:1.5px solid var(--borda)}
+.pnc-table td{padding:8px 10px;border-bottom:1px solid var(--creme-2);vertical-align:top;font-size:14px}
+.pnc-table td.num,.pnc-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pnc-table input{min-height:40px;padding:8px;text-align:right;font-variant-numeric:tabular-nums}
+.pnc-table tr.hl td{background:var(--creme-2)}
+.scroll{overflow-x:auto}
+
+.pnc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.pnc-btn{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:14px;border-radius:10px;padding:12px 22px;cursor:pointer;border:none;transition:all .15s;min-height:44px}
+.pnc-btn-primary{background:var(--verde);color:var(--creme)}
+.pnc-btn-primary:hover{background:var(--verde-900)}
+.pnc-btn-ghost{background:transparent;color:var(--verde);border:1.5px solid var(--borda)}
+.pnc-btn-ghost:hover{border-color:var(--verde-500)}
+.pnc-btn-acento{background:var(--verde-500);color:#fff}
+.pnc-btn-acento:hover{background:var(--verde-700)}
+.pnc-btn-danger{background:var(--alerta);color:#fff}
+.pnc-btn:disabled{opacity:.4;cursor:not-allowed}
+.pnc-btn:focus-visible{outline:2px solid var(--verde-500);outline-offset:2px}
+
+.pnc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.pnc-card{border:1.5px solid var(--borda);border-radius:13px;padding:18px;background:var(--creme)}
+.pnc-card .lbl{font-size:12.5px;color:var(--texto-suave);font-weight:600;margin-bottom:8px}
+.pnc-card .val{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;color:var(--verde)}
+.pnc-card.destaque{background:linear-gradient(135deg,var(--verde),var(--verde-900));border-color:var(--verde)}
+.pnc-card.destaque .lbl{color:var(--creme-2)}
+.pnc-card.destaque .val{color:var(--creme)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:14px}
+.bar .track{height:10px;background:var(--creme-2);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px}
+.bar .v{font-variant-numeric:tabular-nums;font-size:13px;text-align:right;white-space:nowrap}
+
+.pnc-plan{background:var(--branco);border:1.5px solid var(--borda);border-radius:14px;padding:34px 38px;font-size:14px;line-height:1.6;margin-top:20px}
+.pnc-plan-logo{width:200px;max-width:60%;height:auto;color:var(--verde);display:block;margin-bottom:20px}
+.pnc-plan h2{font-size:22px;border-bottom:3px solid var(--verde);padding-bottom:10px;margin-bottom:6px;color:var(--verde)}
+.pnc-plan .sub{color:var(--texto-suave);font-size:13px;margin-bottom:22px}
+.pnc-plan h4{color:var(--verde-500);font-size:16px;margin:24px 0 8px}
+.pnc-plan table{width:100%;border-collapse:collapse;font-size:13px}
+.pnc-plan th{background:var(--verde);color:#fff;text-align:left;padding:8px 10px;font-size:12px}
+.pnc-plan td{padding:7px 10px;border-bottom:1px solid var(--borda);vertical-align:top}
+.pnc-plan .empty{color:var(--texto-suave);font-style:italic}
+
+.pnc-toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--verde);color:var(--creme);padding:11px 22px;border-radius:30px;font-size:13px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.pnc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pnc-confirm{display:none;margin-top:14px;padding:14px 16px;border:1.5px solid var(--alerta);background:#F6EFEF;border-radius:11px;font-size:14px}
+.pnc-confirm.show{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+@media print{
+  .pnc-sidebar,.pnc-header,.pnc-nav,.pnc-toast,.no-print{display:none !important}
+  .pnc-main{padding:0;max-width:100%}
+  .pnc-plan{border:none;padding:0}
+}
+@media (max-width:980px){.pnc-main{padding:36px 30px 90px}}
+@media (max-width:860px){
+  .pnc-root{flex-direction:column}
+  .pnc-sidebar{width:100%;height:auto;position:relative;padding:18px}
+  .pnc-logo{max-width:172px}
+  .pnc-brand-sub{margin-bottom:14px}
+  .pnc-steps{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}
+  .pnc-step{flex-direction:column;align-items:center;text-align:center;min-width:84px;padding:8px 4px}
+  .pnc-step-line{display:none}
+  .pnc-step-label{font-size:11px;padding-top:0}
+  .pnc-progress-wrap{margin-top:12px;padding-top:12px}
+  .pnc-rules,.pnc-checks{grid-template-columns:1fr}
+  .pnc-steplist dl>div{grid-template-columns:1fr;gap:1px}
+}
+@media (max-width:640px){
+  .pnc-main{padding:24px 16px 80px}
+  .pnc-panel{padding:22px 18px}
+  .pnc-header h1{font-size:26px}
+  .pnc-row,.day-pair,.roteiro,.day-selects{grid-template-columns:1fr}
+  .pnc-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .day{padding:16px}
+  .day-top{grid-template-columns:58px minmax(0,1fr)}
+  .day-status{grid-column:1/-1}
+  .bar{grid-template-columns:110px minmax(0,1fr) 58px}
+  .pnc-plan{padding:20px 16px}
+  .pnc-steplist>li{padding-left:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+<script>window.BRL_PREENCHER={};</script>
+<script src="./ponte.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="logo-ae" viewBox="0 0 1886.9 530.21"><g id="Camada_1-2" data-name="Camada 1"><g><path fill="currentColor" d="M583.19,238.4l-254.98,77.71c-10.59,3.23-20.06,9.35-27.35,17.67h0c-7.3-8.33-16.77-14.44-27.35-17.67L18.52,238.4,0,293.95l267.08,81.4c3.32,15.59,17.2,27.33,33.78,27.33s30.45-11.74,33.77-27.33l267.08-81.4L583.19,238.4Z"/><polygon fill="currentColor" opacity=".55" points="565.22 202.72 374.73 272.06 300.86 298.95 226.98 272.06 36.49 202.72 53.78 155.24 234.2 220.9 124.1 63.68 165.5 34.69 275.59 191.92 275.59 0 326.12 0 326.12 191.92 436.22 34.69 477.61 63.68 367.51 220.92 547.93 155.24 565.22 202.72"/><g><g><path fill="currentColor" d="M747.9,27.63h27.17l69.25,171.92h-26.65l-14.64-36.84h-82.57l-15.15,36.84h-26.65L747.9,27.63ZM729.09,140.5h65.06l-32.14-82.04h-.52L729.09,140.5Z"/><path fill="currentColor" d="M943.09,176.96q8.09-2.22,15.28-6.15t13.07-9.67,10.32-12.53l20.38,13.32q-5.75,9.41-13.98,17.11-8.23,7.72-18.03,12.94-9.8,5.23-20.9,8.23-11.11,3-22.87,3.01-18.8,0-35.15-7.06-16.33-7.06-28.61-19.2-12.27-12.16-19.33-28.49-7.06-16.32-7.05-34.62,0-18.55,7.05-35.01,7.05-16.46,19.33-28.61,12.29-12.16,28.61-19.21,16.33-7.05,35.15-7.06,11.77,0,23,3.01,11.23,3.02,20.9,8.36,9.66,5.36,17.9,12.94,8.23,7.58,13.98,16.98l-20.38,13.33q-4.44-6.79-10.32-12.55-5.88-5.75-13.07-9.79-7.18-4.06-15.28-6.15-8.11-2.08-16.73-2.08-13.59,0-25.47,5.1-11.89,5.09-20.91,13.97-9.01,8.89-14.11,20.91-5.09,12.02-5.09,25.86,0,13.59,5.09,25.47,5.1,11.91,14.11,20.79,9.01,8.87,21.04,13.97,12.01,5.09,25.34,5.1Q934.99,179.18,943.09,176.96"/><path fill="currentColor" d="M1068.64,27.63h27.17l69.24,171.92h-26.65l-14.63-36.84h-82.57l-15.15,36.84h-26.66L1068.64,27.63ZM1049.82,140.5h65.07l-32.14-82.04h-.53L1049.82,140.5Z"/><path fill="currentColor" d="M1234.77,199.56h-60.62V27.62h60.62q20.63,0,36.97,6.8t27.57,18.42,17.38,27.31,6.13,33.44-6.13,33.45-17.38,27.3-27.57,18.42T1234.77,199.56M1234.77,50.88h-36.06v125.42h36.06q14.36,0,26.13-4.57,11.76-4.57,19.99-13.07,8.22-8.48,12.67-19.99,4.44-11.49,4.44-25.08,0-13.84-4.44-25.22-4.44-11.36-12.67-19.85-8.24-8.49-19.99-13.07Q1249.14,50.89,1234.77,50.88"/><polygon fill="currentColor" points="1460.32 199.56 1340.65 199.56 1340.65 27.63 1459.01 27.63 1459.01 50.62 1365.21 50.62 1365.21 100.26 1457.45 100.26 1457.45 123 1365.21 123 1365.21 176.56 1460.32 176.56 1460.32 199.56"/><polygon fill="currentColor" points="1489.48 27.63 1515.34 27.63 1569.18 162.97 1569.7 162.97 1623.52 27.63 1649.14 27.63 1664.29 199.55 1639.46 199.55 1634.24 141.02 1629.01 72.56 1628.49 72.05 1581.46 194.6 1557.68 194.6 1510.12 72.56 1509.6 72.05 1504.64 141.02 1499.67 199.55 1474.59 199.55 1489.48 27.63"/><rect fill="currentColor" x="1687.85" y="27.63" width="24.56" height="171.93"/><path fill="currentColor" d="M1790.49,27.63h27.17l69.24,171.92h-26.65l-14.63-36.84h-82.57l-15.16,36.84h-26.65L1790.49,27.63ZM1771.67,140.5h65.07l-32.14-82.04h-.53L1771.67,140.5Z"/></g><g><path fill="currentColor" d="M767.14,355.26h-91.33v-121.16h90.41v25.6h-62.61v22.09h60.22v24.68h-60.22v23.2h63.53V355.26Z"/><path fill="currentColor" d="M792.18,234.1h30.39l30.75,79.92h.36l30.75-79.92h30.57l11.05,121.16h-28.17l-3.69-41.24-1.47-37.56-.37-1.48-25.96,76.79h-25.6l-25.96-75.5-.37-1.47-1.47,39.22-3.87,41.24h-27.99L792.18,234.1Z"/><path fill="currentColor" d="M995.65,314.94h-24.3v40.32h-27.81v-121.16h52.11q11.05,0,19.43,3.32t14.08,8.93,8.57,12.98,2.85,15.65-2.85,15.56-8.57,12.61-14.08,8.57T995.65,314.94ZM995.65,260.25h-24.3v29.46h24.3q3.68,0,6.82-.92,3.12-.92,5.43-2.76,2.3-1.84,3.59-4.6,1.28-2.77,1.29-6.45,0-3.68-1.29-6.44-1.29-2.77-3.59-4.61-2.31-1.84-5.43-2.76Q999.33,260.25,995.65,260.25Z"/><path fill="currentColor" d="M1054.58,355.26v-121.16h56.16q11.05,0,19.42,3.04t14,8.38,8.47,12.61,2.85,15.56q0,11.42-6.72,20.26-6.72,8.84-17.4,13.44l27.62,47.87h-30.57l-23.93-43.45h-22.1v43.45H1054.58ZM1110.74,260.25h-28.36v27.25h28.36q3.68,0,6.81-.73,3.13-.74,5.34-2.4,2.21-1.65,3.5-4.23,1.28-2.58,1.29-6.26,0-3.68-1.29-6.17-1.29-2.49-3.5-4.24-2.21-1.74-5.34-2.48Q1114.42,260.25,1110.74,260.25Z"/><path fill="currentColor" d="M1261.91,355.26h-91.33v-121.16h90.41v25.6h-62.61v22.09h60.22v24.68h-60.22v23.2h63.53V355.26Z"/><path fill="currentColor" d="M1348.45,265.78q-2.21-2.03-5.15-3.78t-6.54-3.13-7.27-2.21-7.37-.83q-7.37,0-11.23,2.86-3.87,2.85-3.87,8.01,0,2.39,1.01,4.32,1.01,1.94,2.95,3.41,1.93,1.48,4.51,2.76,2.58,1.29,5.71,2.4,6.81,2.39,15.38,4.88,8.56,2.48,15.92,6.62,7.37,4.15,12.43,10.78,5.06,6.62,5.07,17.49,0,8.66-3.41,15.74-3.41,7.09-9.76,11.97-6.35,4.88-15.28,7.64-8.94,2.76-19.8,2.76-7.55,0-14.73-1.47-7.18-1.47-13.62-3.96-6.45-2.48-11.79-5.8-5.34-3.31-9.21-7.18l16.21-18.97q2.21,2.4,5.98,4.7,3.78,2.31,8.2,3.96,4.42,1.66,9.39,2.76,4.97,1.11,9.76,1.11,4.6,0,8.1-.74,3.49-.73,5.89-2.3,2.39-1.56,3.68-3.78,1.29-2.21,1.29-5.15,0-2.95-1.56-5.07-1.57-2.11-4.24-3.86-2.67-1.75-6.26-3.04-3.59-1.29-7.64-2.58-7-2.02-14.64-4.6-7.64-2.58-14.18-6.72-6.54-4.15-10.68-10.41-4.14-6.25-4.14-15.83,0-8.66,3.13-15.56,3.13-6.91,9.02-11.79,5.89-4.87,14.27-7.55,8.38-2.66,18.51-2.67,6.63,0,12.98,1.2,6.35,1.2,11.97,3.41,5.61,2.21,10.22,5.06,4.6,2.86,7.36,6.35L1348.45,265.78Z"/><path fill="currentColor" d="M1419.71,234.1h31.67l46.04,121.16h-30.38l-8.11-20.99h-46.95l-7.92,20.99h-30.38L1419.71,234.1ZM1420.63,311.07h29.83l-14.73-44.37h-.37L1420.63,311.07Z"/><path fill="currentColor" d="M1508.47,355.26v-121.16h56.16q11.05,0,19.42,3.04t14,8.38,8.47,12.61,2.85,15.56q0,11.42-6.72,20.26-6.72,8.84-17.4,13.44l27.62,47.87h-30.57l-23.93-43.45h-22.1v43.45H1508.47ZM1564.63,260.25h-28.36v27.25h28.36q3.68,0,6.81-.73,3.13-.74,5.34-2.4,2.21-1.65,3.5-4.23,1.28-2.58,1.29-6.26,0-3.68-1.29-6.17-1.29-2.49-3.5-4.24-2.21-1.74-5.34-2.48Q1568.31,260.25,1564.63,260.25Z"/><path fill="currentColor" d="M1652.27,355.26h-27.8v-121.16h27.8V355.26Z"/><path fill="currentColor" d="M1708.25,234.1h31.67l46.03,121.16h-30.38l-8.1-20.99h-46.96l-7.91,20.99h-30.39L1708.25,234.1ZM1709.17,311.07h29.83l-14.73-44.37h-.37L1709.17,311.07Z"/><path fill="currentColor" d="M1882.07,355.26h-85.07v-121.16h27.8v95.02h57.27V355.26Z"/></g></g><g><path fill="currentColor" d="M1037.57,508.31h-32.69v-73.16h30.58q7.34,0,12.34,1.44t8.12,3.95,4.5,6,1.39,7.62q0,4.78-2.33,8.9-2.34,4.11-7.68,6.67,6.9,2.33,10.01,7,3.11,4.67,3.12,10.34,0,4.34-1.45,8.17-1.45,3.84-4.73,6.73-3.28,2.89-8.5,4.61Q1045.02,508.31,1037.57,508.31M1019.56,464.39h15.68q5.33,0,7.95-2.34,2.61-2.33,2.61-6,0-1.67-.67-3.11-.66-1.45-1.94-2.39-1.28-.95-3.23-1.5-1.94-.56-4.5-.56h-15.9V464.39ZM1037.57,494.97q2.89,0,5.01-.67,2.11-.67,3.55-1.84,1.45-1.16,2.23-2.89.77-1.72.78-3.61,0-2-.78-3.67-.78-1.67-2.23-2.89-1.44-1.22-3.55-1.89-2.12-.67-5.01-.67h-18.01v18.13H1037.57Z"/><path fill="currentColor" d="M1083.6,508.31h-14.23v-53.6h12.23l.56,8.23q1.67-2.55,3.72-4.61t4.62-3.28,5.56-1.45,6.45.89l-.11,13.68q-3.67-1.22-7.06-1.06-3.4.17-6.01,1.78-2.61,1.62-4.17,4.62-1.56,3-1.56,7.34V508.31Z"/><rect fill="currentColor" x="1107.06" y="428.25" width="14.23" height="80.06"/><path fill="currentColor" d="M1233.17,500.19q-3.23,4.23-8.06,6.67t-10.96,2.45q-5.67,0-10.5-2.17-4.84-2.17-8.45-5.84-3.62-3.67-5.67-8.61-2.06-4.95-2.06-10.51,0-5.56,2.06-10.51,2.05-4.94,5.67-8.61,3.61-3.67,8.45-5.84,4.83-2.17,10.5-2.17,5.9,0,10.57,2.28,4.67,2.28,7.89,6.17l.11-35.25h8.12v80.06h-7.23L1233.17,500.19ZM1197.31,489.69q1.5,3.5,4.06,6.17,2.56,2.66,5.95,4.16,3.39,1.51,7.28,1.51,4.45,0,7.95-1.51,3.5-1.5,5.95-4.11,2.44-2.61,3.72-6.17,1.28-3.56,1.28-7.56,0-4.11-1.33-7.62-1.34-3.5-3.84-6.11-2.5-2.61-5.95-4.12-3.44-1.5-7.78-1.5-3.89,0-7.28,1.5-3.4,1.51-5.95,4.17-2.56,2.67-4.06,6.17-1.5,3.51-1.5,7.51Q1195.81,486.18,1197.31,489.69"/><path fill="currentColor" d="M1286.09,456.05h8.12v52.26h-7.34l-.33-9.79q-2.89,4.79-7.56,7.79t-10.79,3-10.28-1.95-6.73-5.28-3.67-7.84-1.11-9.5v-28.69h8.11v26.13q0,4.11.56,7.67.56,3.56,2.06,6.17,1.5,2.62,4.17,4.06,2.67,1.45,6.89,1.45,3.78,0,7.06-1.62,3.28-1.61,5.67-4.28,2.39-2.67,3.78-6.17,1.39-3.5,1.39-7.28V456.05Z"/><path fill="currentColor" d="M1349.47,495.97q-1.78,3-4.23,5.45t-5.44,4.22-6.45,2.72-7.34.95q-5.56,0-10.51-2.17-4.95-2.17-8.62-5.84-3.66-3.67-5.83-8.61-2.17-4.95-2.17-10.51,0-5.56,2.17-10.51,2.17-4.94,5.83-8.61,3.67-3.67,8.62-5.84,4.95-2.17,10.51-2.17,3.89,0,7.34.95,3.44.94,6.45,2.72,3,1.78,5.44,4.22,2.45,2.45,4.23,5.45l-7.23,4.23q-1.22-2-2.89-3.78-1.67-1.78-3.78-3.12-2.11-1.33-4.5-2.11-2.4-.78-5.06-.78-3.89,0-7.28,1.5-3.4,1.51-5.95,4.12-2.56,2.61-4.06,6.11-1.5,3.51-1.5,7.62,0,4.11,1.5,7.62,1.5,3.5,4.06,6.11,2.55,2.62,5.95,4.11,3.39,1.51,7.28,1.51,5.34,0,9.56-2.84,4.22-2.83,6.67-6.95L1349.47,495.97Z"/><path fill="currentColor" d="M1359.47,470.62l-5.44-5.9q1.66-1.77,4-3.5t5.11-3.11,6.12-2.23,7-.83q4.78,0,8.62,1.44,3.84,1.45,6.56,4.12,2.73,2.67,4.17,6.39,1.44,3.73,1.45,8.29v33.02h-7.23l-.45-8.23q-1.66,2.11-3.66,3.84-2.01,1.72-4.34,2.94-2.34,1.23-5.06,1.84-2.73.61-5.73.61-3.78,0-7.06-1.22-3.28-1.23-5.67-3.4-2.39-2.16-3.72-5.05-1.34-2.89-1.34-6.34,0-3.56,1.45-6.39,1.44-2.84,4.17-4.84,2.72-2,6.56-3.11,3.84-1.12,8.62-1.12h15.34v-1.33q0-6.78-3.28-10.23-3.28-3.44-9.17-3.45-2.78,0-5.23.67-2.44.67-4.61,1.78-2.17,1.11-4.01,2.5Q1360.81,469.17,1359.47,470.62M1388.94,485.18l-14.12-.11q-6.45-.11-9.79,2.17-3.33,2.28-3.33,5.84,0,1.66.67,3.17.66,1.5,2,2.66,1.33,1.17,3.28,1.89,1.94.73,4.61.73,3.45,0,6.51-1.17,3.05-1.17,5.28-3.23,2.22-2.05,3.56-4.83,1.33-2.78,1.33-6.12V485.18Z"/><path fill="currentColor" d="M1451.76,495.97q-1.78,2.78-4.06,5.17t-5.06,4.17-6,2.83-6.9,1.17v1.89q4.9,0,7.79,2.28,2.89,2.28,2.89,6.17,0,3.22-1.73,5.28-1.72,2.06-4.28,3.23-2.56,1.16-5.44,1.61-2.9.44-5.34.44-1.89,0-3.34-.05-1.44-.06-2.55-.28v-6q1.44.1,3.05.27,1.61.17,3.06.17,1,0,2.56-.17,1.55-.16,3-.66,1.44-.5,2.45-1.39,1-.9,1-2.45,0-1.45-.95-2.28-.94-.83-2.39-1.28-1.45-.44-3.22-.55-1.78-.12-3.34-.11v-6.56q-4.67-1.01-8.67-3.4-4-2.39-6.89-5.94-2.9-3.56-4.56-8.01-1.67-4.45-1.67-9.34,0-5.56,2.11-10.51,2.11-4.94,5.84-8.67,3.72-3.72,8.67-5.84,4.95-2.11,10.51-2.11,3.89,0,7.34.95,3.44.94,6.45,2.72,3,1.78,5.44,4.22,2.45,2.45,4.23,5.45l-7.23,4.23q-1.22-2-2.95-3.84-1.72-1.83-3.77-3.11-2.06-1.28-4.45-2.06-2.4-.78-5.06-.78-3.89,0-7.28,1.5-3.4,1.51-5.95,4.12-2.56,2.61-4.06,6.11-1.5,3.51-1.5,7.62,0,4.11,1.5,7.62,1.5,3.5,4.06,6.11,2.55,2.62,5.95,4.11,3.39,1.51,7.28,1.51,2.67,0,5.06-.78,2.39-.78,4.45-2.06,2.05-1.28,3.77-3.11,1.73-1.84,2.95-3.84L1451.76,495.97Z"/><path fill="currentColor" d="M1461.77,470.47l-5.45-5.89q1.67-1.78,4-3.5t5.12-3.11,6.11-2.23,7.01-.83q4.77,0,8.61,1.44,3.84,1.45,6.56,4.12,2.73,2.66,4.17,6.39,1.45,3.73,1.45,8.28v33.03h-7.23l-.45-8.23q-1.66,2.11-3.66,3.84-2.01,1.72-4.34,2.94-2.33,1.23-5.06,1.84-2.73.61-5.73.61-3.78,0-7.06-1.22-3.28-1.23-5.67-3.4-2.39-2.16-3.72-5.06-1.33-2.89-1.33-6.33,0-3.56,1.44-6.4,1.44-2.83,4.17-4.83,2.72-2,6.56-3.12,3.84-1.11,8.62-1.11h15.34v-1.33q0-6.78-3.28-10.23-3.28-3.45-9.17-3.45-2.78,0-5.23.67-2.44.67-4.61,1.78-2.17,1.11-4.01,2.5Q1463.1,469.03,1461.77,470.47M1493.57,435.45h-5.56q0,3.12-.78,4.34-.78,1.22-2.56,1.22-1.11,0-2.33-.95-1.23-.94-2.78-2-1.56-1.05-3.45-2-1.89-.94-4.45-.94-3.11,0-5,1.39-1.89,1.39-2.89,3.39-1,2-1.28,4.28-.28,2.28-.28,4.06h5.56q0-1,.17-2.06c.11-.7.33-1.35.66-1.95q.5-.88,1.28-1.44.78-.56,1.89-.56,1.45,0,2.84.95,1.39.94,2.89,2.05,1.5,1.12,3.33,2.06,1.84.95,4.17.95,2.23,0,3.79-.78,1.55-.78,2.66-2.34,1.11-1.55,1.62-3.94Q1493.57,438.79,1493.57,435.45M1491.23,485.04l-14.12-.11q-6.45-.11-9.78,2.17-3.34,2.28-3.34,5.83,0,1.67.67,3.17.66,1.5,2,2.67,1.33,1.17,3.28,1.89,1.94.73,4.61.72,3.45,0,6.51-1.16,3.05-1.17,5.28-3.23,2.22-2.05,3.56-4.83,1.33-2.78,1.33-6.12V485.04Z"/><path fill="currentColor" d="M1505.68,471.67q2.11-4.94,5.79-8.61t8.61-5.84,10.62-2.17,10.62,2.17,8.62,5.84,5.78,8.61,2.11,10.51-2.11,10.51-5.78,8.61-8.62,5.84-10.62,2.17-10.62-2.17-8.61-5.84-5.79-8.61-2.11-10.51T1505.68,471.67M1513.36,489.69q1.44,3.5,3.94,6.17,2.51,2.66,5.95,4.16,3.45,1.51,7.45,1.51,4,0,7.45-1.51,3.45-1.5,5.95-4.16,2.5-2.67,3.95-6.17,1.44-3.51,1.44-7.51,0-4-1.44-7.51-1.45-3.5-3.95-6.17-2.5-2.66-5.95-4.17-3.45-1.5-7.45-1.5-4,0-7.45,1.5-3.45,1.51-5.95,4.17-2.5,2.67-3.94,6.17-1.45,3.51-1.45,7.51Q1511.91,486.18,1513.36,489.69"/><polygon fill="currentColor" points="1183.91 508.31 1134.32 508.31 1134.32 435.15 1183.36 435.15 1183.36 443.04 1142.66 443.04 1142.66 466.72 1182.8 466.72 1182.8 474.62 1142.66 474.62 1142.66 500.41 1183.91 500.41 1183.91 508.31"/></g></g></g></symbol></svg>
+<div class="pnc-root" id="pnc-root">
+  <nav class="pnc-sidebar" aria-label="Etapas">
+    <svg class="pnc-logo" viewBox="0 0 1886.9 530.21" role="img" aria-label="Academia Empresarial — BRL Educação"><use href="#logo-ae"></use></svg>
+    <p class="pnc-brand-sub">Calendário Editorial</p>
+    <ul class="pnc-steps" id="pnc-steps"></ul>
+    <div class="pnc-progress-wrap">
+      <div class="pnc-progress-label">Posts publicados</div>
+      <div class="pnc-progress-bar"><div class="pnc-progress-fill" id="pnc-progress-fill" style="width:0%"></div></div>
+      <div class="pnc-progress-pct" id="pnc-progress-pct">0 de 30</div>
+    </div>
+  </nav>
+  <main class="pnc-main" id="pnc-main">
+    <div class="pnc-header">
+      <div class="pnc-eyebrow" id="pnc-eyebrow">Etapa 1 de 5</div>
+      <h1 id="pnc-step-title">Como usar</h1>
+      <p id="pnc-step-desc"></p>
+    </div>
+    <div id="pnc-content"></div>
+  </main>
+</div>
+<div class="pnc-toast" id="pnc-toast" role="status">Progresso salvo</div>
+
+<script type="text/brl-adiado">
+{
+const STORAGE_KEY = "calendario-editorial-academia-v2";
+
+const FICHA = [
+  ["quem","Quem eu sou","Três adjetivos que sua equipe e seus clientes confirmariam sem você pedir."],
+  ["fala","Como eu falo","Tom de voz, roupa, cenário e os temas que você escolhe tratar."],
+  ["lugar","O lugar que quero ocupar","O que o cliente deve pensar ao ouvir seu nome. Uma ideia, não uma lista de serviços."],
+  ["manchete","Manchete em 1 número","Até dez palavras, com um volume ou um resultado medido."],
+  ["metodo","Meu método","Nome próprio e de três a cinco etapas que cabem num quadro."],
+  ["degrau","Próximo degrau do cliente","Uma promessa para quem está começando, uma para quem está crescendo e uma para quem está escalando."],
+  ["recorrente","Oferta recorrente","O plano, a assinatura ou o contrato que a sua base compraria amanhã."],
+  ["escassez","Escassez planejada","Agenda limitada, encontro fechado ou lista de espera: o que é verdade na sua operação."],
+  ["bandeira","O que eu defendo e o que eu combato","Uma bandeira e um mito do seu setor."],
+  ["nao","Lista do não","O que você não faz mais. Compartilhe com a equipe."],
+  ["equipe","Equipe que vira referência","Nome, foto e especialidade de cada profissional."],
+  ["estilo","Estilo de vida coerente","Os assuntos pessoais que você aceita mostrar e os que não entram."],
+  ["palavra","Palavra da chamada e mimo","A palavra que o cliente manda no direct e o que ele recebe ao entrar na sua lista."]
+];
+const FICHA_LABELS = FICHA.map(f => f[1]);
+const FICHA_BY_LABEL = Object.fromEntries(FICHA.map(f => [f[1], f[0]]));
+
+const ROTINAS = {
+  "Todo dia":[
+    "Publique o post do dia e marque o status no cartão.",
+    "Registre três cenas reais da rotina para o banco de conteúdo.",
+    "Responda mensagens em horários marcados.",
+    "Capture o contato e pergunte a origem de cada cliente novo."
+  ],
+  "Toda semana":[
+    "Preencha o placar de métricas, de cima para baixo.",
+    "Confira se o mix da semana está perto de 50/30/20.",
+    "Faça uma ação de vitrine ou de parceiro.",
+    "Escolha as cenas reais que vão virar os posts da semana seguinte."
+  ],
+  "Todo mês":[
+    "Atualize a manchete com o número do mês.",
+    "Revise a lista do não com a equipe.",
+    "Abra um ciclo novo: troque a data, mantenha a estrutura, escreva pautas novas."
+  ]
+};
+
+const METRICAS = [
+  ["vendas","Vendas","o que paga a conta"],
+  ["leadq","Lead qualificado","quem tem perfil e momento de compra"],
+  ["lead","Lead","quem levantou a mão"],
+  ["encam","Encaminhamentos","quando o cliente manda seu conteúdo para alguém"],
+  ["alcance","Alcance","quantas pessoas certas viram"],
+  ["engaj","Engajamento","curtidas e comentários"],
+  ["seg","Seguidores","vaidade, se olhado sozinho"]
+];
+
+const FUNCOES = ["ALCANCE","IDENTIDADE","DIFERENCIAÇÃO","VENDA"];
+const FUNC_SLUG = {"ALCANCE":"ALCANCE","IDENTIDADE":"IDENTIDADE","DIFERENCIAÇÃO":"DIFERENCIACAO","VENDA":"VENDA"};
+const FUNC_COR = {"ALCANCE":"var(--f-alc)","IDENTIDADE":"var(--f-ide)","DIFERENCIAÇÃO":"var(--f-dif)","VENDA":"var(--f-ven)"};
+const CAIXINHAS = ["ROTINA DO NEGÓCIO","ESTILO DE VIDA","TÉCNICA"];
+const CAIXINHA_PESO = {"ROTINA DO NEGÓCIO":0.5,"ESTILO DE VIDA":0.3,"TÉCNICA":0.2};
+const FORMATOS = ["Reels","Carrossel","Feed","Stories"];
+const STATUS = ["A fazer","Gravado","Publicado"];
+const SEMANA = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const titulo = s => s.charAt(0) + s.slice(1).toLowerCase();
+
+const defaultPost = dia => ({
+  funcao:FUNCOES[(dia - 1) % 4], caixinha:"", formato:"",
+  pauta:"", mostrar:"", gancho:"", chamada:"", fichaRef:"",
+  abertura:"", meio:"", fechamento:"", historia:"", status:"A fazer", link:""
+});
+
+const defaultState = () => ({
+  empresa:"", responsavel:"", inicio:"", qtd:30,
+  ficha:Object.fromEntries(FICHA.map(f => [f[0],""])),
+  posts:{},
+  placar:Object.fromEntries(METRICAS.map(m => [m[0],["","","","",""]])),
+  rotinas:{},
+  visitou:{}
+});
+
+let state = defaultState();
+let currentStep = 0;
+let filtro = {funcao:"",caixinha:"",formato:"",status:""};
+
+const STEPS = [
+  {id:"usar",label:"Como usar",title:"Como usar",desc:"O passo a passo completo do método. Leia uma vez, do começo ao fim, antes de preencher qualquer campo."},
+  {id:"ficha",label:"Ficha",title:"Ficha de Posicionamento",desc:"Treze respostas que você dá uma única vez. Cada post do ciclo vai puxar uma delas."},
+  {id:"calendario",label:"Calendário",title:"Calendário do Ciclo",desc:"Escolha a data do primeiro post e planeje cada cartão. As datas e os dias da semana são calculados sozinhos."},
+  {id:"placar",label:"Placar",title:"Placar do Mês",desc:"Preencha toda semana, de cima para baixo. Seguidor é a última linha."},
+  {id:"resumo",label:"Resumo",title:"Resumo e Calendário Final",desc:"Veja o andamento e gere o calendário completo para copiar, imprimir ou salvar em PDF."}
+];
+
+let saveTimeout = null;
+function scheduleSave(silent){
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(async () => {
+    const data = JSON.stringify(state);
+    let ok = false;
+    try{ if(window.storage && window.storage.set){ await window.storage.set(STORAGE_KEY,data,false); ok = true; } }catch(e){}
+    try{ localStorage.setItem(STORAGE_KEY,data); ok = true; }catch(e){}
+    if(ok && !silent) showToast("Progresso salvo");
+  },500);
+}
+async function loadState(){
+  let raw = null;
+  try{ if(window.storage && window.storage.get){ const r = await window.storage.get(STORAGE_KEY,false); if(r && r.value) raw = r.value; } }catch(e){}
+  if(!raw){ try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){} }
+  if(raw){
+    try{
+      const p = JSON.parse(raw), d = defaultState();
+      state = Object.assign(d,p);
+      state.ficha = Object.assign(d.ficha,p.ficha || {});
+      state.placar = Object.assign(d.placar,p.placar || {});
+      state.posts = p.posts || {};
+      Object.keys(state.posts).forEach(k => { state.posts[k] = Object.assign(defaultPost(Number(k)),state.posts[k]); });
+    }catch(e){}
+  }
+  render();
+}
+function showToast(msg){
+  const t = document.getElementById("pnc-toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tt); t._tt = setTimeout(() => t.classList.remove("show"),1400);
+}
+
+function el(tag,attrs = {},...children){
+  const e = document.createElement(tag);
+  for(const k in attrs){
+    const v = attrs[k]; if(v == null) continue;
+    if(k === "class") e.className = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v);
+  }
+  children.flat().forEach(c => { if(c != null && c !== false) e.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c); });
+  return e;
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const num = v => { const n = parseFloat(String(v).replace(/\./g,"").replace(",",".")); return isNaN(n) ? 0 : n; };
+const fmtN = v => v.toLocaleString("pt-BR");
+
+function textField(label,hint,value,onInput,{textarea = false,type = "text",placeholder = "",small = false} = {}){
+  const wrap = el("div",{class:"pnc-field"});
+  const id = "f" + Math.random().toString(36).slice(2,9);
+  wrap.appendChild(el("label",{for:id,class:small ? "minilabel" : null},label));
+  if(hint) wrap.appendChild(el("div",{class:"pnc-hint"},hint));
+  const input = textarea ? el("textarea",{id,placeholder}) : el("input",{id,type,placeholder});
+  input.value = value || "";
+  input.addEventListener("input",e => { onInput(e.target.value); scheduleSave(); updateProgress(); });
+  wrap.appendChild(input);
+  return wrap;
+}
+
+function selectField(label,opcoes,value,onChange,{vazio = "A definir",small = true} = {}){
+  const wrap = el("div",{});
+  const id = "s" + Math.random().toString(36).slice(2,9);
+  wrap.appendChild(el("label",{for:id,class:small ? "minilabel" : null},label));
+  const sel = el("select",{id});
+  if(vazio != null) sel.appendChild(el("option",{value:""},vazio));
+  opcoes.forEach(o => {
+    const op = el("option",{value:o},typeof o === "string" && o === o.toUpperCase() && o.length > 4 ? titulo(o) : o);
+    if(o === value) op.selected = true;
+    sel.appendChild(op);
+  });
+  if(!value && vazio != null) sel.value = "";
+  sel.addEventListener("change",e => { onChange(e.target.value); scheduleSave(); updateProgress(); });
+  wrap.appendChild(sel);
+  return wrap;
+}
+
+function getPost(dia){
+  if(!state.posts[dia]) state.posts[dia] = defaultPost(dia);
+  return state.posts[dia];
+}
+function qtdPosts(){
+  const n = parseInt(state.qtd,10);
+  return isNaN(n) ? 30 : Math.min(31,Math.max(1,n));
+}
+function listaDias(){
+  return Array.from({length:qtdPosts()},(_,i) => i + 1);
+}
+function dataDoDia(i){
+  if(!state.inicio) return null;
+  const [y,m,d] = state.inicio.split("-").map(Number);
+  if(!y || !m || !d) return null;
+  return new Date(y,m - 1,d + i);
+}
+function fmtData(dt){ return dt ? String(dt.getDate()).padStart(2,"0") + "/" + String(dt.getMonth() + 1).padStart(2,"0") : "—"; }
+
+function renderUsar(c){
+  const p0 = el("div",{class:"pnc-panel"});
+  p0.appendChild(el("h3",{},"O passo a passo"));
+  p0.appendChild(el("div",{class:"pnc-callout"},el("p",{},el("b",{},"Esta é uma planilha em branco. "),"Nada vem preenchido: a pauta, o gancho, a chamada e o roteiro de cada post são escritos por você. O que o arquivo garante é a estrutura, a contagem do mix, as datas e o acompanhamento.")));
+
+  const passo = (onde,titulo2,texto,itens) => {
+    const li = el("li",{});
+    if(onde) li.appendChild(el("span",{class:"onde"},onde));
+    li.appendChild(el("h4",{},titulo2));
+    li.appendChild(el("p",{},texto));
+    if(itens){
+      const dl = el("dl",{});
+      itens.forEach(([t,d]) => dl.appendChild(el("div",{},el("dt",{},t),el("dd",{},d))));
+      li.appendChild(dl);
+    }
+    return li;
+  };
+
+  p0.appendChild(el("ol",{class:"pnc-steplist"},
+    passo("Etapa 2 · Ficha","Preencha a Ficha de Posicionamento","São treze campos e você responde uma vez só. Cada campo tem abaixo do título a explicação do que entra ali. Essa ficha é a matéria-prima: todo post do ciclo prova um desses campos.",null),
+    passo("Etapa 3 · Calendário","Abra o ciclo com a data e a quantidade","Dois campos no alto da etapa definem o ciclo inteiro.",[
+      ["Data do primeiro post","O dia em que o post número 1 vai ao ar. A partir dela, a data e o dia da semana de cada cartão aparecem calculados."],
+      ["Quantidade de posts","Quantos posts este ciclo tem. Use 30 para um mês cheio, ou menos se você publica em dias alternados."]
+    ]),
+    passo("Etapa 3 · Calendário","Classifique cada post nos três seletores do topo do cartão","Antes de escrever, decida o papel do post. Os contadores no alto da etapa somam suas escolhas e mostram se o mix está no alvo.",[
+      ["Função","Já vem sugerida pelo ciclo de quatro: Alcance, Identidade, Diferenciação, Venda, e repete. Troque se precisar."],
+      ["Caixinha","Rotina do negócio, estilo de vida ou técnica. O alvo é 50 / 30 / 20 do total."],
+      ["Formato","Reels, carrossel, feed ou stories."]
+    ]),
+    passo("Etapa 3 · Calendário","Escreva o conteúdo do post","Quatro campos no corpo do cartão, na ordem em que o post é construído.",[
+      ["Pauta","O assunto em uma linha. É o título do cartão."],
+      ["O que mostrar","A cena concreta que vai na tela. Descreva o que a câmera vê."],
+      ["Gancho","A primeira frase, a que segura a pessoa nos três primeiros segundos."],
+      ["Chamada","A ação que você pede no fim. Todo post termina com uma."]
+    ]),
+    passo("Etapa 3 · Calendário","Abra o cartão e amarre o roteiro à ficha","Clique em “Roteiro, ficha e registro” para abrir a parte de baixo do cartão.",[
+      ["Campo da ficha","Escolha qual dos treze campos este post prova. A sua resposta da Etapa 2 aparece ali dentro, para você escrever olhando para ela."],
+      ["Abertura, meio e fechamento","O roteiro em três blocos. Abertura é o gancho na prática; meio é a prova; fechamento é a chamada."],
+      ["Minha história real","O caso verdadeiro, com nome e número, que vai no ar. É o que diferencia o seu post."],
+      ["Link do post","Cole depois de publicar, para achar o post quando for medir."]
+    ]),
+    passo("Etapa 3 · Calendário","Mova o status conforme produz","O seletor de status no canto do cartão tem três posições: A fazer, Gravado e Publicado. A barra de progresso da lateral conta os publicados.",null),
+    passo("Etapa 4 · Placar","Meça toda semana, de cima para baixo","São cinco colunas, uma por semana. Comece por vendas e termine por seguidores: a ordem das linhas é a ordem de importância. A coluna do mês soma sozinha, e em seguidores mostra a variação do início ao fim.",null),
+    passo("Etapa 5 · Resumo","Feche o ciclo e abra o próximo","No resumo você confere o andamento, gera o calendário completo para imprimir ou salvar em PDF e copia as linhas para o Excel ou o Sheets. Para o ciclo seguinte, troque a data do primeiro post e escreva pautas novas: a estrutura fica, o conteúdo muda.",null)
+  ));
+  c.appendChild(p0);
+
+  const p1 = el("div",{class:"pnc-panel"});
+  p1.appendChild(el("h3",{},"As três regras do método"));
+  const cyc = el("div",{class:"pnc-cycle"});
+  FUNCOES.forEach((f,i) => {
+    cyc.appendChild(el("span",{class:"tag f-" + FUNC_SLUG[f]},titulo(f)));
+    if(i < 3) cyc.appendChild(el("span",{class:"arrow"},"→"));
+  });
+  cyc.appendChild(el("span",{class:"arrow"},"↺"));
+  p1.appendChild(el("div",{class:"pnc-rules"},
+    el("div",{class:"pnc-rule"},el("b",{},"Mix 50 / 30 / 20"),el("p",{},"Metade dos posts é rotina do negócio, três décimos é estilo de vida com estratégia e um quinto é técnica. Os contadores da Etapa 3 mostram a meta exata para a sua quantidade de posts.")),
+    el("div",{class:"pnc-rule"},el("b",{},"Ciclo de quatro posts"),el("p",{},"Alcance, Identidade, Diferenciação, Venda. Depois de Venda vem Alcance outra vez. A função de cada cartão já vem sugerida nessa ordem."),cyc),
+    el("div",{class:"pnc-rule"},el("b",{},"Regra de ouro"),el("p",{},"Rosto conhecido, conteúdo relevante, chamada clara e oferta. Todo post termina com uma chamada."))
+  ));
+  c.appendChild(p1);
+
+  const p2 = el("div",{class:"pnc-panel"});
+  const row = el("div",{class:"pnc-row"});
+  row.appendChild(el("div",{},el("h3",{},"Quando sair da ordem"),el("ul",{class:"pnc-ol"},
+    el("li",{},el("strong",{},"Um post viralizou? "),"O próximo é de Venda. Troque a função do cartão seguinte para Venda e retome a ordem depois dele."),
+    el("li",{},el("strong",{},"Publica menos de uma vez por dia? "),"Siga a sequência dos cartões, não o dia da semana. A ordem é o que importa."),
+    el("li",{},el("strong",{},"O mix saiu do alvo? "),"Troque a caixinha de alguns cartões ainda não publicados até os contadores voltarem para a meta.")
+  )));
+  row.appendChild(el("div",{},el("h3",{},"Filtro antes de publicar"),el("ol",{class:"pnc-ol"},
+    el("li",{},"É coerente com quem eu sou, como eu falo e o lugar que quero ocupar?"),
+    el("li",{},"Mostra prova ou desejo, e não ostentação?"),
+    el("li",{},"Fala com um estágio de cliente: começando, crescendo ou escalando?"),
+    el("li",{},"Tem chamada clara? Se é post de Venda, tem oferta?"),
+    el("li",{},"O dono aparece e a empresa é o cenário?")
+  )));
+  p2.appendChild(row);
+  c.appendChild(p2);
+
+  const p3 = el("div",{class:"pnc-panel"});
+  p3.appendChild(el("h3",{},"Rotina"));
+  p3.appendChild(el("div",{class:"pnc-hint",style:"margin:-6px 0 14px"},"Marque o que já fez. As marcações ficam salvas na sua conta da BRL Labs."));
+  const grid = el("div",{class:"pnc-checks"});
+  Object.entries(ROTINAS).forEach(([grupo,itens]) => {
+    const col = el("div",{},el("h4",{},grupo));
+    itens.forEach((t,i) => {
+      const k = grupo + "|" + i, on = !!state.rotinas[k];
+      const cb = el("input",{type:"checkbox"}); cb.checked = on;
+      const lab = el("label",{class:"pnc-checkline" + (on ? " on" : "")},cb,el("span",{},t));
+      cb.addEventListener("change",() => { state.rotinas[k] = cb.checked; lab.classList.toggle("on",cb.checked); scheduleSave(true); });
+      col.appendChild(lab);
+    });
+    grid.appendChild(col);
+  });
+  p3.appendChild(grid);
+  c.appendChild(p3);
+}
+
+function renderFicha(c){
+  const p0 = el("div",{class:"pnc-panel"});
+  const row = el("div",{class:"pnc-row"});
+  row.append(
+    textField("Empresa ou marca","",state.empresa,v => state.empresa = v),
+    textField("Responsável","Quem aparece nos posts.",state.responsavel,v => state.responsavel = v)
+  );
+  p0.appendChild(row);
+  c.appendChild(p0);
+
+  const p = el("div",{class:"pnc-panel"});
+  p.appendChild(el("div",{class:"pnc-callout"},el("p",{},"Responda com frases curtas e verdadeiras. O texto abaixo de cada título explica o que entra no campo.")));
+  FICHA.forEach(([k,label,hint]) => {
+    p.appendChild(textField(label,hint,state.ficha[k],v => state.ficha[k] = v,{textarea:true}));
+  });
+  c.appendChild(p);
+}
+
+function metasMix(){
+  const total = qtdPosts();
+  const rotina = Math.round(total * CAIXINHA_PESO["ROTINA DO NEGÓCIO"]);
+  const estilo = Math.round(total * CAIXINHA_PESO["ESTILO DE VIDA"]);
+  return {"ROTINA DO NEGÓCIO":rotina,"ESTILO DE VIDA":estilo,"TÉCNICA":total - rotina - estilo};
+}
+function contaMix(){
+  const r = Object.fromEntries(CAIXINHAS.map(x => [x,0]));
+  listaDias().forEach(dia => { const cx = getPost(dia).caixinha; if(cx in r) r[cx]++; });
+  return r;
+}
+function contaStatus(s){ return listaDias().filter(dia => getPost(dia).status === s).length; }
+
+function mixNodes(){
+  const metas = metasMix(), atual = contaMix(), total = qtdPosts();
+  const nodes = CAIXINHAS.map(cx => el("div",{class:"pnc-mini" + (atual[cx] === metas[cx] ? " ok" : "")},
+    el("div",{class:"l"},titulo(cx)),
+    el("div",{class:"v"},`${atual[cx]} de ${metas[cx]}`)
+  ));
+  nodes.push(el("div",{class:"pnc-mini"},el("div",{class:"l"},"Publicados"),el("div",{class:"v"},`${contaStatus("Publicado")} de ${total}`)));
+  nodes.push(el("div",{class:"pnc-mini"},el("div",{class:"l"},"Gravados"),el("div",{class:"v"},String(contaStatus("Gravado")))));
+  const semCx = total - CAIXINHAS.reduce((a,cx) => a + atual[cx],0);
+  nodes.push(el("div",{class:"pnc-mini"},el("div",{class:"l"},"Sem caixinha"),el("div",{class:"v"},String(semCx))));
+  return nodes;
+}
+function atualizarMix(){
+  const box = document.getElementById("pnc-mix");
+  if(!box) return;
+  box.innerHTML = "";
+  mixNodes().forEach(n => box.appendChild(n));
+}
+
+function renderCalendario(c){
+  const top = el("div",{class:"pnc-panel"});
+  const tb = el("div",{class:"pnc-toolbar"});
+
+  const fData = el("div",{class:"pnc-field",style:"margin:0"});
+  fData.appendChild(el("label",{for:"inicio"},"Data do primeiro post"));
+  fData.appendChild(el("div",{class:"pnc-hint"},"As datas e os dias da semana de todos os cartões saem daqui."));
+  const inData = el("input",{type:"date",id:"inicio"}); inData.value = state.inicio || "";
+  inData.addEventListener("change",e => { state.inicio = e.target.value; scheduleSave(); renderStep(); });
+  fData.appendChild(inData);
+
+  const fQtd = el("div",{class:"pnc-field",style:"margin:0"});
+  fQtd.appendChild(el("label",{for:"qtd"},"Quantidade de posts"));
+  fQtd.appendChild(el("div",{class:"pnc-hint"},"De 1 a 31. Use 30 para um mês cheio."));
+  const inQtd = el("input",{type:"number",id:"qtd",min:"1",max:"31",step:"1"}); inQtd.value = qtdPosts();
+  inQtd.addEventListener("change",e => { state.qtd = Math.min(31,Math.max(1,parseInt(e.target.value,10) || 30)); scheduleSave(); renderStep(); });
+  fQtd.appendChild(inQtd);
+
+  tb.append(fData,fQtd);
+  top.appendChild(tb);
+  if(!state.inicio) top.appendChild(el("div",{class:"pnc-callout",style:"margin:18px 0 0"},el("p",{},el("b",{},"Comece pela data. "),"Enquanto o campo acima estiver vazio, os cartões mostram o número do post e um traço no lugar da data.")));
+  top.appendChild(el("div",{class:"pnc-mix",id:"pnc-mix"},mixNodes()));
+  top.appendChild(el("div",{class:"pnc-hint",style:"margin-top:10px"},"Os três primeiros contadores comparam as suas escolhas de caixinha com a meta 50 / 30 / 20 e ficam com a borda verde quando batem."));
+
+  const filters = el("div",{class:"pnc-filters",role:"group","aria-label":"Filtros"});
+  const chip = (grupo,valor,rotulo) => {
+    const on = filtro[grupo] === valor;
+    return el("button",{type:"button",class:"chip" + (on ? " on" : ""),"aria-pressed":on ? "true" : "false",onclick:() => { filtro[grupo] = on ? "" : valor; renderStep(); }},rotulo);
+  };
+  FUNCOES.forEach(f => filters.appendChild(chip("funcao",f,titulo(f))));
+  filters.appendChild(el("span",{class:"sep"}));
+  CAIXINHAS.forEach(f => filters.appendChild(chip("caixinha",f,titulo(f))));
+  filters.appendChild(el("span",{class:"sep"}));
+  FORMATOS.forEach(f => filters.appendChild(chip("formato",f,f)));
+  filters.appendChild(el("span",{class:"sep"}));
+  STATUS.forEach(f => filters.appendChild(chip("status",f,f)));
+  top.appendChild(filters);
+  c.appendChild(top);
+
+  const vis = listaDias().filter(dia => {
+    const p = getPost(dia);
+    return (!filtro.funcao || p.funcao === filtro.funcao) && (!filtro.caixinha || p.caixinha === filtro.caixinha)
+      && (!filtro.formato || p.formato === filtro.formato) && (!filtro.status || p.status === filtro.status);
+  });
+  const wrap = el("div",{class:"pnc-days"});
+  if(!vis.length) wrap.appendChild(el("div",{class:"pnc-panel empty-list"},"Nenhum post com esses filtros."));
+  vis.forEach(dia => wrap.appendChild(dayCard(dia)));
+  c.appendChild(wrap);
+}
+
+function dayCard(dia){
+  const post = getPost(dia);
+  const dt = dataDoDia(dia - 1);
+  const classe = () => `day f-${FUNC_SLUG[post.funcao] || "ALCANCE"} st-${post.status.replace(" ","")}`;
+  const card = el("article",{class:classe(),id:"post-" + dia});
+
+  const selFuncao = selectField("Função",FUNCOES,post.funcao,v => { post.funcao = v || FUNCOES[(dia - 1) % 4]; card.className = classe(); atualizarMix(); },{vazio:null});
+  const selCaixinha = selectField("Caixinha",CAIXINHAS,post.caixinha,v => { post.caixinha = v; atualizarMix(); });
+  const selFormato = selectField("Formato",FORMATOS,post.formato,v => { post.formato = v; });
+
+  const selStatus = el("select",{"aria-label":"Status do post " + dia,class:"s" + "-" + post.status.replace(" ","")});
+  STATUS.forEach(s => { const o = el("option",{value:s},s); if(s === post.status) o.selected = true; selStatus.appendChild(o); });
+  selStatus.addEventListener("change",e => {
+    post.status = e.target.value; scheduleSave(); updateProgress();
+    selStatus.className = "s-" + post.status.replace(" ","");
+    card.className = classe();
+    atualizarMix();
+  });
+
+  card.appendChild(el("div",{class:"day-top"},
+    el("div",{class:"day-num"},el("div",{class:"n"},String(dia)),el("div",{class:"d"},fmtData(dt)),el("div",{class:"w"},dt ? SEMANA[dt.getDay()] : "")),
+    el("div",{class:"day-selects"},selFuncao,selCaixinha,selFormato),
+    el("div",{class:"day-status"},el("label",{class:"minilabel"},"Status"),selStatus)
+  ));
+
+  const main = el("div",{class:"day-main"});
+  main.appendChild(textField("Pauta","O assunto deste post em uma linha.",post.pauta,v => post.pauta = v));
+  main.appendChild(textField("O que mostrar","A cena concreta que vai na tela.",post.mostrar,v => post.mostrar = v,{textarea:true}));
+  main.appendChild(el("div",{class:"day-pair"},
+    textField("Gancho","A primeira frase do post.",post.gancho,v => post.gancho = v),
+    textField("Chamada","A ação que você pede no fim.",post.chamada,v => post.chamada = v)
+  ));
+  card.appendChild(main);
+
+  const det = el("details",{});
+  det.appendChild(el("summary",{},"Roteiro, ficha e registro"));
+  const body = el("div",{class:"day-body"});
+
+  const pull = el("div",{class:"ficha-pull"});
+  const pintaPull = () => {
+    pull.innerHTML = "";
+    if(!post.fichaRef){
+      pull.appendChild(el("div",{class:"l"},"Campo da ficha"));
+      pull.appendChild(el("div",{class:"empty"},"Escolha ao lado qual campo da ficha este post prova."));
+      return;
+    }
+    const k = FICHA_BY_LABEL[post.fichaRef];
+    const v = k ? state.ficha[k] : "";
+    pull.appendChild(el("div",{class:"l"},"Da ficha: " + post.fichaRef));
+    pull.appendChild(v && v.trim() ? el("div",{},v) : el("div",{class:"empty"},"Este campo ainda não foi preenchido na Etapa 2."));
+  };
+  pintaPull();
+  const selFicha = selectField("Campo da ficha que este post prova",FICHA_LABELS,post.fichaRef,v => { post.fichaRef = v; pintaPull(); },{vazio:"A definir"});
+  body.appendChild(el("div",{class:"day-pair"},selFicha,pull));
+
+  const rot = el("div",{class:"roteiro"});
+  rot.append(
+    textField("Abertura","",post.abertura,v => post.abertura = v,{textarea:true,small:true}),
+    textField("Meio","",post.meio,v => post.meio = v,{textarea:true,small:true}),
+    textField("Fechamento","",post.fechamento,v => post.fechamento = v,{textarea:true,small:true})
+  );
+  body.appendChild(el("div",{},el("div",{class:"pnc-hint",style:"margin-bottom:8px"},"Roteiro em três blocos: abertura é o gancho na prática, meio é a prova, fechamento é a chamada."),rot));
+
+  body.appendChild(textField("Minha história real","O caso verdadeiro, com nome e número, que vai no ar.",post.historia,v => post.historia = v,{textarea:true}));
+  body.appendChild(textField("Link do post","Cole depois de publicar.",post.link,v => post.link = v,{type:"url"}));
+  det.appendChild(body);
+  card.appendChild(det);
+  return card;
+}
+
+function totalMetrica(k){
+  const vals = state.placar[k];
+  if(k === "seg"){
+    const f = vals.map((v,i) => [v,i]).filter(([v]) => String(v).trim() !== "");
+    if(f.length < 2) return null;
+    return num(f[f.length - 1][0]) - num(f[0][0]);
+  }
+  return vals.reduce((a,v) => a + num(v),0);
+}
+function renderPlacar(c){
+  const p = el("div",{class:"pnc-panel"});
+  const wrap = el("div",{class:"scroll"});
+  const t = el("table",{class:"pnc-table",style:"min-width:720px"});
+  t.appendChild(el("tr",{},el("th",{},"Métrica"),el("th",{},"O que é"),...[1,2,3,4,5].map(i => el("th",{class:"num"},"Sem. " + i)),el("th",{class:"num"},"Mês")));
+  METRICAS.forEach(([k,label,oque]) => {
+    const tot = el("td",{class:"num",style:"font-weight:600;color:var(--verde)"});
+    const upd = () => { const v = totalMetrica(k); tot.textContent = v == null ? "—" : (k === "seg" && v > 0 ? "+" : "") + fmtN(v); };
+    const tr = el("tr",{class:k === "vendas" ? "hl" : ""},
+      el("td",{style:"font-weight:600;color:var(--verde);white-space:nowrap"},label),
+      el("td",{style:"color:var(--texto-suave);font-size:13px"},oque));
+    for(let i = 0;i < 5;i++){
+      const inp = el("input",{type:"text",inputmode:"numeric","aria-label":label + " semana " + (i + 1),style:"width:84px"});
+      inp.value = state.placar[k][i] || "";
+      inp.addEventListener("input",e => { state.placar[k][i] = e.target.value; upd(); scheduleSave(); updateProgress(); });
+      tr.appendChild(el("td",{},inp));
+    }
+    upd(); tr.appendChild(tot); t.appendChild(tr);
+  });
+  wrap.appendChild(t); p.appendChild(wrap);
+  p.appendChild(el("p",{class:"pnc-hint",style:"margin-top:14px"},"A coluna do mês soma as cinco semanas. Em seguidores, mostra a variação entre a primeira e a última semana preenchidas, não a soma."));
+  c.appendChild(p);
+}
+
+function renderResumo(c){
+  const dias = listaDias(), total = dias.length;
+  const conta = fn => dias.filter(dia => fn(getPost(dia))).length;
+  const fichaOk = FICHA.filter(f => state.ficha[f[0]].trim()).length;
+  const metas = metasMix(), atual = contaMix();
+
+  const p = el("div",{class:"pnc-panel"});
+  p.appendChild(el("h3",{},"Andamento do ciclo"));
+  const cards = el("div",{class:"pnc-cards"});
+  const card = (l,v,cls = "") => el("div",{class:"pnc-card " + cls},el("div",{class:"lbl"},l),el("div",{class:"val"},v));
+  cards.append(
+    card("Publicados",`${contaStatus("Publicado")} de ${total}`,"destaque"),
+    card("Gravados",String(contaStatus("Gravado"))),
+    card("A fazer",String(contaStatus("A fazer"))),
+    card("Pautas definidas",`${conta(p2 => p2.pauta.trim())} de ${total}`),
+    card("Histórias escritas",`${conta(p2 => p2.historia.trim())} de ${total}`),
+    card("Ficha preenchida",`${fichaOk} de ${FICHA.length}`)
+  );
+  p.appendChild(cards);
+
+  p.appendChild(el("h3",{style:"margin-top:6px"},"Mix contra a meta"));
+  const barsMix = el("div",{class:"bars"});
+  CAIXINHAS.forEach(cx => {
+    const pct = metas[cx] ? Math.min(100,Math.round(atual[cx] / metas[cx] * 100)) : 0;
+    barsMix.appendChild(el("div",{class:"bar"},
+      el("span",{},titulo(cx)),
+      el("div",{class:"track"},el("div",{class:"fill",style:`width:${pct}%;background:var(--verde-500)`})),
+      el("span",{class:"v"},`${atual[cx]} de ${metas[cx]}`)));
+  });
+  p.appendChild(barsMix);
+
+  p.appendChild(el("h3",{style:"margin-top:22px"},"Publicados por função do ciclo"));
+  const bars = el("div",{class:"bars"});
+  FUNCOES.forEach(f => {
+    const tot = conta(p2 => p2.funcao === f), ok = conta(p2 => p2.funcao === f && p2.status === "Publicado");
+    const pct = tot ? Math.round(ok / tot * 100) : 0;
+    bars.appendChild(el("div",{class:"bar"},
+      el("span",{},titulo(f)),
+      el("div",{class:"track"},el("div",{class:"fill",style:`width:${pct}%;background:${FUNC_COR[f]}`})),
+      el("span",{class:"v"},`${ok} de ${tot}`)));
+  });
+  p.appendChild(bars);
+
+  const prox = dias.filter(dia => getPost(dia).status !== "Publicado").slice(0,3);
+  if(prox.length){
+    p.appendChild(el("h3",{style:"margin-top:22px"},"Próximos na sequência"));
+    p.appendChild(el("ul",{class:"pnc-ol"},prox.map(dia => {
+      const p2 = getPost(dia);
+      return el("li",{},el("strong",{},`Post ${dia} (${fmtData(dataDoDia(dia - 1))}): `),
+        `${p2.pauta.trim() || "pauta a definir"} · ${p2.formato || "formato a definir"} · ${p2.status}`);
+    })));
+  }
+  c.appendChild(p);
+
+  const p3 = el("div",{class:"pnc-panel no-print"});
+  const btnRow = el("div",{style:"display:flex;gap:12px;flex-wrap:wrap"});
+  btnRow.appendChild(el("button",{class:"pnc-btn pnc-btn-acento",type:"button",onclick:gerarCalendario},"Gerar calendário completo"));
+  btnRow.appendChild(el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",onclick:copiarPlanilha},"Copiar para Excel ou Sheets"));
+  btnRow.appendChild(el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",onclick:() => conf.classList.add("show")},"Limpar formulário"));
+  p3.appendChild(btnRow);
+  const conf = el("div",{class:"pnc-confirm",role:"alertdialog"},
+    el("span",{},"Isso apaga a ficha, as pautas, os roteiros, os status e o placar. Deseja continuar?"),
+    el("button",{class:"pnc-btn pnc-btn-danger",type:"button",onclick:() => { state = defaultState(); scheduleSave(); render(); showToast("Formulário limpo"); }},"Apagar tudo"),
+    el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",onclick:() => conf.classList.remove("show")},"Cancelar"));
+  p3.appendChild(conf);
+  p3.appendChild(el("p",{class:"pnc-hint",style:"margin:12px 0 0"},"Copiar para Excel ou Sheets leva todas as linhas com as colunas separadas por tabulação: é só colar na planilha."));
+  c.appendChild(p3);
+  c.appendChild(el("div",{id:"pnc-plan-output"}));
+}
+
+function linhasExport(){
+  return listaDias().map(dia => {
+    const p = getPost(dia), dt = dataDoDia(dia - 1);
+    return [dia,fmtData(dt),dt ? SEMANA[dt.getDay()] : "",p.funcao,p.caixinha,p.formato,p.pauta,p.mostrar,p.gancho,p.chamada,p.fichaRef,p.abertura,p.meio,p.fechamento,p.historia,p.status,p.link];
+  });
+}
+async function copiarPlanilha(){
+  const head = ["Post","Data","Dia da semana","Função","Caixinha","Formato","Pauta","O que mostrar","Gancho","Chamada","Campo da ficha","Abertura","Meio","Fechamento","Minha história real","Status","Link do post"];
+  const clean = v => String(v ?? "").replace(/[\t\r\n]+/g," ");
+  const tsv = [head,...linhasExport()].map(r => r.map(clean).join("\t")).join("\n");
+  try{ await navigator.clipboard.writeText(tsv); showToast("Copiado. Cole na planilha."); }
+  catch(e){ showToast("Não foi possível copiar neste navegador"); }
+}
+
+function gerarCalendario(){
+  const out = document.getElementById("pnc-plan-output");
+  const dias = listaDias();
+  const vazio = t => `<span class="empty">${t}</span>`;
+  const fichaRows = FICHA.map(([k,l]) => `<tr><td style="width:34%;font-weight:600">${esc(l)}</td><td>${state.ficha[k].trim() ? esc(state.ficha[k]).replace(/\n/g,"<br>") : vazio("Não preenchido.")}</td></tr>`).join("");
+  const diaRows = dias.map(dia => {
+    const p = getPost(dia), dt = dataDoDia(dia - 1);
+    const roteiro = [p.abertura,p.meio,p.fechamento].filter(x => x.trim());
+    return `<tr>
+      <td><strong>${dia}</strong><br>${fmtData(dt)}<br>${dt ? SEMANA[dt.getDay()] : ""}</td>
+      <td>${esc(p.funcao)}<br><span style="color:var(--texto-suave)">${esc(p.caixinha) || vazio("caixinha a definir")}</span><br>${esc(p.formato) || vazio("formato a definir")}</td>
+      <td><strong>${esc(p.pauta) || vazio("Pauta a definir.")}</strong>${p.mostrar.trim() ? "<br>" + esc(p.mostrar) : ""}${p.gancho.trim() ? "<br>" + esc(p.gancho) : ""}${p.chamada.trim() ? "<br><em>" + esc(p.chamada) + "</em>" : ""}</td>
+      <td>${roteiro.length ? roteiro.map(esc).join("<br>") : vazio("Roteiro a escrever.")}${p.historia.trim() ? "<br><br>" + esc(p.historia).replace(/\n/g,"<br>") : ""}</td>
+      <td style="white-space:nowrap">${esc(p.status)}</td></tr>`;
+  }).join("");
+  const plac = METRICAS.map(([k,l]) => { const v = totalMetrica(k); return `<tr><td>${esc(l)}</td>${state.placar[k].map(x => `<td style="text-align:right">${esc(x) || "—"}</td>`).join("")}<td style="text-align:right"><strong>${v == null ? "—" : fmtN(v)}</strong></td></tr>`; }).join("");
+  const d0 = dataDoDia(0), dN = dataDoDia(dias.length - 1);
+  const periodo = d0 ? `${fmtData(d0)}/${d0.getFullYear()} a ${fmtData(dN)}/${dN.getFullYear()}` : "Sem data definida";
+  out.innerHTML = `
+    <div class="pnc-plan">
+      <svg class="pnc-plan-logo" viewBox="0 0 1886.9 530.21" role="img" aria-label="Academia Empresarial"><use href="#logo-ae"></use></svg>
+      <h2>Calendário Editorial${state.empresa ? " — " + esc(state.empresa) : ""}</h2>
+      <div class="sub">${state.responsavel ? esc(state.responsavel) + " · " : ""}${periodo} · ${dias.length} posts</div>
+      <h4>1. Ficha de posicionamento</h4>
+      <table>${fichaRows}</table>
+      <h4>2. Sequência do ciclo</h4>
+      <div class="scroll"><table style="min-width:680px"><tr><th>Post</th><th>Função e formato</th><th>Pauta, gancho e chamada</th><th>Roteiro e história real</th><th>Status</th></tr>${diaRows}</table></div>
+      <h4>3. Placar do mês</h4>
+      <div class="scroll"><table style="min-width:560px"><tr><th>Métrica</th><th>Sem. 1</th><th>Sem. 2</th><th>Sem. 3</th><th>Sem. 4</th><th>Sem. 5</th><th>Mês</th></tr>${plac}</table></div>
+      <div class="no-print" style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+        <button class="pnc-btn pnc-btn-primary" type="button" id="btn-print">Salvar como PDF ou imprimir</button>
+      </div>
+      <p class="pnc-hint no-print" id="print-hint" style="display:none;margin-top:10px">A impressão fica bloqueada nesta visualização. Abra a página em uma aba própria do navegador e use Ctrl+P ou Cmd+P.</p>
+    </div>`;
+  document.getElementById("btn-print").addEventListener("click",() => {
+    try{ window.print(); }catch(e){}
+    document.getElementById("print-hint").style.display = "block";
+  });
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function isStepFilled(i){
+  switch(STEPS[i].id){
+    case "usar": return !!state.visitou.usar;
+    case "ficha": return FICHA.filter(f => state.ficha[f[0]].trim()).length >= 10;
+    case "calendario": return listaDias().every(dia => { const p = getPost(dia); return p.pauta.trim() && p.gancho.trim() && p.chamada.trim(); });
+    case "placar": return METRICAS.some(m => state.placar[m[0]].some(v => String(v).trim()));
+    default: return false;
+  }
+}
+function updateProgress(){
+  const total = qtdPosts(), pub = contaStatus("Publicado");
+  document.getElementById("pnc-progress-fill").style.width = Math.round(pub / total * 100) + "%";
+  document.getElementById("pnc-progress-pct").textContent = `${pub} de ${total}`;
+  renderSidebar();
+}
+function renderSidebar(){
+  const ul = document.getElementById("pnc-steps"); ul.innerHTML = "";
+  STEPS.forEach((s,i) => {
+    const done = isStepFilled(i);
+    const go = () => { currentStep = i; renderStep(); window.scrollTo(0,0); };
+    const li = el("li",{class:"pnc-step" + (i === currentStep ? " active" : "") + (done ? " done" : ""),tabindex:"0",role:"button","aria-current":i === currentStep ? "step" : null,onclick:go,onkeydown:e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }});
+    li.appendChild(el("div",{class:"pnc-step-line"}));
+    li.appendChild(el("div",{class:"pnc-step-marker"},done ? "✓" : String(i + 1)));
+    li.appendChild(el("div",{class:"pnc-step-label"},s.label));
+    ul.appendChild(li);
+  });
+}
+
+const RENDERERS = {usar:renderUsar,ficha:renderFicha,calendario:renderCalendario,placar:renderPlacar,resumo:renderResumo};
+function renderStep(){
+  const s = STEPS[currentStep];
+  if(s.id === "usar" && !state.visitou.usar){ state.visitou.usar = true; scheduleSave(true); }
+  document.getElementById("pnc-eyebrow").textContent = `Etapa ${currentStep + 1} de ${STEPS.length}`;
+  document.getElementById("pnc-step-title").textContent = s.title;
+  document.getElementById("pnc-step-desc").textContent = s.desc;
+  const content = document.getElementById("pnc-content"); content.innerHTML = "";
+  RENDERERS[s.id](content);
+  const nav = el("div",{class:"pnc-nav"});
+  const prev = el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",disabled:currentStep === 0 ? "disabled" : null,onclick:() => { if(currentStep > 0){ currentStep--; renderStep(); window.scrollTo(0,0); } }},"← Voltar");
+  const next = el("button",{class:"pnc-btn pnc-btn-primary",type:"button",onclick:() => { if(currentStep < STEPS.length - 1){ currentStep++; renderStep(); window.scrollTo(0,0); } }},"Avançar →");
+  if(currentStep === STEPS.length - 1) next.style.visibility = "hidden";
+  nav.append(prev,next); content.appendChild(nav);
+  updateProgress();
+}
+function render(){ renderSidebar(); renderStep(); }
+loadState();
+}
+</script>
+</body>
+</html>

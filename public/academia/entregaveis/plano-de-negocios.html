@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Negócios · Academia Empresarial</title>
+<script>window.BRL_PREENCHER={};</script>
+<script src="./ponte.js"></script>
+</head>
+<body>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --verde:#233F26;
+  --verde-2:#35543A;
+  --verde-escuro:#172B19;
+  --acento:#4F7D54;
+  --acento-2:#86AB8C;
+  --cinza:#686969;
+  --fundo:#F5F8F4;
+  --fundo-2:#E6EDE5;
+  --texto:#242A24;
+  --texto-suave:#686969;
+  --borda:#D8E1D7;
+  --sucesso:#2E7D32;
+  --branco:#FFFFFF;
+}
+
+*{box-sizing:border-box;}
+.pnc-root{
+  font-family:'Inter',sans-serif;
+  color:var(--texto);
+  background:var(--fundo);
+  min-height:100%;
+  display:flex;
+  line-height:1.5;
+}
+.pnc-root h1,.pnc-root h2,.pnc-root h3{font-family:'Fraunces',serif;color:var(--verde);margin:0;}
+.pnc-root ::selection{background:var(--acento-2);color:var(--verde);}
+
+/* ---------- Sidebar / stepper ---------- */
+.pnc-sidebar{
+  width:260px;
+  flex-shrink:0;
+  background:linear-gradient(180deg,var(--verde) 0%,var(--verde-escuro) 100%);
+  color:var(--fundo);
+  padding:28px 20px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+.pnc-brand{margin-bottom:12px;}
+.pnc-logo{display:block;width:100%;max-width:190px;height:auto;}
+.pnc-lg-a{fill:var(--fundo);}
+.pnc-lg-b{fill:var(--acento-2);}
+.pnc-brand-sub{font-size:11px;color:var(--acento-2);text-transform:uppercase;letter-spacing:1.4px;margin:0 0 26px;}
+
+.pnc-steps{list-style:none;margin:0;padding:0;position:relative;}
+.pnc-step{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:10px 8px;
+  border-radius:10px;
+  cursor:pointer;
+  position:relative;
+  transition:background .15s ease;
+}
+.pnc-step:hover{background:rgba(255,255,255,.06);}
+.pnc-step.active{background:rgba(134,171,140,.18);}
+.pnc-step-marker{
+  width:26px;height:26px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+  color:rgba(255,255,255,.55);
+  background:rgba(0,0,0,.15);
+  transition:all .2s ease;
+}
+.pnc-step.active .pnc-step-marker{
+  border-color:var(--acento-2);
+  color:var(--verde);
+  background:var(--acento-2);
+}
+.pnc-step.done .pnc-step-marker{
+  border-color:var(--acento-2);
+  background:transparent;
+  color:var(--acento-2);
+}
+.pnc-step-label{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.8);padding-top:3px;}
+.pnc-step.active .pnc-step-label{color:var(--fundo);font-weight:600;}
+.pnc-step-line{
+  position:absolute;left:21px;top:36px;width:2px;height:calc(100% - 10px);
+  background:rgba(255,255,255,.12);
+}
+.pnc-step:last-child .pnc-step-line{display:none;}
+.pnc-step.done .pnc-step-line{background:var(--acento-2);}
+
+.pnc-progress-wrap{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);}
+.pnc-progress-label{font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.pnc-progress-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;}
+.pnc-progress-fill{height:100%;background:linear-gradient(90deg,var(--acento) 0%,var(--acento-2) 100%);border-radius:4px;transition:width .3s ease;}
+.pnc-progress-pct{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--acento-2);margin-top:6px;}
+
+/* ---------- Main ---------- */
+.pnc-main{flex:1;padding:44px 56px 100px;max-width:920px;}
+.pnc-header{margin-bottom:32px;}
+.pnc-eyebrow{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--acento);font-weight:600;margin-bottom:8px;}
+.pnc-header h1{font-size:30px;font-weight:600;margin-bottom:8px;}
+.pnc-header p{color:var(--texto-suave);font-size:14.5px;max-width:60ch;}
+
+.pnc-panel{
+  background:var(--branco);
+  border:1px solid var(--borda);
+  border-radius:16px;
+  padding:32px 36px;
+  box-shadow:0 1px 2px rgba(35,63,38,.05);
+}
+.pnc-panel + .pnc-panel{margin-top:20px;}
+
+.pnc-field{margin-bottom:22px;}
+.pnc-field:last-child{margin-bottom:0;}
+.pnc-field label{
+  display:block;font-size:13px;font-weight:600;color:var(--verde-2);margin-bottom:7px;
+}
+.pnc-field .pnc-hint{font-size:12.5px;color:var(--texto-suave);font-weight:400;margin-top:5px;font-style:italic;}
+.pnc-field input[type=text],
+.pnc-field input[type=number],
+.pnc-field input[type=date],
+.pnc-field select,
+.pnc-field textarea{
+  width:100%;
+  border:1.5px solid var(--borda);
+  background:var(--fundo);
+  border-radius:9px;
+  padding:11px 13px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  color:var(--texto);
+  transition:border-color .15s ease, background .15s ease;
+}
+.pnc-field input:focus,.pnc-field select:focus,.pnc-field textarea:focus{
+  outline:none;border-color:var(--acento);background:var(--branco);
+}
+.pnc-field textarea{resize:vertical;min-height:80px;font-family:'Inter',sans-serif;}
+.pnc-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.pnc-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+@media (max-width:640px){.pnc-row,.pnc-row3{grid-template-columns:1fr;}}
+
+.pnc-check-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.pnc-check{
+  display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--borda);border-radius:20px;
+  padding:8px 14px;font-size:13px;cursor:pointer;background:var(--fundo);
+  transition:all .15s ease;
+}
+.pnc-check input{accent-color:var(--acento);}
+.pnc-check.checked{border-color:var(--acento);background:rgba(79,125,84,.10);color:var(--verde);font-weight:600;}
+
+/* revenue line cards */
+.pnc-linha{border:1.5px solid var(--borda);border-radius:14px;padding:22px 24px;margin-bottom:18px;background:linear-gradient(180deg,#FBFCFA,#F2F6F1);}
+.pnc-linha:last-child{margin-bottom:0;}
+.pnc-linha-title{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.pnc-linha-title .dot{width:9px;height:9px;border-radius:50%;background:var(--acento);}
+.pnc-linha-title h3{font-size:17px;font-weight:600;}
+
+/* dynamic tables */
+.pnc-table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+.pnc-table th{
+  text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--texto-suave);font-weight:600;padding:0 10px 8px;border-bottom:1.5px solid var(--borda);
+}
+.pnc-table td{padding:6px 10px 6px 0;vertical-align:middle;}
+.pnc-table td input,.pnc-table td select{margin:0;}
+.pnc-table .pnc-rm{
+  width:28px;height:28px;border-radius:50%;border:none;background:var(--fundo-2);color:var(--cinza);
+  cursor:pointer;font-size:15px;line-height:1;
+}
+.pnc-table .pnc-rm:hover{background:#DCE4DB;}
+.pnc-add-row{
+  border:1.5px dashed var(--acento);background:transparent;color:var(--verde-2);
+  font-weight:600;font-size:13px;padding:9px 16px;border-radius:9px;cursor:pointer;
+}
+.pnc-add-row:hover{background:rgba(79,125,84,.09);}
+
+/* nav buttons */
+.pnc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;}
+.pnc-btn{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14px;border-radius:10px;
+  padding:12px 22px;cursor:pointer;border:none;transition:all .15s ease;
+}
+.pnc-btn-primary{background:var(--verde);color:var(--fundo);}
+.pnc-btn-primary:hover{background:var(--verde-escuro);}
+.pnc-btn-ghost{background:transparent;color:var(--verde-2);border:1.5px solid var(--borda);}
+.pnc-btn-ghost:hover{border-color:var(--acento);}
+.pnc-btn-gold{background:linear-gradient(90deg,var(--acento),var(--acento-2));color:var(--verde);}
+.pnc-btn-gold:hover{filter:brightness(1.05);}
+.pnc-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* summary cards */
+.pnc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;}
+@media (max-width:720px){.pnc-cards{grid-template-columns:1fr 1fr;}}
+.pnc-card{border:1.5px solid var(--borda);border-radius:13px;padding:18px 18px;background:var(--fundo);}
+.pnc-card .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--texto-suave);font-weight:600;margin-bottom:8px;}
+.pnc-card .val{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;color:var(--verde);}
+.pnc-card.destaque{background:linear-gradient(135deg,var(--verde),var(--verde-escuro));border-color:var(--verde);}
+.pnc-card.destaque .lbl{color:var(--acento-2);}
+.pnc-card.destaque .val{color:var(--fundo);}
+.pnc-card.negativo .val{color:#B3261E;}
+
+/* generated plan */
+.pnc-plan{
+  background:var(--branco);border:1.5px solid var(--borda);border-radius:14px;
+  padding:36px 40px;font-family:'Inter',sans-serif;font-size:14px;line-height:1.7;color:var(--texto);
+}
+.pnc-plan h2{font-size:22px;border-bottom:3px solid var(--acento);padding-bottom:10px;margin-bottom:6px;}
+.pnc-plan .sub{color:var(--texto-suave);font-size:13px;margin-bottom:26px;}
+.pnc-plan h3{font-size:16px;color:var(--verde-2);margin:26px 0 8px;font-family:'Fraunces',serif;}
+.pnc-plan p{margin:0 0 10px;white-space:pre-wrap;}
+.pnc-plan table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:13px;}
+.pnc-plan th{background:var(--verde);color:var(--fundo);text-align:left;padding:8px 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;}
+.pnc-plan td{padding:7px 10px;border-bottom:1px solid var(--borda);}
+.pnc-plan .empty{color:var(--texto-suave);font-style:italic;}
+
+.pnc-toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--verde);color:var(--fundo);padding:11px 22px;border-radius:30px;font-size:13px;font-weight:500;
+  opacity:0;transition:all .25s ease;pointer-events:none;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.pnc-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media print{
+  .pnc-sidebar,.pnc-header,.pnc-nav,.pnc-toast,#pnc-step-0,#pnc-step-1,#pnc-step-2,#pnc-step-3,#pnc-step-4,#pnc-step-5,#pnc-step-6,#pnc-step-7,#pnc-step-8{display:none !important;}
+  .pnc-main{padding:0;max-width:100%;}
+  .pnc-plan{border:none;padding:0;}
+}
+
+@media (max-width:860px){
+  .pnc-root{flex-direction:column;}
+  .pnc-sidebar{width:100%;height:auto;position:relative;padding:20px;}
+  .pnc-steps{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px;}
+  .pnc-step{flex-direction:column;align-items:center;text-align:center;min-width:78px;padding:8px 4px;}
+  .pnc-step-line{display:none;}
+  .pnc-step-label{font-size:10.5px;padding-top:0;}
+  .pnc-main{padding:28px 20px 80px;}
+  .pnc-cards{grid-template-columns:1fr 1fr;}
+}
+</style>
+
+<div class="pnc-root" id="pnc-root">
+
+  <nav class="pnc-sidebar">
+    <div class="pnc-brand">
+      <svg class="pnc-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1886.9 530.21" role="img" aria-label="Academia Empresarial">
+  <g>
+    <g>
+      <path class="pnc-lg-a" d="M583.19,238.4l-254.98,77.71c-10.59,3.23-20.06,9.35-27.35,17.67h0c-7.3-8.33-16.77-14.44-27.35-17.67L18.52,238.4,0,293.95l267.08,81.4c3.32,15.59,17.2,27.33,33.78,27.33s30.45-11.74,33.77-27.33l267.08-81.4L583.19,238.4Z"/>
+      <polygon class="pnc-lg-b" points="565.22 202.72 374.73 272.06 300.86 298.95 226.98 272.06 36.49 202.72 53.78 155.24 234.2 220.9 124.1 63.68 165.5 34.69 275.59 191.92 275.59 0 326.12 0 326.12 191.92 436.22 34.69 477.61 63.68 367.51 220.92 547.93 155.24 565.22 202.72"/>
+      <g>
+        <g>
+          <path class="pnc-lg-a" d="M747.9,27.63h27.17l69.25,171.92h-26.65l-14.64-36.84h-82.57l-15.15,36.84h-26.65L747.9,27.63ZM729.09,140.5h65.06l-32.14-82.04h-.52L729.09,140.5Z"/>
+          <path class="pnc-lg-a" d="M943.09,176.96q8.09-2.22,15.28-6.15t13.07-9.67,10.32-12.53l20.38,13.32q-5.75,9.41-13.98,17.11-8.23,7.72-18.03,12.94-9.8,5.23-20.9,8.23-11.11,3-22.87,3.01-18.8,0-35.15-7.06-16.33-7.06-28.61-19.2-12.27-12.16-19.33-28.49-7.06-16.32-7.05-34.62,0-18.55,7.05-35.01,7.05-16.46,19.33-28.61,12.29-12.16,28.61-19.21,16.33-7.05,35.15-7.06,11.77,0,23,3.01,11.23,3.02,20.9,8.36,9.66,5.36,17.9,12.94,8.23,7.58,13.98,16.98l-20.38,13.33q-4.44-6.79-10.32-12.55-5.88-5.75-13.07-9.79-7.18-4.06-15.28-6.15-8.11-2.08-16.73-2.08-13.59,0-25.47,5.1-11.89,5.09-20.91,13.97-9.01,8.89-14.11,20.91-5.09,12.02-5.09,25.86,0,13.59,5.09,25.47,5.1,11.91,14.11,20.79,9.01,8.87,21.04,13.97,12.01,5.09,25.34,5.1Q934.99,179.18,943.09,176.96"/>
+          <path class="pnc-lg-a" d="M1068.64,27.63h27.17l69.24,171.92h-26.65l-14.63-36.84h-82.57l-15.15,36.84h-26.66L1068.64,27.63ZM1049.82,140.5h65.07l-32.14-82.04h-.53L1049.82,140.5Z"/>
+          <path class="pnc-lg-a" d="M1234.77,199.56h-60.62V27.62h60.62q20.63,0,36.97,6.8t27.57,18.42,17.38,27.31,6.13,33.44-6.13,33.45-17.38,27.3-27.57,18.42T1234.77,199.56M1234.77,50.88h-36.06v125.42h36.06q14.36,0,26.13-4.57,11.76-4.57,19.99-13.07,8.22-8.48,12.67-19.99,4.44-11.49,4.44-25.08,0-13.84-4.44-25.22-4.44-11.36-12.67-19.85-8.24-8.49-19.99-13.07Q1249.14,50.89,1234.77,50.88"/>
+          <polygon class="pnc-lg-a" points="1460.32 199.56 1340.65 199.56 1340.65 27.63 1459.01 27.63 1459.01 50.62 1365.21 50.62 1365.21 100.26 1457.45 100.26 1457.45 123 1365.21 123 1365.21 176.56 1460.32 176.56 1460.32 199.56"/>
+          <polygon class="pnc-lg-a" points="1489.48 27.63 1515.34 27.63 1569.18 162.97 1569.7 162.97 1623.52 27.63 1649.14 27.63 1664.29 199.55 1639.46 199.55 1634.24 141.02 1629.01 72.56 1628.49 72.05 1581.46 194.6 1557.68 194.6 1510.12 72.56 1509.6 72.05 1504.64 141.02 1499.67 199.55 1474.59 199.55 1489.48 27.63"/>
+          <rect class="pnc-lg-a" x="1687.85" y="27.63" width="24.56" height="171.93"/>
+          <path class="pnc-lg-a" d="M1790.49,27.63h27.17l69.24,171.92h-26.65l-14.63-36.84h-82.57l-15.16,36.84h-26.65L1790.49,27.63ZM1771.67,140.5h65.07l-32.14-82.04h-.53L1771.67,140.5Z"/>
+        </g>
+        <g>
+          <path class="pnc-lg-a" d="M767.14,355.26h-91.33v-121.16h90.41v25.6h-62.61v22.09h60.22v24.68h-60.22v23.2h63.53V355.26Z"/>
+          <path class="pnc-lg-a" d="M792.18,234.1h30.39l30.75,79.92h.36l30.75-79.92h30.57l11.05,121.16h-28.17l-3.69-41.24-1.47-37.56-.37-1.48-25.96,76.79h-25.6l-25.96-75.5-.37-1.47-1.47,39.22-3.87,41.24h-27.99L792.18,234.1Z"/>
+          <path class="pnc-lg-a" d="M995.65,314.94h-24.3v40.32h-27.81v-121.16h52.11q11.05,0,19.43,3.32t14.08,8.93,8.57,12.98,2.85,15.65-2.85,15.56-8.57,12.61-14.08,8.57T995.65,314.94ZM995.65,260.25h-24.3v29.46h24.3q3.68,0,6.82-.92,3.12-.92,5.43-2.76,2.3-1.84,3.59-4.6,1.28-2.77,1.29-6.45,0-3.68-1.29-6.44-1.29-2.77-3.59-4.61-2.31-1.84-5.43-2.76Q999.33,260.25,995.65,260.25Z"/>
+          <path class="pnc-lg-a" d="M1054.58,355.26v-121.16h56.16q11.05,0,19.42,3.04t14,8.38,8.47,12.61,2.85,15.56q0,11.42-6.72,20.26-6.72,8.84-17.4,13.44l27.62,47.87h-30.57l-23.93-43.45h-22.1v43.45H1054.58ZM1110.74,260.25h-28.36v27.25h28.36q3.68,0,6.81-.73,3.13-.74,5.34-2.4,2.21-1.65,3.5-4.23,1.28-2.58,1.29-6.26,0-3.68-1.29-6.17-1.29-2.49-3.5-4.24-2.21-1.74-5.34-2.48Q1114.42,260.25,1110.74,260.25Z"/>
+          <path class="pnc-lg-a" d="M1261.91,355.26h-91.33v-121.16h90.41v25.6h-62.61v22.09h60.22v24.68h-60.22v23.2h63.53V355.26Z"/>
+          <path class="pnc-lg-a" d="M1348.45,265.78q-2.21-2.03-5.15-3.78t-6.54-3.13-7.27-2.21-7.37-.83q-7.37,0-11.23,2.86-3.87,2.85-3.87,8.01,0,2.39,1.01,4.32,1.01,1.94,2.95,3.41,1.93,1.48,4.51,2.76,2.58,1.29,5.71,2.4,6.81,2.39,15.38,4.88,8.56,2.48,15.92,6.62,7.37,4.15,12.43,10.78,5.06,6.62,5.07,17.49,0,8.66-3.41,15.74-3.41,7.09-9.76,11.97-6.35,4.88-15.28,7.64-8.94,2.76-19.8,2.76-7.55,0-14.73-1.47-7.18-1.47-13.62-3.96-6.45-2.48-11.79-5.8-5.34-3.31-9.21-7.18l16.21-18.97q2.21,2.4,5.98,4.7,3.78,2.31,8.2,3.96,4.42,1.66,9.39,2.76,4.97,1.11,9.76,1.11,4.6,0,8.1-.74,3.49-.73,5.89-2.3,2.39-1.56,3.68-3.78,1.29-2.21,1.29-5.15,0-2.95-1.56-5.07-1.57-2.11-4.24-3.86-2.67-1.75-6.26-3.04-3.59-1.29-7.64-2.58-7-2.02-14.64-4.6-7.64-2.58-14.18-6.72-6.54-4.15-10.68-10.41-4.14-6.25-4.14-15.83,0-8.66,3.13-15.56,3.13-6.91,9.02-11.79,5.89-4.87,14.27-7.55,8.38-2.66,18.51-2.67,6.63,0,12.98,1.2,6.35,1.2,11.97,3.41,5.61,2.21,10.22,5.06,4.6,2.86,7.36,6.35L1348.45,265.78Z"/>
+          <path class="pnc-lg-a" d="M1419.71,234.1h31.67l46.04,121.16h-30.38l-8.11-20.99h-46.95l-7.92,20.99h-30.38L1419.71,234.1ZM1420.63,311.07h29.83l-14.73-44.37h-.37L1420.63,311.07Z"/>
+          <path class="pnc-lg-a" d="M1508.47,355.26v-121.16h56.16q11.05,0,19.42,3.04t14,8.38,8.47,12.61,2.85,15.56q0,11.42-6.72,20.26-6.72,8.84-17.4,13.44l27.62,47.87h-30.57l-23.93-43.45h-22.1v43.45H1508.47ZM1564.63,260.25h-28.36v27.25h28.36q3.68,0,6.81-.73,3.13-.74,5.34-2.4,2.21-1.65,3.5-4.23,1.28-2.58,1.29-6.26,0-3.68-1.29-6.17-1.29-2.49-3.5-4.24-2.21-1.74-5.34-2.48Q1568.31,260.25,1564.63,260.25Z"/>
+          <path class="pnc-lg-a" d="M1652.27,355.26h-27.8v-121.16h27.8V355.26Z"/>
+          <path class="pnc-lg-a" d="M1708.25,234.1h31.67l46.03,121.16h-30.38l-8.1-20.99h-46.96l-7.91,20.99h-30.39L1708.25,234.1ZM1709.17,311.07h29.83l-14.73-44.37h-.37L1709.17,311.07Z"/>
+          <path class="pnc-lg-a" d="M1882.07,355.26h-85.07v-121.16h27.8v95.02h57.27V355.26Z"/>
+        </g>
+      </g>
+      <g>
+        <path class="pnc-lg-a" d="M1037.57,508.31h-32.69v-73.16h30.58q7.34,0,12.34,1.44t8.12,3.95,4.5,6,1.39,7.62q0,4.78-2.33,8.9-2.34,4.11-7.68,6.67,6.9,2.33,10.01,7,3.11,4.67,3.12,10.34,0,4.34-1.45,8.17-1.45,3.84-4.73,6.73-3.28,2.89-8.5,4.61Q1045.02,508.31,1037.57,508.31M1019.56,464.39h15.68q5.33,0,7.95-2.34,2.61-2.33,2.61-6,0-1.67-.67-3.11-.66-1.45-1.94-2.39-1.28-.95-3.23-1.5-1.94-.56-4.5-.56h-15.9V464.39ZM1037.57,494.97q2.89,0,5.01-.67,2.11-.67,3.55-1.84,1.45-1.16,2.23-2.89.77-1.72.78-3.61,0-2-.78-3.67-.78-1.67-2.23-2.89-1.44-1.22-3.55-1.89-2.12-.67-5.01-.67h-18.01v18.13H1037.57Z"/>
+        <path class="pnc-lg-a" d="M1083.6,508.31h-14.23v-53.6h12.23l.56,8.23q1.67-2.55,3.72-4.61t4.62-3.28,5.56-1.45,6.45.89l-.11,13.68q-3.67-1.22-7.06-1.06-3.4.17-6.01,1.78-2.61,1.62-4.17,4.62-1.56,3-1.56,7.34V508.31Z"/>
+        <rect class="pnc-lg-a" x="1107.06" y="428.25" width="14.23" height="80.06"/>
+        <path class="pnc-lg-a" d="M1233.17,500.19q-3.23,4.23-8.06,6.67t-10.96,2.45q-5.67,0-10.5-2.17-4.84-2.17-8.45-5.84-3.62-3.67-5.67-8.61-2.06-4.95-2.06-10.51,0-5.56,2.06-10.51,2.05-4.94,5.67-8.61,3.61-3.67,8.45-5.84,4.83-2.17,10.5-2.17,5.9,0,10.57,2.28,4.67,2.28,7.89,6.17l.11-35.25h8.12v80.06h-7.23L1233.17,500.19ZM1197.31,489.69q1.5,3.5,4.06,6.17,2.56,2.66,5.95,4.16,3.39,1.51,7.28,1.51,4.45,0,7.95-1.51,3.5-1.5,5.95-4.11,2.44-2.61,3.72-6.17,1.28-3.56,1.28-7.56,0-4.11-1.33-7.62-1.34-3.5-3.84-6.11-2.5-2.61-5.95-4.12-3.44-1.5-7.78-1.5-3.89,0-7.28,1.5-3.4,1.51-5.95,4.17-2.56,2.67-4.06,6.17-1.5,3.51-1.5,7.51Q1195.81,486.18,1197.31,489.69"/>
+        <path class="pnc-lg-a" d="M1286.09,456.05h8.12v52.26h-7.34l-.33-9.79q-2.89,4.79-7.56,7.79t-10.79,3-10.28-1.95-6.73-5.28-3.67-7.84-1.11-9.5v-28.69h8.11v26.13q0,4.11.56,7.67.56,3.56,2.06,6.17,1.5,2.62,4.17,4.06,2.67,1.45,6.89,1.45,3.78,0,7.06-1.62,3.28-1.61,5.67-4.28,2.39-2.67,3.78-6.17,1.39-3.5,1.39-7.28V456.05Z"/>
+        <path class="pnc-lg-a" d="M1349.47,495.97q-1.78,3-4.23,5.45t-5.44,4.22-6.45,2.72-7.34.95q-5.56,0-10.51-2.17-4.95-2.17-8.62-5.84-3.66-3.67-5.83-8.61-2.17-4.95-2.17-10.51,0-5.56,2.17-10.51,2.17-4.94,5.83-8.61,3.67-3.67,8.62-5.84,4.95-2.17,10.51-2.17,3.89,0,7.34.95,3.44.94,6.45,2.72,3,1.78,5.44,4.22,2.45,2.45,4.23,5.45l-7.23,4.23q-1.22-2-2.89-3.78-1.67-1.78-3.78-3.12-2.11-1.33-4.5-2.11-2.4-.78-5.06-.78-3.89,0-7.28,1.5-3.4,1.51-5.95,4.12-2.56,2.61-4.06,6.11-1.5,3.51-1.5,7.62,0,4.11,1.5,7.62,1.5,3.5,4.06,6.11,2.55,2.62,5.95,4.11,3.39,1.51,7.28,1.51,5.34,0,9.56-2.84,4.22-2.83,6.67-6.95L1349.47,495.97Z"/>
+        <path class="pnc-lg-a" d="M1359.47,470.62l-5.44-5.9q1.66-1.77,4-3.5t5.11-3.11,6.12-2.23,7-.83q4.78,0,8.62,1.44,3.84,1.45,6.56,4.12,2.73,2.67,4.17,6.39,1.44,3.73,1.45,8.29v33.02h-7.23l-.45-8.23q-1.66,2.11-3.66,3.84-2.01,1.72-4.34,2.94-2.34,1.23-5.06,1.84-2.73.61-5.73.61-3.78,0-7.06-1.22-3.28-1.23-5.67-3.4-2.39-2.16-3.72-5.05-1.34-2.89-1.34-6.34,0-3.56,1.45-6.39,1.44-2.84,4.17-4.84,2.72-2,6.56-3.11,3.84-1.12,8.62-1.12h15.34v-1.33q0-6.78-3.28-10.23-3.28-3.44-9.17-3.45-2.78,0-5.23.67-2.44.67-4.61,1.78-2.17,1.11-4.01,2.5Q1360.81,469.17,1359.47,470.62M1388.94,485.18l-14.12-.11q-6.45-.11-9.79,2.17-3.33,2.28-3.33,5.84,0,1.66.67,3.17.66,1.5,2,2.66,1.33,1.17,3.28,1.89,1.94.73,4.61.73,3.45,0,6.51-1.17,3.05-1.17,5.28-3.23,2.22-2.05,3.56-4.83,1.33-2.78,1.33-6.12V485.18Z"/>
+        <path class="pnc-lg-a" d="M1451.76,495.97q-1.78,2.78-4.06,5.17t-5.06,4.17-6,2.83-6.9,1.17v1.89q4.9,0,7.79,2.28,2.89,2.28,2.89,6.17,0,3.22-1.73,5.28-1.72,2.06-4.28,3.23-2.56,1.16-5.44,1.61-2.9.44-5.34.44-1.89,0-3.34-.05-1.44-.06-2.55-.28v-6q1.44.1,3.05.27,1.61.17,3.06.17,1,0,2.56-.17,1.55-.16,3-.66,1.44-.5,2.45-1.39,1-.9,1-2.45,0-1.45-.95-2.28-.94-.83-2.39-1.28-1.45-.44-3.22-.55-1.78-.12-3.34-.11v-6.56q-4.67-1.01-8.67-3.4-4-2.39-6.89-5.94-2.9-3.56-4.56-8.01-1.67-4.45-1.67-9.34,0-5.56,2.11-10.51,2.11-4.94,5.84-8.67,3.72-3.72,8.67-5.84,4.95-2.11,10.51-2.11,3.89,0,7.34.95,3.44.94,6.45,2.72,3,1.78,5.44,4.22,2.45,2.45,4.23,5.45l-7.23,4.23q-1.22-2-2.95-3.84-1.72-1.83-3.77-3.11-2.06-1.28-4.45-2.06-2.4-.78-5.06-.78-3.89,0-7.28,1.5-3.4,1.51-5.95,4.12-2.56,2.61-4.06,6.11-1.5,3.51-1.5,7.62,0,4.11,1.5,7.62,1.5,3.5,4.06,6.11,2.55,2.62,5.95,4.11,3.39,1.51,7.28,1.51,2.67,0,5.06-.78,2.39-.78,4.45-2.06,2.05-1.28,3.77-3.11,1.73-1.84,2.95-3.84L1451.76,495.97Z"/>
+        <path class="pnc-lg-a" d="M1461.77,470.47l-5.45-5.89q1.67-1.78,4-3.5t5.12-3.11,6.11-2.23,7.01-.83q4.77,0,8.61,1.44,3.84,1.45,6.56,4.12,2.73,2.66,4.17,6.39,1.45,3.73,1.45,8.28v33.03h-7.23l-.45-8.23q-1.66,2.11-3.66,3.84-2.01,1.72-4.34,2.94-2.33,1.23-5.06,1.84-2.73.61-5.73.61-3.78,0-7.06-1.22-3.28-1.23-5.67-3.4-2.39-2.16-3.72-5.06-1.33-2.89-1.33-6.33,0-3.56,1.44-6.4,1.44-2.83,4.17-4.83,2.72-2,6.56-3.12,3.84-1.11,8.62-1.11h15.34v-1.33q0-6.78-3.28-10.23-3.28-3.45-9.17-3.45-2.78,0-5.23.67-2.44.67-4.61,1.78-2.17,1.11-4.01,2.5Q1463.1,469.03,1461.77,470.47M1493.57,435.45h-5.56q0,3.12-.78,4.34-.78,1.22-2.56,1.22-1.11,0-2.33-.95-1.23-.94-2.78-2-1.56-1.05-3.45-2-1.89-.94-4.45-.94-3.11,0-5,1.39-1.89,1.39-2.89,3.39-1,2-1.28,4.28-.28,2.28-.28,4.06h5.56q0-1,.17-2.06c.11-.7.33-1.35.66-1.95q.5-.88,1.28-1.44.78-.56,1.89-.56,1.45,0,2.84.95,1.39.94,2.89,2.05,1.5,1.12,3.33,2.06,1.84.95,4.17.95,2.23,0,3.79-.78,1.55-.78,2.66-2.34,1.11-1.55,1.62-3.94Q1493.57,438.79,1493.57,435.45M1491.23,485.04l-14.12-.11q-6.45-.11-9.78,2.17-3.34,2.28-3.34,5.83,0,1.67.67,3.17.66,1.5,2,2.67,1.33,1.17,3.28,1.89,1.94.73,4.61.72,3.45,0,6.51-1.16,3.05-1.17,5.28-3.23,2.22-2.05,3.56-4.83,1.33-2.78,1.33-6.12V485.04Z"/>
+        <path class="pnc-lg-a" d="M1505.68,471.67q2.11-4.94,5.79-8.61t8.61-5.84,10.62-2.17,10.62,2.17,8.62,5.84,5.78,8.61,2.11,10.51-2.11,10.51-5.78,8.61-8.62,5.84-10.62,2.17-10.62-2.17-8.61-5.84-5.79-8.61-2.11-10.51T1505.68,471.67M1513.36,489.69q1.44,3.5,3.94,6.17,2.51,2.66,5.95,4.16,3.45,1.51,7.45,1.51,4,0,7.45-1.51,3.45-1.5,5.95-4.16,2.5-2.67,3.95-6.17,1.44-3.51,1.44-7.51,0-4-1.44-7.51-1.45-3.5-3.95-6.17-2.5-2.66-5.95-4.17-3.45-1.5-7.45-1.5-4,0-7.45,1.5-3.45,1.51-5.95,4.17-2.5,2.67-3.94,6.17-1.45,3.51-1.45,7.51Q1511.91,486.18,1513.36,489.69"/>
+        <polygon class="pnc-lg-a" points="1183.91 508.31 1134.32 508.31 1134.32 435.15 1183.36 435.15 1183.36 443.04 1142.66 443.04 1142.66 466.72 1182.8 466.72 1182.8 474.62 1142.66 474.62 1142.66 500.41 1183.91 500.41 1183.91 508.31"/>
+      </g>
+    </g>
+  </g>
+      </svg>
+    </div>
+    <p class="pnc-brand-sub">Plano de negócios</p>
+    <ul class="pnc-steps" id="pnc-steps"></ul>
+    <div class="pnc-progress-wrap">
+      <div class="pnc-progress-label">Progresso</div>
+      <div class="pnc-progress-bar"><div class="pnc-progress-fill" id="pnc-progress-fill" style="width:0%"></div></div>
+      <div class="pnc-progress-pct" id="pnc-progress-pct">0% preenchido</div>
+    </div>
+  </nav>
+
+  <main class="pnc-main" id="pnc-main">
+    <div class="pnc-header">
+      <div class="pnc-eyebrow" id="pnc-eyebrow">Etapa 1 de 10</div>
+      <h1 id="pnc-step-title">Identificação</h1>
+      <p id="pnc-step-desc">Dados básicos da clínica e do responsável pelo plano.</p>
+    </div>
+    <div id="pnc-content"></div>
+  </main>
+</div>
+
+<div class="pnc-toast" id="pnc-toast">Progresso salvo</div>
+
+<script type="text/brl-adiado">
+(function(){
+
+const STORAGE_KEY = "plano-clinica-v2";
+
+// ---------------- Estado ----------------
+const LINHAS_VAZIAS = 3, INVEST_VAZIOS = 4, CUSTOS_VAZIOS = 5, EQUIPE_VAZIA = 4, RISCOS_VAZIOS = 3;
+const linhaVazia = () => ({nome:"",ticket:"",qtd:"",custoVar:"",obs:""});
+const itemVazio = () => ({item:"",valor:""});
+const equipeVazia = () => ({funcao:"",atividades:"",salario:"",regime:""});
+const riscoVazio = () => ({risco:"",prob:"Média",impacto:"Médio",mitigacao:""});
+const repetir = (n,fn) => Array.from({length:n},fn);
+
+const defaultState = () => ({
+  identificacao:{clinica:"",gestor:"",cnpj:"",cidade:"",data:""},
+  visao:{missao:"",visao:"",diferenciais:"",objetivos:""},
+  mercado:{publico:"",concorrentes:"",vantagem:""},
+  linhas:repetir(LINHAS_VAZIAS,linhaVazia),
+  investimento:repetir(INVEST_VAZIOS,itemVazio),
+  custosFixos:repetir(CUSTOS_VAZIOS,itemVazio),
+  equipe:repetir(EQUIPE_VAZIA,equipeVazia),
+  operacao:{fluxo:"",horario:""},
+  marketing:{canais:[],outro:"",fidelizacao:""},
+  swot:{forcas:"",fraquezas:"",oportunidades:"",ameacas:""},
+  riscos:repetir(RISCOS_VAZIOS,riscoVazio),
+});
+
+let state = defaultState();
+let currentStep = 0;
+
+const STEPS = [
+  {id:"identificacao",label:"Identificação",title:"Identificação",desc:"Dados básicos da clínica e do responsável pelo plano."},
+  {id:"visao",label:"Visão do negócio",title:"Visão do Negócio",desc:"Missão, visão e para onde a clínica quer ir nos próximos 12 meses."},
+  {id:"mercado",label:"Mercado",title:"Análise de Mercado",desc:"Quem é o paciente ideal e quem são os concorrentes diretos."},
+  {id:"linhas",label:"Linhas de receita",title:"Estrutura de Serviços e Receita",desc:"Serviços da clínica com ticket médio, quantidade e custo variável de cada um."},
+  {id:"custos",label:"Investimento e custos",title:"Investimento e Custos",desc:"O que será investido para abrir/estruturar e o custo fixo mensal."},
+  {id:"equipe",label:"Equipe e operação",title:"Equipe e Operação",desc:"Quem compõe o time e como funciona o fluxo de atendimento."},
+  {id:"marketing",label:"Marketing",title:"Marketing e Aquisição",desc:"Como novos pacientes vão conhecer a clínica."},
+  {id:"swot",label:"SWOT",title:"Análise SWOT",desc:"Forças, fraquezas, oportunidades e ameaças do negócio."},
+  {id:"riscos",label:"Riscos",title:"Riscos e Mitigação",desc:"O que pode dar errado e como reduzir o impacto."},
+  {id:"resumo",label:"Gerar plano",title:"Resumo Financeiro e Geração do Plano",desc:"Confira os números calculados automaticamente e gere o documento final."},
+];
+
+// ---------------- Persistência ----------------
+let saveTimeout=null;
+function scheduleSave(){
+  clearTimeout(saveTimeout);
+  saveTimeout=setTimeout(async ()=>{
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+      showToast("Progresso salvo");
+    }catch(e){ console.error("Falha ao salvar:",e); }
+  },500);
+}
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      state = Object.assign(defaultState(), parsed);
+    }
+  }catch(e){ /* nada salvo ainda */ }
+  render();
+}
+
+function showToast(msg){
+  const t=document.getElementById("pnc-toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(t._tt);
+  t._tt=setTimeout(()=>t.classList.remove("show"),1400);
+}
+
+// ---------------- Helpers ----------------
+const num = v => { const n=parseFloat(String(v).replace(",",".")); return isNaN(n)?0:n; };
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const fld = (label,val,onInput,opts={}) => {
+  const {type="text",hint="",placeholder=""} = opts;
+  const id = "f"+Math.random().toString(36).slice(2,9);
+  return {id,label,val,onInput,type,hint,placeholder};
+};
+
+function el(tag,attrs={},...children){
+  const e=document.createElement(tag);
+  for(const k in attrs){
+    if(k==="class") e.className=attrs[k];
+    else if(k==="html") e.innerHTML=attrs[k];
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),attrs[k]);
+    else e.setAttribute(k,attrs[k]);
+  }
+  children.flat().forEach(c=>{ if(c!=null) e.appendChild(typeof c==="string"?document.createTextNode(c):c); });
+  return e;
+}
+
+function field({label,value,onInput,type="text",hint="",placeholder="",textarea=false}){
+  const wrap=el("div",{class:"pnc-field"});
+  wrap.appendChild(el("label",{},label));
+  let input;
+  if(textarea){
+    input=el("textarea",{placeholder});
+    input.value=value||"";
+  } else if(type==="select"){
+    input=null; // handled externally
+  } else {
+    input=el("input",{type,placeholder});
+    input.value=value||"";
+  }
+  if(input){
+    input.addEventListener("input",e=>{onInput(e.target.value); updateProgress();});
+    wrap.appendChild(input);
+  }
+  if(hint) wrap.appendChild(el("div",{class:"pnc-hint"},hint));
+  return {wrap,input};
+}
+
+function selectField(label,value,options,onChange,hint=""){
+  const wrap=el("div",{class:"pnc-field"});
+  wrap.appendChild(el("label",{},label));
+  const sel=el("select",{});
+  options.forEach(o=>{
+    const opt=el("option",{value:o},o);
+    if(o===value) opt.setAttribute("selected","selected");
+    sel.appendChild(opt);
+  });
+  sel.addEventListener("change",e=>{onChange(e.target.value); scheduleSave();});
+  wrap.appendChild(sel);
+  if(hint) wrap.appendChild(el("div",{class:"pnc-hint"},hint));
+  return wrap;
+}
+
+function commitInput(){ scheduleSave(); updateProgress(); }
+
+// ---------------- Renderers por etapa ----------------
+function renderIdentificacao(container){
+  const s=state.identificacao;
+  const panel=el("div",{class:"pnc-panel"});
+  const row=el("div",{class:"pnc-row"});
+  const f1=field({label:"Nome da clínica",value:s.clinica,onInput:v=>{s.clinica=v;commitInput();},placeholder:"Ex.: Clínica Vitalis"});
+  const f2=field({label:"Gestor(a) responsável",value:s.gestor,onInput:v=>{s.gestor=v;commitInput();},placeholder:"Nome completo"});
+  row.append(f1.wrap,f2.wrap);
+  const row2=el("div",{class:"pnc-row"});
+  const f3=field({label:"CNPJ",value:s.cnpj,onInput:v=>{s.cnpj=v;commitInput();},placeholder:"00.000.000/0000-00"});
+  const f4=field({label:"Cidade / UF",value:s.cidade,onInput:v=>{s.cidade=v;commitInput();},placeholder:"Brasília / DF"});
+  row2.append(f3.wrap,f4.wrap);
+  const f5=field({label:"Data de elaboração",value:s.data,onInput:v=>{s.data=v;commitInput();},type:"date"});
+  panel.append(row,row2,f5.wrap);
+  container.appendChild(panel);
+}
+
+function renderVisao(container){
+  const s=state.visao;
+  const panel=el("div",{class:"pnc-panel"});
+  panel.appendChild(field({label:"Missão",value:s.missao,onInput:v=>{s.missao=v;commitInput();},textarea:true,placeholder:"Por que a clínica existe, para quem e com qual propósito."}).wrap);
+  panel.appendChild(field({label:"Visão",value:s.visao,onInput:v=>{s.visao=v;commitInput();},textarea:true,placeholder:"Onde a clínica quer chegar nos próximos anos."}).wrap);
+  panel.appendChild(field({label:"Diferenciais competitivos",value:s.diferenciais,onInput:v=>{s.diferenciais=v;commitInput();},textarea:true,hint:"Um por linha.",placeholder:"Ex.: Atendimento humanizado com foco em resultado\nEquipe multidisciplinar própria"}).wrap);
+  panel.appendChild(field({label:"Objetivos para os próximos 12 meses",value:s.objetivos,onInput:v=>{s.objetivos=v;commitInput();},textarea:true,hint:"Um por linha — de preferência mensuráveis.",placeholder:"Ex.: Atingir 40 pacientes ativos por mês\nFaturar R$ 60.000/mês"}).wrap);
+  container.appendChild(panel);
+}
+
+function renderMercado(container){
+  const s=state.mercado;
+  const panel=el("div",{class:"pnc-panel"});
+  panel.appendChild(field({label:"Público-alvo / paciente ideal",value:s.publico,onInput:v=>{s.publico=v;commitInput();},textarea:true,placeholder:"Perfil de idade, renda, região, comportamento de saúde."}).wrap);
+  panel.appendChild(field({label:"Principais concorrentes",value:s.concorrentes,onInput:v=>{s.concorrentes=v;commitInput();},textarea:true,placeholder:"Um por linha, com o que oferecem."}).wrap);
+  panel.appendChild(field({label:"Vantagem competitiva frente a eles",value:s.vantagem,onInput:v=>{s.vantagem=v;commitInput();},textarea:true}).wrap);
+  container.appendChild(panel);
+}
+
+function renderLinhas(container){
+  const panel=el("div",{class:"pnc-panel"});
+  panel.appendChild(el("h3",{style:"margin-bottom:6px;font-size:16px;"},"Serviços e custo variável por serviço"));
+  panel.appendChild(el("div",{class:"pnc-hint",style:"margin-bottom:14px;"},"Adicione, renomeie ou remova serviços livremente. O custo variável é o gasto que existe apenas quando o serviço é prestado (insumos, medicação, exames, comissão etc.) — ele é multiplicado pela quantidade estimada por mês para compor o resultado financeiro."));
+  dynamicTable(panel,state.linhas,[
+    {key:"nome",label:"Serviço"},
+    {key:"ticket",label:"Ticket médio (R$)",type:"number"},
+    {key:"qtd",label:"Qtd./mês",type:"number"},
+    {key:"custoVar",label:"Custo variável unit. (R$)",type:"number"},
+    {key:"obs",label:"Observações"}
+  ],commitInput,"adicionar serviço");
+  container.appendChild(panel);
+}
+
+function dynamicTable(container,arr,cols,onChange,addLabel){
+  const table=el("table",{class:"pnc-table"});
+  const thead=el("tr",{},cols.map(c=>el("th",{},c.label)).concat([el("th",{})]));
+  table.appendChild(thead);
+  arr.forEach((row,i)=>{
+    const tr=el("tr",{});
+    cols.forEach(c=>{
+      const td=el("td",{});
+      const input=el("input",{type:c.type||"text",placeholder:c.placeholder||""});
+      input.value=row[c.key]||"";
+      input.style.width= c.type==="number" ? "110px":"100%";
+      input.addEventListener("input",e=>{row[c.key]=e.target.value; onChange();});
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+    const tdRm=el("td",{});
+    const rm=el("button",{class:"pnc-rm",type:"button",onclick:()=>{arr.splice(i,1); onChange(); renderStep();}},"×");
+    tdRm.appendChild(rm);
+    tr.appendChild(tdRm);
+    table.appendChild(tr);
+  });
+  container.appendChild(table);
+  const addBtn=el("button",{class:"pnc-add-row",type:"button",onclick:()=>{
+    const blank={}; cols.forEach(c=>blank[c.key]=""); arr.push(blank); onChange(); renderStep();
+  }},"+ "+addLabel);
+  container.appendChild(addBtn);
+}
+
+function renderCustos(container){
+  const panel1=el("div",{class:"pnc-panel"});
+  panel1.appendChild(el("h3",{style:"margin-bottom:14px;font-size:16px;"},"Investimento inicial"));
+  dynamicTable(panel1,state.investimento,[
+    {key:"item",label:"Item"},
+    {key:"valor",label:"Valor (R$)",type:"number"}
+  ],commitInput,"adicionar item");
+  container.appendChild(panel1);
+
+  const panel2=el("div",{class:"pnc-panel"});
+  panel2.appendChild(el("h3",{style:"margin-bottom:14px;font-size:16px;"},"Custos fixos mensais"));
+  dynamicTable(panel2,state.custosFixos,[
+    {key:"item",label:"Item"},
+    {key:"valor",label:"Valor mensal (R$)",type:"number"}
+  ],commitInput,"adicionar item");
+  container.appendChild(panel2);
+}
+
+const DEFINICOES_FUNCOES = [
+  {cargo:"Médico(a) responsável técnico",desc:"Conduz as consultas, define protocolos clínicos e supervisiona a equipe assistencial."},
+  {cargo:"Recepcionista",desc:"Agendamento, atendimento ao paciente, organização de prontuários e cobrança."},
+  {cargo:"Enfermeiro(a) / Técnico(a) de enfermagem",desc:"Apoio técnico às consultas, procedimentos e triagem."},
+  {cargo:"Nutricionista",desc:"Acompanhamento nutricional dos pacientes em tratamento."},
+  {cargo:"Educador(a) físico",desc:"Orientação de atividade física complementar ao tratamento."},
+  {cargo:"Gestor(a) financeiro/administrativo",desc:"Controle de custos, faturamento e fluxo de caixa da clínica."},
+  {cargo:"Assistente de relacionamento",desc:"Atendimento exclusivo e acompanhamento personalizado do paciente."},
+];
+
+function renderEquipe(container){
+  const panelDef=el("div",{class:"pnc-panel"});
+  panelDef.appendChild(el("h3",{style:"margin-bottom:6px;font-size:16px;"},"Definições de funções"));
+  panelDef.appendChild(el("div",{class:"pnc-hint",style:"margin-bottom:16px;"},"Referência dos cargos mais comuns em uma. Use como guia ao preencher a tabela de equipe abaixo — inclua, remova ou ajuste conforme a realidade da clínica."));
+  const defTable=el("table",{class:"pnc-table"});
+  defTable.appendChild(el("tr",{},el("th",{},"Função"),el("th",{},"O que faz")));
+  DEFINICOES_FUNCOES.forEach(d=>{
+    defTable.appendChild(el("tr",{},el("td",{style:"font-weight:600;color:var(--verde-2);"},d.cargo),el("td",{},d.desc)));
+  });
+  panelDef.appendChild(defTable);
+  container.appendChild(panelDef);
+
+  const panel1=el("div",{class:"pnc-panel"});
+  panel1.appendChild(el("h3",{style:"margin-bottom:6px;font-size:16px;"},"Quadro de funcionários"));
+  panel1.appendChild(el("div",{class:"pnc-hint",style:"margin-bottom:14px;"},"Preencha livremente com os funcionários reais (ou previstos) da clínica, suas atividades e salários."));
+  dynamicTable(panel1,state.equipe,[
+    {key:"funcao",label:"Cargo"},
+    {key:"atividades",label:"Atividades / responsabilidades"},
+    {key:"salario",label:"Salário (R$)",type:"number"},
+    {key:"regime",label:"Regime"}
+  ],commitInput,"adicionar funcionário");
+  container.appendChild(panel1);
+
+  const s=state.operacao;
+  const panel2=el("div",{class:"pnc-panel"});
+  panel2.appendChild(field({label:"Fluxo de atendimento",value:s.fluxo,onInput:v=>{s.fluxo=v;commitInput();},textarea:true,placeholder:"Do agendamento ao retorno, passo a passo."}).wrap);
+  panel2.appendChild(field({label:"Horário de funcionamento",value:s.horario,onInput:v=>{s.horario=v;commitInput();},placeholder:"Seg a sex, 8h-18h"}).wrap);
+  container.appendChild(panel2);
+}
+
+function renderMarketing(container){
+  const s=state.marketing;
+  const panel=el("div",{class:"pnc-panel"});
+  panel.appendChild(el("label",{style:"display:block;font-size:13px;font-weight:600;color:var(--verde-2);margin-bottom:10px;"},"Canais de aquisição de pacientes"));
+  const opts=["Indicação médica","Redes sociais","Google / Ads","Parcerias empresariais","Eventos"];
+  const grid=el("div",{class:"pnc-check-grid",style:"margin-bottom:22px;"});
+  opts.forEach(o=>{
+    const checked=s.canais.includes(o);
+    const label=el("label",{class:"pnc-check"+(checked?" checked":"")});
+    const cb=el("input",{type:"checkbox"});
+    cb.checked=checked;
+    cb.addEventListener("change",()=>{
+      if(cb.checked) s.canais.push(o); else s.canais=s.canais.filter(x=>x!==o);
+      commitInput(); renderStep();
+    });
+    label.append(cb,document.createTextNode(o));
+    grid.appendChild(label);
+  });
+  panel.appendChild(grid);
+  panel.appendChild(field({label:"Outro canal (opcional)",value:s.outro,onInput:v=>{s.outro=v;commitInput();}}).wrap);
+  panel.appendChild(field({label:"Estratégia de fidelização e retenção",value:s.fidelizacao,onInput:v=>{s.fidelizacao=v;commitInput();},textarea:true}).wrap);
+  container.appendChild(panel);
+}
+
+function renderSwot(container){
+  const s=state.swot;
+  const panel=el("div",{class:"pnc-panel"});
+  const row=el("div",{class:"pnc-row"});
+  row.append(
+    field({label:"Forças",value:s.forcas,onInput:v=>{s.forcas=v;commitInput();},textarea:true}).wrap,
+    field({label:"Fraquezas",value:s.fraquezas,onInput:v=>{s.fraquezas=v;commitInput();},textarea:true}).wrap
+  );
+  const row2=el("div",{class:"pnc-row"});
+  row2.append(
+    field({label:"Oportunidades",value:s.oportunidades,onInput:v=>{s.oportunidades=v;commitInput();},textarea:true}).wrap,
+    field({label:"Ameaças",value:s.ameacas,onInput:v=>{s.ameacas=v;commitInput();},textarea:true}).wrap
+  );
+  panel.append(row,row2);
+  container.appendChild(panel);
+}
+
+function renderRiscos(container){
+  const panel=el("div",{class:"pnc-panel"});
+  const table=el("table",{class:"pnc-table"});
+  table.appendChild(el("tr",{},
+    el("th",{},"Risco"),el("th",{},"Probabilidade"),el("th",{},"Impacto"),el("th",{},"Mitigação"),el("th",{})
+  ));
+  state.riscos.forEach((row,i)=>{
+    const tr=el("tr",{});
+    const tdR=el("td",{}); const inR=el("input",{type:"text"}); inR.value=row.risco||""; inR.addEventListener("input",e=>{row.risco=e.target.value;commitInput();}); tdR.appendChild(inR);
+    const tdP=el("td",{});
+    const selP=el("select",{});
+    ["Baixa","Média","Alta"].forEach(o=>{const op=el("option",{value:o},o); if(o===row.prob) op.setAttribute("selected","selected"); selP.appendChild(op);});
+    selP.addEventListener("change",e=>{row.prob=e.target.value;commitInput();});
+    tdP.appendChild(selP);
+    const tdI=el("td",{});
+    const selI=el("select",{});
+    ["Baixo","Médio","Alto"].forEach(o=>{const op=el("option",{value:o},o); if(o===row.impacto) op.setAttribute("selected","selected"); selI.appendChild(op);});
+    selI.addEventListener("change",e=>{row.impacto=e.target.value;commitInput();});
+    tdI.appendChild(selI);
+    const tdM=el("td",{}); const inM=el("input",{type:"text"}); inM.value=row.mitigacao||""; inM.addEventListener("input",e=>{row.mitigacao=e.target.value;commitInput();}); tdM.appendChild(inM);
+    const tdRm=el("td",{}); tdRm.appendChild(el("button",{class:"pnc-rm",type:"button",onclick:()=>{state.riscos.splice(i,1);commitInput();renderStep();}},"×"));
+    tr.append(tdR,tdP,tdI,tdM,tdRm);
+    table.appendChild(tr);
+  });
+  panel.appendChild(table);
+  panel.appendChild(el("button",{class:"pnc-add-row",type:"button",onclick:()=>{state.riscos.push({risco:"",prob:"Média",impacto:"Médio",mitigacao:""});commitInput();renderStep();}},"+ adicionar risco"));
+  container.appendChild(panel);
+}
+
+// ---------------- Cálculos financeiros ----------------
+function calc(){
+  const linhas=state.linhas.map(l=>{
+    const ticket=num(l.ticket), qtd=num(l.qtd), cv=num(l.custoVar);
+    return {label:l.nome||"(sem nome)", receita:ticket*qtd, custoVar:cv*qtd, custoVarUnit:cv, ticket, qtd};
+  });
+  const receitaMensal=linhas.reduce((a,l)=>a+l.receita,0);
+  const custoVarMensal=linhas.reduce((a,l)=>a+l.custoVar,0);
+  const custoFixoMensal=state.custosFixos.reduce((a,r)=>a+num(r.valor),0);
+  const investimentoTotal=state.investimento.reduce((a,r)=>a+num(r.valor),0);
+  const margemContribuicao=receitaMensal-custoVarMensal;
+  const resultadoMensal=margemContribuicao-custoFixoMensal;
+  const percMargem = receitaMensal>0 ? margemContribuicao/receitaMensal : 0;
+  const pontoEquilibrioReceita = percMargem>0 ? custoFixoMensal/percMargem : 0;
+  return {linhas,receitaMensal,custoVarMensal,custoFixoMensal,investimentoTotal,margemContribuicao,resultadoMensal,percMargem,pontoEquilibrioReceita};
+}
+
+function renderResumo(container){
+  const c=calc();
+  const panel=el("div",{class:"pnc-panel"});
+  panel.appendChild(el("h3",{style:"margin-bottom:16px;font-size:16px;"},"Números calculados automaticamente"));
+  const cards=el("div",{class:"pnc-cards"});
+  cards.appendChild(el("div",{class:"pnc-card"},el("div",{class:"lbl"},"Investimento inicial"),el("div",{class:"val"},brl(c.investimentoTotal))));
+  cards.appendChild(el("div",{class:"pnc-card"},el("div",{class:"lbl"},"Custo fixo mensal"),el("div",{class:"val"},brl(c.custoFixoMensal))));
+  cards.appendChild(el("div",{class:"pnc-card"},el("div",{class:"lbl"},"Receita mensal projetada"),el("div",{class:"val"},brl(c.receitaMensal))));
+  cards.appendChild(el("div",{class:"pnc-card"},el("div",{class:"lbl"},"Custo variável mensal"),el("div",{class:"val"},brl(c.custoVarMensal))));
+  cards.appendChild(el("div",{class:"pnc-card"},el("div",{class:"lbl"},"Margem de contribuição"),el("div",{class:"val"},brl(c.margemContribuicao))));
+  const resultCard=el("div",{class:"pnc-card destaque"+(c.resultadoMensal<0?" negativo":"")},el("div",{class:"lbl"},"Resultado mensal estimado"),el("div",{class:"val"},brl(c.resultadoMensal)));
+  cards.appendChild(resultCard);
+  panel.appendChild(cards);
+  if(c.pontoEquilibrioReceita>0){
+    panel.appendChild(el("p",{style:"font-size:13.5px;color:var(--texto-suave);"},
+      `Ponto de equilíbrio estimado: a clínica precisa faturar cerca de ${brl(c.pontoEquilibrioReceita)}/mês para cobrir os custos fixos, considerando a margem de contribuição atual (${(c.percMargem*100).toFixed(0)}%).`));
+  } else {
+    panel.appendChild(el("p",{class:"pnc-hint"},"Preencha os tickets e quantidades das linhas de receita (etapa 4) para calcular o ponto de equilíbrio."));
+  }
+  container.appendChild(panel);
+
+  const panel2=el("div",{class:"pnc-panel"});
+  panel2.appendChild(el("h3",{style:"margin-bottom:14px;font-size:16px;"},"Receita por linha de negócio"));
+  const table=el("table",{class:"pnc-table"});
+  table.appendChild(el("tr",{},el("th",{},"Serviço"),el("th",{},"Ticket médio"),el("th",{},"Qtd/mês"),el("th",{},"Custo variável/mês"),el("th",{},"Receita mensal")));
+  c.linhas.forEach(l=>{
+    table.appendChild(el("tr",{},el("td",{},l.label),el("td",{},brl(l.ticket)),el("td",{},String(l.qtd)),el("td",{},brl(l.custoVar)),el("td",{},brl(l.receita))));
+  });
+  panel2.appendChild(table);
+  container.appendChild(panel2);
+
+  const panel3=el("div",{class:"pnc-panel"});
+  const btnRow=el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;"});
+  btnRow.appendChild(el("button",{class:"pnc-btn pnc-btn-gold",type:"button",onclick:gerarPlano},"Gerar plano de negócios completo"));
+  btnRow.appendChild(el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",onclick:limparTudo},"Limpar formulário"));
+  panel3.appendChild(btnRow);
+  container.appendChild(panel3);
+
+  container.appendChild(el("div",{id:"pnc-plan-output"}));
+}
+
+function limparTudo(){
+  if(!confirm("Isso vai apagar todos os dados preenchidos neste formulário. Deseja continuar?")) return;
+  state=defaultState();
+  scheduleSave();
+  renderStep();
+}
+
+function gerarPlano(){
+  const c=calc();
+  const s=state;
+  const out=document.getElementById("pnc-plan-output");
+  const linhasHtml = c.linhas.map(l=>`<tr><td>${l.label}</td><td>${brl(l.ticket)}</td><td>${l.qtd}</td><td>${brl(l.custoVarUnit)}</td><td>${brl(l.custoVar)}</td><td>${brl(l.receita)}</td></tr>`).join("");
+  const listify = txt => (txt||"").split("\n").filter(x=>x.trim()).map(x=>`<p>• ${escapeHtml(x)}</p>`).join("") || `<p class="empty">Não preenchido.</p>`;
+  const para = txt => txt && txt.trim() ? `<p>${escapeHtml(txt)}</p>` : `<p class="empty">Não preenchido.</p>`;
+
+  const investRows = s.investimento.filter(r=>r.item).map(r=>`<tr><td>${escapeHtml(r.item)}</td><td>${brl(num(r.valor))}</td></tr>`).join("") || `<tr><td colspan="2" class="empty">Não preenchido.</td></tr>`;
+  const custoRows = s.custosFixos.filter(r=>r.item).map(r=>`<tr><td>${escapeHtml(r.item)}</td><td>${brl(num(r.valor))}</td></tr>`).join("") || `<tr><td colspan="2" class="empty">Não preenchido.</td></tr>`;
+  const equipeRows = s.equipe.filter(r=>r.funcao).map(r=>`<tr><td>${escapeHtml(r.funcao)}</td><td>${escapeHtml(r.atividades||"-")}</td><td>${r.salario?brl(num(r.salario)):"-"}</td><td>${escapeHtml(r.regime||"-")}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">Não preenchido.</td></tr>`;
+  const totalSalarios = s.equipe.reduce((a,r)=>a+num(r.salario),0);
+  const riscoRows = s.riscos.filter(r=>r.risco).map(r=>`<tr><td>${escapeHtml(r.risco)}</td><td>${r.prob}</td><td>${r.impacto}</td><td>${escapeHtml(r.mitigacao||"-")}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">Não preenchido.</td></tr>`;
+  const canais = s.marketing.canais.concat(s.marketing.outro?[s.marketing.outro]:[]);
+
+  out.innerHTML = `
+    <div class="pnc-plan" id="pnc-plan-doc">
+      <h2>Plano de Negócios — ${escapeHtml(s.identificacao.clinica)||"[Clínica]"}</h2>
+      <div class="sub">Gestor(a) responsável: ${escapeHtml(s.identificacao.gestor)||"—"} · ${escapeHtml(s.identificacao.cidade)||"—"} · ${formatDate(s.identificacao.data)}</div>
+
+      <h3>1. Missão e Visão</h3>
+      ${para(s.visao.missao)}
+      ${para(s.visao.visao)}
+
+      <h3>2. Diferenciais Competitivos</h3>
+      ${listify(s.visao.diferenciais)}
+
+      <h3>3. Objetivos para os Próximos 12 Meses</h3>
+      ${listify(s.visao.objetivos)}
+
+      <h3>4. Mercado</h3>
+      <p><strong>Público-alvo:</strong></p>${para(s.mercado.publico)}
+      <p><strong>Concorrentes:</strong></p>${listify(s.mercado.concorrentes)}
+      <p><strong>Vantagem competitiva:</strong></p>${para(s.mercado.vantagem)}
+
+      <h3>5. Serviços e Linhas de Receita</h3>
+      <table><tr><th>Serviço</th><th>Ticket médio</th><th>Qtd./mês</th><th>Custo var. unit.</th><th>Custo var. mensal</th><th>Receita mensal</th></tr>${linhasHtml}</table>
+
+      <h3>6. Investimento Inicial</h3>
+      <table><tr><th>Item</th><th>Valor</th></tr>${investRows}<tr><td><strong>Total</strong></td><td><strong>${brl(c.investimentoTotal)}</strong></td></tr></table>
+
+      <h3>7. Custos Fixos Mensais</h3>
+      <table><tr><th>Item</th><th>Valor mensal</th></tr>${custoRows}<tr><td><strong>Total</strong></td><td><strong>${brl(c.custoFixoMensal)}</strong></td></tr></table>
+
+      <h3>8. Resumo Financeiro</h3>
+      <table>
+        <tr><th>Indicador</th><th>Valor</th></tr>
+        <tr><td>Receita mensal projetada</td><td>${brl(c.receitaMensal)}</td></tr>
+        <tr><td>Custo variável mensal</td><td>${brl(c.custoVarMensal)}</td></tr>
+        <tr><td>Margem de contribuição</td><td>${brl(c.margemContribuicao)}</td></tr>
+        <tr><td>Resultado mensal estimado</td><td>${brl(c.resultadoMensal)}</td></tr>
+        <tr><td>Ponto de equilíbrio (receita/mês)</td><td>${c.pontoEquilibrioReceita>0?brl(c.pontoEquilibrioReceita):"—"}</td></tr>
+      </table>
+
+      <h3>9. Equipe</h3>
+      <table><tr><th>Cargo</th><th>Atividades / responsabilidades</th><th>Salário</th><th>Regime</th></tr>${equipeRows}<tr><td colspan="2"><strong>Total da folha</strong></td><td colspan="2"><strong>${brl(totalSalarios)}</strong></td></tr></table>
+      <p><strong>Fluxo de atendimento:</strong></p>${para(s.operacao.fluxo)}
+      <p><strong>Horário de funcionamento:</strong> ${escapeHtml(s.operacao.horario)||"—"}</p>
+
+      <h3>10. Marketing</h3>
+      <p><strong>Canais de aquisição:</strong> ${canais.length?canais.map(escapeHtml).join(", "):"—"}</p>
+      <p><strong>Fidelização e retenção:</strong></p>${para(s.marketing.fidelizacao)}
+
+      <h3>11. Análise SWOT</h3>
+      <table>
+        <tr><th>Forças</th><th>Fraquezas</th></tr>
+        <tr><td>${escapeHtml(s.swot.forcas)||"—"}</td><td>${escapeHtml(s.swot.fraquezas)||"—"}</td></tr>
+        <tr><th>Oportunidades</th><th>Ameaças</th></tr>
+        <tr><td>${escapeHtml(s.swot.oportunidades)||"—"}</td><td>${escapeHtml(s.swot.ameacas)||"—"}</td></tr>
+      </table>
+
+      <h3>12. Riscos e Mitigação</h3>
+      <table><tr><th>Risco</th><th>Probabilidade</th><th>Impacto</th><th>Mitigação</th></tr>${riscoRows}</table>
+
+      <div style="display:flex;gap:12px;margin-top:30px;" class="no-print">
+        <button class="pnc-btn pnc-btn-primary" type="button" onclick="window.print()">Salvar como PDF / Imprimir</button>
+      </div>
+    </div>
+  `;
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function escapeHtml(str){
+  const d=document.createElement("div"); d.textContent=str||""; return d.innerHTML;
+}
+function formatDate(iso){
+  if(!iso) return "—";
+  const [y,m,d]=iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+// ---------------- Progresso ----------------
+function isStepFilled(idx){
+  const id=STEPS[idx].id;
+  switch(id){
+    case "identificacao": return !!(state.identificacao.clinica && state.identificacao.gestor);
+    case "visao": return !!(state.visao.missao||state.visao.objetivos);
+    case "mercado": return !!(state.mercado.publico||state.mercado.concorrentes);
+    case "linhas": return state.linhas.some(l=>l.ticket||l.qtd);
+    case "custos": return state.investimento.some(r=>r.item&&r.valor)||state.custosFixos.some(r=>r.item&&r.valor);
+    case "equipe": return state.equipe.some(r=>r.funcao)||!!state.operacao.fluxo;
+    case "marketing": return state.marketing.canais.length>0||!!state.marketing.fidelizacao;
+    case "swot": return !!(state.swot.forcas||state.swot.fraquezas||state.swot.oportunidades||state.swot.ameacas);
+    case "riscos": return state.riscos.some(r=>r.risco);
+    case "resumo": return false;
+    default: return false;
+  }
+}
+function updateProgress(){
+  const filled = STEPS.slice(0,9).filter((_,i)=>isStepFilled(i)).length;
+  const pct = Math.round((filled/9)*100);
+  document.getElementById("pnc-progress-fill").style.width=pct+"%";
+  document.getElementById("pnc-progress-pct").textContent=pct+"% preenchido";
+  renderSidebar();
+}
+
+// ---------------- Sidebar ----------------
+function renderSidebar(){
+  const ul=document.getElementById("pnc-steps");
+  ul.innerHTML="";
+  STEPS.forEach((step,i)=>{
+    const done=isStepFilled(i);
+    const li=el("li",{class:"pnc-step"+(i===currentStep?" active":"")+(done?" done":""),onclick:()=>{currentStep=i; renderStep();}});
+    li.appendChild(el("div",{class:"pnc-step-line"}));
+    li.appendChild(el("div",{class:"pnc-step-marker"}, done ? "✓" : String(i+1)));
+    li.appendChild(el("div",{class:"pnc-step-label"},step.label));
+    ul.appendChild(li);
+  });
+}
+
+// ---------------- Render principal ----------------
+const RENDERERS = {
+  identificacao:renderIdentificacao, visao:renderVisao, mercado:renderMercado, linhas:renderLinhas,
+  custos:renderCustos, equipe:renderEquipe, marketing:renderMarketing, swot:renderSwot, riscos:renderRiscos, resumo:renderResumo,
+};
+
+function renderStep(){
+  const step=STEPS[currentStep];
+  document.getElementById("pnc-eyebrow").textContent=`Etapa ${currentStep+1} de ${STEPS.length}`;
+  document.getElementById("pnc-step-title").textContent=step.title;
+  document.getElementById("pnc-step-desc").textContent=step.desc;
+  const content=document.getElementById("pnc-content");
+  content.innerHTML="";
+  RENDERERS[step.id](content);
+
+  const nav=el("div",{class:"pnc-nav"});
+  const prevBtn=el("button",{class:"pnc-btn pnc-btn-ghost",type:"button",disabled:currentStep===0?"disabled":null,onclick:()=>{if(currentStep>0){currentStep--;renderStep();window.scrollTo(0,0);}}},"← Voltar");
+  const nextLabel = currentStep===STEPS.length-1 ? "Concluir" : "Avançar →";
+  const nextBtn=el("button",{class:"pnc-btn pnc-btn-primary",type:"button",onclick:()=>{if(currentStep<STEPS.length-1){currentStep++;renderStep();window.scrollTo(0,0);}}},nextLabel);
+  if(currentStep===STEPS.length-1) nextBtn.style.display="none";
+  nav.append(prevBtn,nextBtn);
+  content.appendChild(nav);
+
+  updateProgress();
+}
+
+function render(){
+  renderSidebar();
+  renderStep();
+}
+
+loadState();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE public.consultants ADD COLUMN google_calendar_id text;

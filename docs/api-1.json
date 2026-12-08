@@ -1,0 +1,4609 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GS Engage - API",
+    "description": "> 🚀 **Novo por aqui?** Comece pelos **[Guias e Tutoriais](https://docs.growthstation.app/docs/api)** — passo a passo, exemplos prontos e caminhos **sem código** (Zapier, Make, n8n). Esta página é a **referência técnica** completa dos endpoints, para quem já sabe o que quer chamar.\n\n## Introdução\n\nBem-vindo à documentação da API da plataforma GS Engage!\n\nAqui você encontrará informações detalhadas sobre os endpoints disponíveis, os parâmetros necessários e as respostas esperadas. Se você tiver alguma dúvida ou precisar de ajuda, [entre em contato](https://faq.growthmachine.com.br/plataformas/kb-tickets/new) com nossa equipe de suporte.\n\n<br/>\n\n---\n\n## Começando com a API\n\nPara começar a utilizar a API do GS Engage, você precisará de uma chave de API. Essa chave é utilizada para autenticar suas requisições e garantir a segurança dos seus dados.\n\nApós obter sua chave de API, você poderá acessar os endpoints disponíveis e realizar operações como listar cadências, adicionar leads a cadências, criar novos leads e muito mais.\n\nPara acessar a API e seus endpoints, utilize o seguinte endereço base:\n\n``` http\nhttps://api.gsengage.com\n```\n\n\n## Autenticação\n\nPara acessar a nossa API, utilizamos o método de autenticação apiKeyQuery. Isso significa que você precisará incluir uma chave de API em suas requisições para se autenticar.\n\n### Obtendo sua chave de API\n\nSiga os passos abaixo para gerar sua chave de API\n  1. Acesse a plataforma e após fazer login, vá até o menu de configurações do GS Engage.\n  2. No menu de configurações, selecione a opção \"Configurações de API\".\n  3. Clique no botão \"Criar chave de API\" para criar uma nova chave.\n\n### Usando a chave de API\n\nUma vez que você tenha sua chave, inclua-o em suas requisições da seguinte forma:\n\n``` http\nGET /api/v1/leads?apiKey=sua-chave-de-api\n```\n\n### Dicas de Segurança\n\n  - **Proteja sua chave:** Não compartilhe sua chave de API publicamente, nem o inclua em scripts, URLs ou qualquer outro lugar que possa ser acessado publicamente. Trate-o como uma senha.\n  - **Exclusão de chave:** Se você suspeitar que sua chave foi comprometida, a exclua imediatamente através das configurações de API na plataforma. Você pode gerar uma nova chave a qualquer momento.\n\nAo seguir essas instruções, você estará pronto para começar a utilizar a nossa API de forma segura e eficiente.\n\n---\n\n## Rate Limiting\n\nA API do GS Engage aplica limites de requisições (rate limit) por chave de API para garantir a estabilidade e disponibilidade do serviço para todos os usuários.\n\n### Estratégia\n\nUtilizamos uma estratégia de **janela fixa** de 60 segundos com limites separados para operações de leitura e escrita:\n\n| Tipo de Operação | Métodos HTTP | Limite |\n|------------------|--------------|--------|\n| Leitura | GET, HEAD | 200 requisições/minuto |\n| Escrita | POST, PUT, PATCH, DELETE | 100 requisições/minuto |\n\n### Headers de Resposta\n\nTodas as respostas da API incluem headers informativos sobre o status do rate limit:\n\n| Header | Descrição |\n|--------|-----------|\n| `X-RateLimit-Limit` | Limite máximo de requisições na janela atual |\n| `X-RateLimit-Remaining` | Quantidade de requisições restantes na janela |\n| `X-RateLimit-Reset` | Segundos até a janela de rate limit expirar |\n| `Retry-After` | Segundos para aguardar antes de tentar novamente (apenas em respostas 429) |\n\n### Resposta de Limite Excedido\n\nQuando o limite de requisições é excedido, a API retorna o status HTTP **429 Too Many Requests** com o seguinte payload:\n\n```json\n{\n  \"error\": {\n    \"message\": \"Limite de requisições excedido. Tente novamente em <segundos>s.\"\n  }\n}\n```\n\n### Boas Práticas\n\n  - **Implemente backoff exponencial:** Ao receber um erro 429, aguarde o tempo indicado no header `Retry-After` antes de tentar novamente.\n  - **Monitore os headers:** Utilize os headers `X-RateLimit-Remaining` e `X-RateLimit-Reset` para gerenciar suas requisições de forma proativa.\n  - **Otimize suas chamadas:** Agrupe operações quando possível e evite requisições desnecessárias.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Growth Machine",
+      "url": "https://growthmachine.com.br",
+      "email": "suporte@growthmachine.com.br"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.gsengage.com",
+      "description": "Produção"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyQuery": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Cadências",
+      "description": "Tudo relacionado a cadências"
+    },
+    {
+      "name": "Leads",
+      "description": "Tudo relacionado a leads"
+    },
+    {
+      "name": "Prospecção",
+      "description": "Tudo relacionado a prospecção"
+    },
+    {
+      "name": "Campos Personalizados",
+      "description": "Tudo relacionado a campos personalizados"
+    },
+    {
+      "name": "Conversas",
+      "description": "Tudo relacionado a conversas"
+    },
+    {
+      "name": "Webhooks",
+      "description": "Tudo relacionado a webhooks"
+    }
+  ],
+  "paths": {
+    "/api/v1/webhooks": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Listar Webhooks",
+        "description": "Retorna uma lista de webhooks cadastrados",
+        "operationId": "listWebhooks",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Webhook"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Criar Webhook",
+        "description": "Cria um novo webhook",
+        "operationId": "createWebhook",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "url"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "description": "Nome do webhook",
+                    "examples": [
+                      "Webhook CRM"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048,
+                    "description": "URL do webhook",
+                    "examples": [
+                      "https://webhook.site/12345678-1234-1234-1234-1234567890ab"
+                    ]
+                  },
+                  "events": {
+                    "type": "array",
+                    "description": "Lista de eventos que o webhook irá escutar.",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "prospection.started",
+                        "prospection.won",
+                        "prospection.lost",
+                        "prospection.handover",
+                        "call.started",
+                        "call.finished",
+                        "call.transcribed",
+                        "activity.finished"
+                      ]
+                    },
+                    "examples": [
+                      [
+                        "prospection.won",
+                        "prospection.lost",
+                        "activity.finished"
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Webhook"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/webhooks/{webhookId}": {
+      "delete": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Remover Webhook",
+        "description": "Remove um webhook pelo ID",
+        "operationId": "deleteWebhook",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "webhookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routines": {
+      "get": {
+        "tags": [
+          "Cadências"
+        ],
+        "summary": "Listar Cadências",
+        "description": "Retorna uma lista de cadências",
+        "operationId": "listRoutines",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/routineStatus"
+          },
+          {
+            "$ref": "#/components/parameters/priorities"
+          },
+          {
+            "$ref": "#/components/parameters/acquisitionTypes"
+          },
+          {
+            "$ref": "#/components/parameters/orderByRoutines"
+          },
+          {
+            "$ref": "#/components/parameters/orderDirection"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Routine"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routines/{routineId}/lead": {
+      "post": {
+        "tags": [
+          "Cadências"
+        ],
+        "summary": "Adicionar/Iniciar Lead na Cadência",
+        "description": "Adiciona um lead a uma cadência, respeitando as regras de distribuição automática da cadência.\n\nCaso a distribuição automática esteja ativada, uma prospecção será criada automaticamente para o lead, sendo ele distribuído automaticamente para um usuário disponível. Caso contrário, o lead será adicionado somente com seu vinculo à cadência, sem o início de uma prospecção.\n\nSe o campo `responsibleId` for informado, a prospecção será criada diretamente com esse responsável, ignorando a distribuição automática da cadência.\n\n### Validações do `responsibleId`:\n  - Deve ser um usuário ativo\n  - Deve ser um dos responsáveis da cadência\n",
+        "operationId": "addLeadToRoutine",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/routineId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "*Pelo menos um dos campos de contato (`emails`, `phones` ou `mobiles`) é obrigatório\n",
+                "anyOf": [
+                  {
+                    "required": [
+                      "emails"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "phones"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "mobiles"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "firstName": {
+                    "$ref": "#/components/schemas/firstName"
+                  },
+                  "lastName": {
+                    "$ref": "#/components/schemas/lastName"
+                  },
+                  "fullName": {
+                    "$ref": "#/components/schemas/fullName"
+                  },
+                  "state": {
+                    "$ref": "#/components/schemas/state"
+                  },
+                  "city": {
+                    "$ref": "#/components/schemas/city"
+                  },
+                  "jobTitle": {
+                    "$ref": "#/components/schemas/jobTitle"
+                  },
+                  "department": {
+                    "$ref": "#/components/schemas/department"
+                  },
+                  "emails": {
+                    "$ref": "#/components/schemas/emails"
+                  },
+                  "phones": {
+                    "$ref": "#/components/schemas/phones"
+                  },
+                  "mobiles": {
+                    "$ref": "#/components/schemas/mobiles"
+                  },
+                  "linkedinURL": {
+                    "$ref": "#/components/schemas/linkedinURL"
+                  },
+                  "companyName": {
+                    "$ref": "#/components/schemas/companyName"
+                  },
+                  "companySize": {
+                    "$ref": "#/components/schemas/companySize"
+                  },
+                  "companyIndustry": {
+                    "$ref": "#/components/schemas/companyIndustry"
+                  },
+                  "companyWebsite": {
+                    "$ref": "#/components/schemas/companyWebsite"
+                  },
+                  "companyLinkedinURL": {
+                    "$ref": "#/components/schemas/companyLinkedinURL"
+                  },
+                  "observation": {
+                    "$ref": "#/components/schemas/observation"
+                  },
+                  "customFields": {
+                    "$ref": "#/components/schemas/customFields"
+                  },
+                  "responsibleId": {
+                    "type": "string",
+                    "description": "ID do responsável pela prospecção. Se não informado, usa a distribuição automática da cadência.\n\n**Validações:**\n  - Deve ser um usuário ativo\n  - Deve ser um dos responsáveis cadastrados na cadência\n",
+                    "minLength": 24,
+                    "maxLength": 24,
+                    "pattern": "^[a-fA-F0-9]{24}$",
+                    "examples": [
+                      "64cd1855ab0dfc2312301756"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads": {
+      "get": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Listar Leads",
+        "description": "Retorna uma lista de leads",
+        "operationId": "listLeads",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/search"
+          },
+          {
+            "$ref": "#/components/parameters/prospectionStatus"
+          },
+          {
+            "$ref": "#/components/parameters/sourceIds"
+          },
+          {
+            "$ref": "#/components/parameters/routineIds"
+          },
+          {
+            "$ref": "#/components/parameters/createdByIds"
+          },
+          {
+            "$ref": "#/components/parameters/orderByLeads"
+          },
+          {
+            "$ref": "#/components/parameters/orderDirection"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Lead"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Criar Lead",
+        "description": "Cria um novo lead",
+        "operationId": "createLead",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "*Pelo menos um dos campos de contato (`emails`, `phones` ou `mobiles`) é obrigatório\n",
+                "anyOf": [
+                  {
+                    "required": [
+                      "emails"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "phones"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "mobiles"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "firstName": {
+                    "$ref": "#/components/schemas/firstName"
+                  },
+                  "lastName": {
+                    "$ref": "#/components/schemas/lastName"
+                  },
+                  "fullName": {
+                    "$ref": "#/components/schemas/fullName"
+                  },
+                  "state": {
+                    "$ref": "#/components/schemas/state"
+                  },
+                  "city": {
+                    "$ref": "#/components/schemas/city"
+                  },
+                  "jobTitle": {
+                    "$ref": "#/components/schemas/jobTitle"
+                  },
+                  "department": {
+                    "$ref": "#/components/schemas/department"
+                  },
+                  "emails": {
+                    "$ref": "#/components/schemas/emails"
+                  },
+                  "phones": {
+                    "$ref": "#/components/schemas/phones"
+                  },
+                  "mobiles": {
+                    "$ref": "#/components/schemas/mobiles"
+                  },
+                  "linkedinURL": {
+                    "$ref": "#/components/schemas/linkedinURL"
+                  },
+                  "companyName": {
+                    "$ref": "#/components/schemas/companyName"
+                  },
+                  "companySize": {
+                    "$ref": "#/components/schemas/companySize"
+                  },
+                  "companyIndustry": {
+                    "$ref": "#/components/schemas/companyIndustry"
+                  },
+                  "companyWebsite": {
+                    "$ref": "#/components/schemas/companyWebsite"
+                  },
+                  "companyLinkedinURL": {
+                    "$ref": "#/components/schemas/companyLinkedinURL"
+                  },
+                  "customFields": {
+                    "$ref": "#/components/schemas/customFields"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads/{leadId}": {
+      "get": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Obter detalhes do Lead",
+        "description": "Retorna os detalhes completos de um lead específico.\n",
+        "operationId": "getLead",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId do lead",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PublicApiLead"
+                    }
+                  }
+                },
+                "examples": {
+                  "exemplo": {
+                    "value": {
+                      "data": {
+                        "id": "64cd1855ab0dfc2312301755",
+                        "firstName": "João",
+                        "lastName": "da Silva",
+                        "fullName": "João da Silva",
+                        "state": "RJ",
+                        "city": "Rio de Janeiro",
+                        "jobTitle": "CEO",
+                        "department": "Diretoria",
+                        "emails": [
+                          {
+                            "value": "john.doe@example.com",
+                            "label": "Work"
+                          }
+                        ],
+                        "phones": [
+                          {
+                            "value": "(21) 9999-9999",
+                            "label": "Trabalho"
+                          }
+                        ],
+                        "mobiles": [
+                          {
+                            "value": "(21) 99999-9999",
+                            "label": "Trabalho"
+                          }
+                        ],
+                        "linkedinURL": "https://www.linkedin.com/in/joao",
+                        "companyName": "Empresa XPTO",
+                        "companySize": "1-10",
+                        "companyIndustry": "Tecnologia",
+                        "companyWebsite": "https://www.empresa.com.br",
+                        "companyLinkedinURL": "https://www.linkedin.com/company/empresa",
+                        "observation": "Lead prioritário",
+                        "customFields": {
+                          "campo do tipo texto": "valor1",
+                          "campo do tipo número": 123,
+                          "campo do tipo data": "2021-10-01",
+                          "campo do tipo booleano": true,
+                          "campo do tipo seletor": "opção 1"
+                        },
+                        "sourceType": "API",
+                        "sourceFileName": null,
+                        "currentRoutineId": null,
+                        "deletedAt": null,
+                        "createdAt": "2021-10-01T00:00:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Atualizar Lead",
+        "description": "Atualiza um lead existente",
+        "operationId": "updateLead",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "firstName": {
+                    "$ref": "#/components/schemas/firstName"
+                  },
+                  "lastName": {
+                    "$ref": "#/components/schemas/lastName"
+                  },
+                  "fullName": {
+                    "$ref": "#/components/schemas/fullName"
+                  },
+                  "state": {
+                    "$ref": "#/components/schemas/state"
+                  },
+                  "city": {
+                    "$ref": "#/components/schemas/city"
+                  },
+                  "jobTitle": {
+                    "$ref": "#/components/schemas/jobTitle"
+                  },
+                  "department": {
+                    "$ref": "#/components/schemas/department"
+                  },
+                  "emails": {
+                    "$ref": "#/components/schemas/emails"
+                  },
+                  "phones": {
+                    "$ref": "#/components/schemas/phones"
+                  },
+                  "mobiles": {
+                    "$ref": "#/components/schemas/mobiles"
+                  },
+                  "linkedinURL": {
+                    "$ref": "#/components/schemas/linkedinURL"
+                  },
+                  "companyName": {
+                    "$ref": "#/components/schemas/companyName"
+                  },
+                  "companySize": {
+                    "$ref": "#/components/schemas/companySize"
+                  },
+                  "companyIndustry": {
+                    "$ref": "#/components/schemas/companyIndustry"
+                  },
+                  "companyWebsite": {
+                    "$ref": "#/components/schemas/companyWebsite"
+                  },
+                  "companyLinkedinURL": {
+                    "$ref": "#/components/schemas/companyLinkedinURL"
+                  },
+                  "customFields": {
+                    "$ref": "#/components/schemas/customFields"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads/{leadId}/notes": {
+      "get": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Listar notas do lead",
+        "description": "Lista as notas do lead com paginação",
+        "operationId": "listLeadNotes",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId do lead",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "name": "orderDirection",
+            "in": "query",
+            "description": "Direção da ordenação (padrão desc)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PublicApiLeadNote"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Criar nota no lead",
+        "description": "Cria uma nota no lead",
+        "operationId": "createLeadNote",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId do lead",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "content"
+                ],
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Conteúdo da nota (obrigatório, máx. 1000 caracteres)",
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PublicApiLeadNote"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads/{leadId}/notes/{noteId}": {
+      "patch": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Atualizar nota do lead",
+        "description": "Atualiza o conteúdo de uma nota do lead",
+        "operationId": "updateLeadNote",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "leadId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId do lead",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          },
+          {
+            "name": "noteId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId da nota",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Conteúdo atualizado da nota (máx. 1000 caracteres)",
+                    "maxLength": 1000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PublicApiLeadNote"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prospections": {
+      "get": {
+        "tags": [
+          "Prospecção"
+        ],
+        "summary": "Listar Prospecções",
+        "description": "Retorna uma lista de prospecções",
+        "operationId": "listProspections",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/prospectionStatus"
+          },
+          {
+            "$ref": "#/components/parameters/routineIds"
+          },
+          {
+            "$ref": "#/components/parameters/leadIdQuery"
+          },
+          {
+            "$ref": "#/components/parameters/orderByProspections"
+          },
+          {
+            "$ref": "#/components/parameters/orderDirection"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Prospection"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Prospecção"
+        ],
+        "summary": "Iniciar Prospecção do Lead",
+        "description": "Inicia uma prospecção para um lead já existente em uma cadência.\n\nO lead não pode ter uma prospecção em andamento. Caso o lead não esteja vinculado à cadência informada, ele será automaticamente vinculado a ela.\n\nSe o campo `responsibleId` não for informado, a distribuição automática da cadência será utilizada para definir o responsável pela prospecção.\n\n### Validações do `responsibleId`:\n  - Deve ser um usuário ativo\n  - Deve ser um dos responsáveis cadastrados na cadência\n",
+        "operationId": "startLeadProspection",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "leadId",
+                  "routineId"
+                ],
+                "properties": {
+                  "leadId": {
+                    "type": "string",
+                    "description": "ID do lead que será prospectado",
+                    "minLength": 24,
+                    "maxLength": 24,
+                    "pattern": "^[a-fA-F0-9]{24}$",
+                    "examples": [
+                      "64cd1855ab0dfc2312301754"
+                    ]
+                  },
+                  "routineId": {
+                    "type": "string",
+                    "description": "ID da cadência onde o lead será iniciado",
+                    "minLength": 24,
+                    "maxLength": 24,
+                    "pattern": "^[a-fA-F0-9]{24}$",
+                    "examples": [
+                      "64cd1855ab0dfc2312301755"
+                    ]
+                  },
+                  "responsibleId": {
+                    "type": "string",
+                    "description": "ID do responsável pela prospecção. Se não informado, usa a distribuição automática da cadência.\n\n**Validações:**\n  - Deve ser um usuário ativo\n  - Deve ser um dos responsáveis da cadência\n",
+                    "minLength": 24,
+                    "maxLength": 24,
+                    "pattern": "^[a-fA-F0-9]{24}$",
+                    "examples": [
+                      "64cd1855ab0dfc2312301756"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lead iniciado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lead"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request. Possíveis motivos:\n  - Lead inválido\n  - Lead já possui prospecção em andamento\n  - Cadência deletada ou congelada\n  - Responsável inválido (não é usuário ativo ou não é responsável na cadência)\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lead ou cadência não encontrados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prospections/{prospectionId}/activities": {
+      "get": {
+        "tags": [
+          "Prospecção"
+        ],
+        "summary": "Listar Atividades da Prospecção",
+        "description": "Retorna uma lista de atividades vinculadas a uma prospecção",
+        "operationId": "listProspectionActivities",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/prospectionId"
+          },
+          {
+            "$ref": "#/components/parameters/taskExecutionStatus"
+          },
+          {
+            "$ref": "#/components/parameters/taskExeutionTypes"
+          },
+          {
+            "$ref": "#/components/parameters/orderByTaskExecutions"
+          },
+          {
+            "$ref": "#/components/parameters/orderDirection"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TaskExecution"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prospections/{prospectionId}/finish": {
+      "patch": {
+        "tags": [
+          "Prospecção"
+        ],
+        "summary": "Finalizar Prospecção",
+        "description": "Finaliza uma prospecção como ganha (WON) ou perdida (LOST). Permite atualizar o resultado de prospecções com status WON ou LOST, exceto as com status RESTART_SCHEDULED ou DISCARDED.\n\n**Status permitidos para finalização:** IN_PROGRESS, WON, LOST, EXHAUSTED, FROZEN\n\n**Status bloqueados:** RESTART_SCHEDULED, DISCARDED\n\nQuando `status` é \"WON\", o campo `lostReason` é ignorado/removido.\n\nQuando `status` é \"LOST\", o campo `lostReason` é obrigatório e não pode estar vazio.\n\nO campo `finishedAt` é definido automaticamente pelo hook quando o status muda para WON ou LOST.\n\nA prospecção retornada inclui campos populados: lead, routine, responsible, agent.\n",
+        "operationId": "finishProspection",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/prospectionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishProspectionRequest"
+              },
+              "examples": {
+                "won": {
+                  "summary": "Finalizar como ganha",
+                  "value": {
+                    "status": "WON"
+                  }
+                },
+                "lost": {
+                  "summary": "Finalizar como perdida",
+                  "value": {
+                    "status": "LOST",
+                    "lostReason": "Cliente não interessado"
+                  }
+                },
+                "updateFinished": {
+                  "summary": "Atualizar resultado de prospecção já finalizada",
+                  "value": {
+                    "status": "LOST",
+                    "lostReason": "Mudou de ideia"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Prospection"
+                    }
+                  }
+                },
+                "examples": {
+                  "success": {
+                    "summary": "Prospecção finalizada com sucesso",
+                    "value": {
+                      "data": {
+                        "id": "507f1f77bcf86cd799439011",
+                        "status": "WON",
+                        "lostReason": null,
+                        "endDate": "2021-10-01T00:00:00Z",
+                        "finishedAt": "2021-10-01T00:00:00Z",
+                        "lead": {
+                          "id": "507f1f77bcf86cd799439012",
+                          "firstName": "João",
+                          "lastName": "Silva"
+                        },
+                        "routine": {
+                          "id": "507f1f77bcf86cd799439013",
+                          "name": "Cadência de Vendas"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalidId": {
+                    "summary": "ID inválido",
+                    "value": {
+                      "error": {
+                        "message": "Prospecção não encontrada."
+                      }
+                    }
+                  },
+                  "invalidBody": {
+                    "summary": "Body inválido",
+                    "value": {
+                      "error": {
+                        "name": "INVALID_BODY",
+                        "message": "O corpo da requisição é inválido.",
+                        "errors": [
+                          {
+                            "field": [
+                              "status"
+                            ],
+                            "message": "O campo status é obrigatório"
+                          },
+                          {
+                            "field": [
+                              "lostReason"
+                            ],
+                            "message": "O campo lostReason é obrigatório quando status é \"LOST\""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Quando a API Key não é fornecida ou é inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Retornado quando:\n- A prospecção não existe\n- A prospecção não pertence ao projeto da API Key\n- A prospecção tem status RESTART_SCHEDULED ou DISCARDED\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "notFound": {
+                    "summary": "Prospecção não encontrada ou status inválido",
+                    "value": {
+                      "error": {
+                        "message": "Prospecção não encontrada ou possui um status que não permite finalização."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/custom-fields": {
+      "get": {
+        "tags": [
+          "Campos Personalizados"
+        ],
+        "summary": "Listar Campos Personalizados",
+        "description": "Retorna uma lista de campos personalizados",
+        "operationId": "listCustomFields",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/orderByCustomFields"
+          },
+          {
+            "$ref": "#/components/parameters/orderDirection"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomField"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/threads": {
+      "get": {
+        "tags": [
+          "Conversas"
+        ],
+        "summary": "Listar conversas",
+        "description": "Retorna uma lista de threads de conversas",
+        "operationId": "listConversationThreads",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "in": "query",
+            "name": "lead",
+            "description": "ID do lead vinculado à thread",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "description": "Texto livre para busca em assunto, e-mail ou dados do lead (nome/empresa/telefone)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hasUnreadMessages",
+            "description": "Filtra por threads com ou sem mensagens não lidas",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ConversationThread"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/conversations/threads/{threadId}/messages": {
+      "get": {
+        "tags": [
+          "Conversas"
+        ],
+        "summary": "Listar mensagens da conversa",
+        "description": "Retorna as mensagens pertencentes a uma thread específica",
+        "operationId": "listThreadMessages",
+        "security": [
+          {
+            "apiKeyQuery": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "description": "ObjectId da thread",
+            "schema": {
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[a-fA-F0-9]{24}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "in": "query",
+            "name": "gteCreatedAt",
+            "description": "Retornar mensagens criadas a partir desta data",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lteCreatedAt",
+            "description": "Retornar mensagens criadas até esta data",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orderBy",
+            "description": "Campo para ordenação das mensagens",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt"
+              ],
+              "default": "createdAt"
+            }
+          },
+          {
+            "name": "orderDirection",
+            "in": "query",
+            "description": "Direção da ordenação",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ConversationMessage"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/PaginatedResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyQuery": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "apiKey"
+      }
+    },
+    "parameters": {
+      "routineId": {
+        "name": "routineId",
+        "in": "path",
+        "required": true,
+        "description": "ID da cadência",
+        "schema": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 24,
+          "pattern": "^[a-fA-F0-9]{24}$"
+        }
+      },
+      "prospectionId": {
+        "name": "prospectionId",
+        "in": "path",
+        "required": true,
+        "description": "ID da prospecção",
+        "schema": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 24,
+          "pattern": "^[a-fA-F0-9]{24}$"
+        }
+      },
+      "leadId": {
+        "name": "leadId",
+        "in": "path",
+        "required": true,
+        "description": "ID do lead",
+        "schema": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 24,
+          "pattern": "^[a-fA-F0-9]{24}$"
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "O número de itens a serem retornados",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int64",
+          "default": 10
+        }
+      },
+      "orderByLeads": {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Campo para ordenação dos leads",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "createdAt",
+            "updatedAt",
+            "firstName",
+            "lastName",
+            "fullName",
+            "deletedAt"
+          ],
+          "default": "createdAt"
+        }
+      },
+      "orderByProspections": {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Campo para ordenação das prospecções",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "startDate",
+            "endDate"
+          ],
+          "default": "startDate"
+        }
+      },
+      "orderByRoutines": {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Campo para ordenação das cadências",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "name",
+            "createdAt",
+            "updatedAt",
+            "deletedAt"
+          ],
+          "default": "createdAt"
+        }
+      },
+      "orderByCustomFields": {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Campo para ordenação dos campos personalizados",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "name",
+            "type",
+            "createdAt"
+          ],
+          "default": "createdAt"
+        }
+      },
+      "orderByTaskExecutions": {
+        "name": "orderBy",
+        "in": "query",
+        "description": "Campo para ordenação das atividades de prospecção",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "scheduledTo",
+            "finishedAt"
+          ],
+          "default": "scheduledTo"
+        }
+      },
+      "orderDirection": {
+        "name": "orderDirection",
+        "in": "query",
+        "description": "Direção da ordenação",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "asc"
+        }
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "description": "O número da página a ser retornada",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int64",
+          "default": 1
+        }
+      },
+      "taskExecutionStatus": {
+        "name": "status",
+        "in": "query",
+        "description": "Lista dos status, separados por vírgula (por exemplo, \"SCHEDULED,FINISHED,IGNORED,FROZEN\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "routineStatus": {
+        "name": "status",
+        "in": "query",
+        "description": "Lista dos status, separados por vírgula (por exemplo, \"ACTIVE,FROZEN\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "prospectionStatus": {
+        "name": "status",
+        "in": "query",
+        "description": "Lista dos status, separados por vírgula (por exemplo, \"IN_PROGRESS,WON,LOST,FROZEN\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "status": {
+        "name": "status",
+        "in": "query",
+        "description": "Lista dos status, separados por vírgula (por exemplo, \"status1,status2,status3\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "taskExeutionTypes": {
+        "name": "types",
+        "in": "query",
+        "description": "Lista dos tipos, separados por vírgula (por exemplo, \"SEARCH,EMAIL,CALL,LINKEDIN_MESSAGE,WHATSAPP_MESSAGE\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "sourceIds": {
+        "name": "sourceIds",
+        "in": "query",
+        "description": "Lista de IDs que representam a origem dos leads, separados por vírgula (por exemplo, \"id1,id2,id3\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "routineIds": {
+        "name": "routineIds",
+        "in": "query",
+        "description": "Lista de IDs que representam as cadências, separados por vírgula (por exemplo, \"id1,id2,id3\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "leadIdQuery": {
+        "name": "leadId",
+        "in": "query",
+        "description": "ID do lead",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "createdByIds": {
+        "name": "createdByIds",
+        "in": "query",
+        "description": "Lista de IDs que representam os usuários responsáveis pela criação do modelo, separados por vírgula (por exemplo, \"id1,id2,id3\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "responsibleIds": {
+        "name": "responsibleIds",
+        "in": "query",
+        "description": "Lista de IDs que representam os usuários responsáveis pela prospecção, separados por vírgula (por exemplo, \"id1,id2,id3\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "outcomes": {
+        "name": "outcomes",
+        "in": "query",
+        "description": "Lista de resultados (outcomes) da prospecção, separados por vírgula (por exemplo, \"WON,LOST\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "priorities": {
+        "name": "priorities",
+        "in": "query",
+        "description": "Lista de nível de prioridade que você deseja filtrar, separados por vírgula (por exemplo, \"LOW,MEDIUM,HIGH\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "acquisitionTypes": {
+        "name": "acquisitionTypes",
+        "in": "query",
+        "description": "Lista de canais de aquisição que você deseja filtrar, separados por vírgula (por exemplo, \"OUTBOUND,REFERRAL,REACTIVATION\").",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "search": {
+        "name": "search",
+        "in": "query",
+        "description": "Termo de busca textual. Filtra leads por nome, empresa, e-mail, telefone ou celular. A busca ignora acentos e diferenças entre maiúsculas e minúsculas.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "João Silva"
+      }
+    },
+    "schemas": {
+      "ConversationThread": {
+        "title": "Thread de Conversa",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da thread de conversa",
+            "examples": [
+              "64cd1855ab0dfc2312301755"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "Canal da mensagem",
+            "enum": [
+              "WHATSAPP",
+              "EMAIL"
+            ],
+            "examples": [
+              "WHATSAPP"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Assunto da conversa (quando aplicável)",
+            "examples": [
+              "Reunião de alinhamento",
+              null
+            ]
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "Número de telefone (apenas para threads de WhatsApp)",
+            "examples": [
+              "+55 21 99999-9999"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail (apenas para threads de e-mail)",
+            "examples": [
+              "lead@example.com"
+            ]
+          },
+          "lead": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID do lead vinculado à thread, quando houver",
+            "examples": [
+              null
+            ]
+          },
+          "lastMessageAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora da última mensagem na thread",
+            "examples": [
+              "2025-11-01T12:00:00Z",
+              null
+            ]
+          },
+          "lastIncomingMessageAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora da última mensagem recebida",
+            "examples": [
+              "2025-11-01T11:00:00Z",
+              null
+            ]
+          },
+          "lastSeenAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora de última visualização da thread",
+            "examples": [
+              null
+            ]
+          },
+          "hasUnreadMessages": {
+            "type": "boolean",
+            "description": "Indica se existem mensagens não lidas na thread",
+            "examples": [
+              true
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação da thread",
+            "examples": [
+              "2025-10-31T10:00:00Z"
+            ]
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data de atualização da thread",
+            "examples": [
+              null
+            ]
+          }
+        }
+      },
+      "ConversationMessage": {
+        "title": "Mensagem de Conversa",
+        "type": "object",
+        "description": "Estrutura de mensagem de conversa; alguns campos são específicos por canal (WhatsApp/Email/LinkedIn)",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da mensagem",
+            "examples": [
+              "64cd1855ab0dfc2312301756"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "description": "Canal da mensagem",
+            "enum": [
+              "WHATSAPP",
+              "EMAIL"
+            ],
+            "examples": [
+              "WHATSAPP"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Direção da mensagem",
+            "enum": [
+              "OUTGOING",
+              "INCOMING"
+            ],
+            "examples": [
+              "OUTGOING"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Status de envio/entrega/leitura",
+            "enum": [
+              "SENT",
+              "DELIVERED",
+              "READ",
+              "FAILED",
+              "PENDING"
+            ],
+            "examples": [
+              "SENT"
+            ]
+          },
+          "threadId": {
+            "type": "string",
+            "description": "ID da thread à qual a mensagem pertence",
+            "examples": [
+              "64cd1855ab0dfc2312301755"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Corpo textual da mensagem (quando aplicável)",
+            "examples": [
+              "Olá!"
+            ]
+          },
+          "mediaUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "URL do arquivo de mídia (WhatsApp), quando disponível",
+            "examples": [
+              null
+            ]
+          },
+          "mimeType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "MimeType do arquivo de mídia (WhatsApp)",
+            "examples": [
+              "image/jpeg"
+            ]
+          },
+          "filename": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nome do arquivo de mídia (WhatsApp)",
+            "examples": [
+              "foto.jpg"
+            ]
+          },
+          "templateId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID do template (WhatsApp)"
+          },
+          "templateName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nome do template (WhatsApp)"
+          },
+          "templateType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tipo do template (WhatsApp)"
+          },
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Legenda da mídia (WhatsApp)"
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Latitude de localização (WhatsApp)"
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Longitude de localização (WhatsApp)"
+          },
+          "locationName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nome do local (WhatsApp)"
+          },
+          "locationAddress": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Endereço do local (WhatsApp)"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Assunto (Email)"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Corpo do e-mail (Email)"
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Remetente (Email)"
+          },
+          "to": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Destinatários (Email)",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bouncedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data de bounce (Email)"
+          },
+          "openedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data de abertura (Email)"
+          },
+          "clickedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data do primeiro clique (Email)"
+          },
+          "repliedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data da primeira resposta (Email)"
+          },
+          "sentAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora de envio"
+          },
+          "deliveredAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora de entrega"
+          },
+          "readAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora de leitura"
+          },
+          "failedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data/hora de falha"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação da mensagem"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de atualização da mensagem"
+          }
+        }
+      },
+      "PublicApiLeadNote": {
+        "title": "Nota do Lead (Lead Note)",
+        "type": "object",
+        "description": "Item da lista de notas do lead (Lead Notes), ordenadas por createdAt ascendente.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da nota",
+            "examples": [
+              "507f1f77bcf86cd799439012"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "Conteúdo da nota (até 1000 caracteres)",
+            "maxLength": 1000,
+            "examples": [
+              "Retornar ligação na segunda."
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação em ISO 8601",
+            "examples": [
+              "2025-02-01T10:00:00.000Z"
+            ]
+          }
+        }
+      },
+      "PublicApiLead": {
+        "title": "Public API Lead",
+        "description": "Estrutura de lead retornada pela Public API; inclui campos padrão, customFields mapeados por nome e metadados de origem e timestamps.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Lead"
+          }
+        ]
+      },
+      "Lead": {
+        "title": "Lead",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do lead",
+            "minLength": 24,
+            "maxLength": 24,
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Primeiro nome",
+            "maxLength": 255,
+            "examples": [
+              "João"
+            ]
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Sobrenome",
+            "maxLength": 255,
+            "examples": [
+              "da Silva"
+            ]
+          },
+          "fullName": {
+            "type": "string",
+            "description": "Nome completo",
+            "maxLength": 255,
+            "examples": [
+              "João da Silva"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "Estado ou UF",
+            "maxLength": 255,
+            "examples": [
+              "RJ"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "description": "Cidade",
+            "maxLength": 255,
+            "examples": [
+              "Rio de Janeiro"
+            ]
+          },
+          "jobTitle": {
+            "type": "string",
+            "description": "Cargo",
+            "maxLength": 255,
+            "examples": [
+              "CEO"
+            ]
+          },
+          "department": {
+            "type": "string",
+            "description": "Departamento",
+            "maxLength": 255,
+            "examples": [
+              "Diretoria"
+            ]
+          },
+          "emails": {
+            "type": "array",
+            "description": "Lista de e-mails de contato",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "E-mail de contato",
+                  "maxLength": 255,
+                  "format": "email"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Rótulo do e-mail",
+                  "maxLength": 255
+                }
+              },
+              "examples": [
+                {
+                  "value": "john.doe@example.com",
+                  "label": "Work"
+                }
+              ]
+            }
+          },
+          "phones": {
+            "type": "array",
+            "description": "Lista de telefones de contato",
+            "items": {
+              "type": "object",
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Número de telefone de contato, deve ser um número de telefone válido",
+                  "maxLength": 20
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Rótulo do telefone",
+                  "maxLength": 255
+                }
+              },
+              "examples": [
+                {
+                  "value": "(21) 9999-9999",
+                  "label": "Trabalho"
+                }
+              ]
+            }
+          },
+          "mobiles": {
+            "type": "array",
+            "description": "Lista de celulares de contato",
+            "items": {
+              "type": "object",
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Número de telefone de contato, deve ser um número de telefone válido"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Rótulo do telefone",
+                  "maxLength": 255
+                }
+              },
+              "examples": [
+                {
+                  "value": "(21) 99999-9999",
+                  "label": "Trabalho"
+                }
+              ]
+            }
+          },
+          "linkedinURL": {
+            "type": "string",
+            "description": "Perfil do LinkedIn do lead",
+            "maxLength": 2000,
+            "examples": [
+              "https://www.linkedin.com/in/joao"
+            ]
+          },
+          "companyName": {
+            "type": "string",
+            "description": "Nome da empresa",
+            "maxLength": 255,
+            "examples": [
+              "Empresa XPTO"
+            ]
+          },
+          "companySize": {
+            "type": "string",
+            "description": "Porte da empresa",
+            "maxLength": 255,
+            "examples": [
+              "1-10"
+            ]
+          },
+          "companyIndustry": {
+            "type": "string",
+            "description": "Segmento da empresa",
+            "maxLength": 255,
+            "examples": [
+              "Tecnologia"
+            ]
+          },
+          "companyWebsite": {
+            "type": "string",
+            "description": "Site da empresa",
+            "maxLength": 2000,
+            "format": "uri",
+            "examples": [
+              "https://www.empresa.com.br"
+            ]
+          },
+          "companyLinkedinURL": {
+            "type": "string",
+            "description": "Perfil da empresa no LinkedIn",
+            "maxLength": 2000,
+            "format": "uri",
+            "examples": [
+              "https://www.linkedin.com/company/empresa"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "description": "Observações sobre o lead",
+            "maxLength": 10000
+          },
+          "notes": {
+            "type": "array",
+            "description": "Array de notas do lead, ordenadas por createdAt ascendente.",
+            "items": {
+              "$ref": "#/components/schemas/PublicApiLeadNote"
+            },
+            "examples": [
+              [
+                {
+                  "id": "507f1f77bcf86cd799439012",
+                  "content": "Retornar ligação na segunda.",
+                  "createdAt": "2025-02-01T10:00:00.000Z"
+                },
+                {
+                  "id": "507f1f77bcf86cd799439013",
+                  "content": "Interessado no plano enterprise.",
+                  "createdAt": "2025-02-02T14:30:00.000Z"
+                }
+              ]
+            ]
+          },
+          "responsible": {
+            "$ref": "#/components/schemas/User"
+          },
+          "customFields": {
+            "type": "object",
+            "description": "Campos personalizados do lead",
+            "examples": [
+              {
+                "campo do tipo texto": "valor1",
+                "campo do tipo número": 123,
+                "campo do tipo data": "2021-10-01",
+                "campo do tipo booleano": true,
+                "campo do tipo seletor": "opção 1"
+              }
+            ]
+          },
+          "sourceType": {
+            "type": "string",
+            "description": "Tipo de origem do lead:\n  - FILE: Importado de uma lista de leads\n  - RD_MARKETING: Capturado do RD Station Marketing\n  - API: Inserido via API\n",
+            "enum": [
+              "FILE",
+              "RD_MARKETING",
+              "API"
+            ]
+          },
+          "sourceFileName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nome do arquivo de origem (nulo quando a origem não é um arquivo)",
+            "maxLength": 255,
+            "examples": [
+              "lista-leads.csv"
+            ]
+          },
+          "currentRoutineId": {
+            "description": "ID da Cadência vinculada ao lead, se houver",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 24,
+            "examples": [
+              null
+            ]
+          },
+          "deletedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de exclusão do lead, se aplicável",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Data de criação do lead",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          }
+        }
+      },
+      "Routine": {
+        "title": "Cadência",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da cadência",
+            "minLength": 24,
+            "maxLength": 24,
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Nome da cadência",
+            "maxLength": 255,
+            "minLength": 1,
+            "examples": [
+              "Cadência de Prospecção Outbound"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Descrição da cadência",
+            "maxLength": 1000,
+            "examples": [
+              "Descrição da cadência",
+              null
+            ]
+          },
+          "executionMode": {
+            "type": "string",
+            "description": "Modo de execução da cadência:\n  - MANUAL: Manual\n  - AI_DRIVEN: Gerenciado por IA\n",
+            "enum": [
+              "MANUAL",
+              "AI_DRIVEN"
+            ],
+            "examples": [
+              "MANUAL"
+            ]
+          },
+          "acquisitionType": {
+            "type": "string",
+            "description": "Tipo do canal de aquisição da cadência:\n  - OUTBOUND: Outbound\n  - PASSIVE_INBOUND: Fishing\n  - ACTIVE_INBOUND: Levantada de mão\n  - REFERRAL: Indicação\n  - REACTIVATION: Resgate\n  - EVENT_NETWORKING: Networking em eventos\n  - OTHER: Outro\n",
+            "enum": [
+              "OUTBOUND",
+              "PASSIVE_INBOUND",
+              "ACTIVE_INBOUND",
+              "REFERRAL",
+              "REACTIVATION",
+              "EVENT_NETWORKING",
+              "OTHER"
+            ],
+            "examples": [
+              "OUTBOUND"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "description": "Prioridade da cadência:\n  - HIGH: Alta\n  - MEDIUM: Média\n  - LOW: Baixa\n",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "examples": [
+              "HIGH"
+            ]
+          },
+          "scheduleSettings": {
+            "type": "object",
+            "properties": {
+              "daysOfWeek": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ]
+                },
+                "examples": [
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                ]
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "Status da cadência:\n  - ACTIVE: Ativa\n  - FROZEN: Congelada\n",
+            "enum": [
+              "ACTIVE",
+              "FROZEN"
+            ],
+            "examples": [
+              "ACTIVE"
+            ]
+          },
+          "deletedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de exclusão da cadência, se aplicável",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Data de criação da cadência",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          }
+        }
+      },
+      "Prospection": {
+        "title": "Prospecção",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da prospecção",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "lead": {
+            "$ref": "#/components/schemas/Lead"
+          },
+          "executionMode": {
+            "type": "string",
+            "description": "Modo de execução da prospecção:\n  - MANUAL: Manual\n  - AI_DRIVEN: Gerenciado por IA\n",
+            "enum": [
+              "MANUAL",
+              "AI_DRIVEN"
+            ],
+            "examples": [
+              "MANUAL"
+            ]
+          },
+          "routine": {
+            "$ref": "#/components/schemas/Routine"
+          },
+          "responsible": {
+            "$ref": "#/components/schemas/User"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/Agent"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status da prospecção:\n  - WON: Prospecção ganha\n  - LOST: Prospecção perdida\n  - IN_PROGRESS: Prospecção em andamento\n  - EXHAUSTED: Fim de Prospecção (sem mais atividades para executar)\n  - FROZEN: Prospecção congelada\n  - RESTART_SCHEDULED: Prospecção com reinício agendado\n  - DISCARDED: Prospecção descartada\n",
+            "enum": [
+              "IN_PROGRESS",
+              "EXHAUSTED",
+              "FROZEN",
+              "RESTART_SCHEDULED",
+              "DISCARDED",
+              "WON",
+              "LOST"
+            ],
+            "examples": [
+              "WON",
+              "LOST",
+              "IN_PROGRESS"
+            ]
+          },
+          "lostReason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Motivo da perda do lead, só é preenchido quando o status é LOST",
+            "examples": [
+              "Não tem interesse",
+              null
+            ]
+          },
+          "isAutomaticLoss": {
+            "type": "boolean",
+            "description": "Indica se a prospecção foi perdida automaticamente",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Data de início da prospecção",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de término da prospecção, só é preenchido quando o status é WON ou LOST",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "meeting": {
+            "description": "Reunião agendada na prospecção. Retorna null caso não haja reunião.",
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "string",
+                    "description": "ID da reunião",
+                    "examples": [
+                      "64cd1855ab0dfc2312301760"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Título da reunião",
+                    "examples": [
+                      "Reunião de apresentação"
+                    ]
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Descrição da reunião",
+                    "examples": [
+                      "Apresentação do produto para o cliente",
+                      null
+                    ]
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Notas da reunião",
+                    "examples": [
+                      "Cliente demonstrou interesse no plano enterprise",
+                      null
+                    ]
+                  },
+                  "participants": {
+                    "type": "array",
+                    "description": "Lista de participantes da reunião",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "description": "Email do participante",
+                          "examples": [
+                            "participante@empresa.com"
+                          ]
+                        },
+                        "name": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Nome do participante",
+                          "examples": [
+                            "João Silva",
+                            null
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Tipo do participante",
+                          "examples": [
+                            "organizer",
+                            "attendee"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "Data e hora de início da reunião",
+                    "format": "date-time",
+                    "examples": [
+                      "2021-10-01T14:00:00Z"
+                    ]
+                  },
+                  "endTime": {
+                    "type": "string",
+                    "description": "Data e hora de término da reunião",
+                    "format": "date-time",
+                    "examples": [
+                      "2021-10-01T15:00:00Z"
+                    ]
+                  },
+                  "durationInMinutes": {
+                    "type": "number",
+                    "description": "Duração da reunião em minutos",
+                    "examples": [
+                      60,
+                      30
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "description": "Data de criação da reunião",
+                    "format": "date-time",
+                    "examples": [
+                      "2021-09-28T10:00:00Z"
+                    ]
+                  }
+                }
+              }
+            ],
+            "examples": [
+              {
+                "_id": "64cd1855ab0dfc2312301760",
+                "title": "Reunião de apresentação",
+                "description": "Apresentação do produto",
+                "notes": null,
+                "participants": [
+                  {
+                    "email": "participante@empresa.com",
+                    "name": "João Silva",
+                    "type": "organizer"
+                  }
+                ],
+                "startTime": "2021-10-01T14:00:00Z",
+                "endTime": "2021-10-01T15:00:00Z",
+                "durationInMinutes": 60,
+                "createdAt": "2021-09-28T10:00:00Z"
+              },
+              null
+            ]
+          },
+          "finishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de finalização da prospecção, só é preenchido quando o status é WON ou LOST",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          }
+        }
+      },
+      "FinishProspectionRequest": {
+        "title": "Finalizar Prospecção",
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Resultado da prospecção:\n  - WON: Prospecção ganha\n  - LOST: Prospecção perdida\n",
+            "enum": [
+              "WON",
+              "LOST"
+            ],
+            "examples": [
+              "WON",
+              "LOST"
+            ]
+          },
+          "lostReason": {
+            "type": "string",
+            "description": "Motivo da perda. Obrigatório quando status é \"LOST\".\nDeve ter pelo menos 1 caractere (não pode ser string vazia ou apenas espaços).\n",
+            "examples": [
+              "Cliente não interessado",
+              "Mudou de ideia"
+            ]
+          }
+        }
+      },
+      "Task": {
+        "title": "Modelo de Atividade",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do modelo de atividade",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Título do modelo de atividade",
+            "examples": [
+              "Enviar e-mail de apresentação"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Descrição do modelo de atividade",
+            "examples": [
+              "Descrição do modelo de atividade",
+              null
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Tipo do modelo de atividade:\n  - SEARCH: Pesquisa\n  - EMAIL: E-mail\n  - CALL: Ligação\n  - LINKEDIN_MESSAGE: Mensagem no LinkedIn\n  - WHATSAPP_MESSAGE: Mensagem no WhatsApp\n",
+            "enum": [
+              "SEARCH",
+              "EMAIL",
+              "CALL",
+              "LINKEDIN_MESSAGE",
+              "WHATSAPP_MESSAGE"
+            ],
+            "examples": [
+              "EMAIL"
+            ]
+          },
+          "emailSubject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Assunto do e-mail, só é preenchido quando o tipo é EMAIL",
+            "examples": [
+              "Assunto do e-mail",
+              null
+            ]
+          },
+          "emailBody": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Corpo do e-mail, só é preenchido quando o tipo é EMAIL",
+            "examples": [
+              "Corpo do e-mail",
+              null
+            ]
+          },
+          "socialMessageBody": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Texto da mensagem, só é preenchido quando o tipo é LINKEDIN_MESSAGE ou WHATSAPP_MESSAGE",
+            "examples": [
+              "Texto da mensagem",
+              null
+            ]
+          }
+        }
+      },
+      "Email": {
+        "title": "E-mail",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do e-mail",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "E-mail do remetente",
+            "examples": [
+              "remetente@test.com"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "description": "E-mail do destinatário",
+            "examples": [
+              "destinatario@test.com"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "description": "Assunto do e-mail",
+            "examples": [
+              "Assunto do e-mail"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "description": "Corpo do e-mail",
+            "examples": [
+              "Corpo do e-mail"
+            ]
+          },
+          "sentAt": {
+            "type": "string",
+            "description": "Data de envio do e-mail",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          },
+          "bounceType": {
+            "type": "string",
+            "description": "Tipo de bounceType:\n  - HARD_BOUNCE: E-mail não entregue por erro permanente\n  - SOFT_BOUNCE: E-mail não entregue por erro temporário\n",
+            "enum": [
+              "HARD_BOUNCE",
+              "SOFT_BOUNCE"
+            ],
+            "examples": [
+              "HARD_BOUNCE"
+            ]
+          },
+          "bouncedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de bounce do e-mail, só é preenchido quando o e-mail é um bounce",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "openedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de abertura do e-mail, só é preenchido quando o e-mail é aberto",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "clickedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de clique no e-mail, só é preenchido quando o e-mail tem um link clicado",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "repliedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de resposta ao e-mail, só é preenchido quando o e-mail é respondido",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          }
+        }
+      },
+      "Call": {
+        "title": "Ligação",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da ligação",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "prospection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID da prospecção vinculada à ligação",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b",
+              null
+            ]
+          },
+          "routine": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID da cadência vinculada à ligação",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b",
+              null
+            ]
+          },
+          "taskExecution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID da atividade de prospecção vinculada à ligação",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b",
+              null
+            ]
+          },
+          "executionMode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Modo de execução da ligação:\n  - MANUAL: Manual\n  - AI_DRIVEN: Gerenciado por IA\n",
+            "enum": [
+              "MANUAL",
+              "AI_DRIVEN",
+              null
+            ],
+            "examples": [
+              "MANUAL",
+              null
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Direção da ligação:\n  - OUTGOING: Saída\n  - INCOMING: Entrada\n",
+            "enum": [
+              "OUTGOING",
+              "INCOMING"
+            ],
+            "examples": [
+              "OUTGOING"
+            ]
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Número de origem da ligação",
+            "examples": [
+              "+5511999999999",
+              null
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Número do destinatário",
+            "examples": [
+              "+5511999999999",
+              null
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "Origem da ligação:\n  - PROSPECTION: Ligação feita durante uma prospecção\n  - EXTERNAL: Ligação feita fora de uma prospecção\n",
+            "enum": [
+              "PROSPECTION",
+              "EXTERNAL"
+            ],
+            "examples": [
+              "PROSPECTION"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Classificação do resultado da ligação:\n  - MEANINGFUL: Com avanço significativo\n  - NOT_MEANINGFUL: Sem avanço significativo\n  - GATEKEEPER: Parado no Gatekeeper\n  - UNAVAILABLE_PERSONA: Persona indisponível\n  - WRONG_NUMBER: Telefone incorreto\n  - NO_CONTACT: Sem conexão\n",
+            "enum": [
+              "MEANINGFUL",
+              "NOT_MEANINGFUL",
+              "GATEKEEPER",
+              "UNAVAILABLE_PERSONA",
+              "WRONG_NUMBER",
+              "NO_CONTACT"
+            ],
+            "examples": [
+              "MEANINGFUL"
+            ]
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "Data de início da ligação",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          },
+          "endedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de término da ligação, só é preenchido quando a ligação é finalizada",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "durationInSeconds": {
+            "type": "integer",
+            "description": "Duração da ligação em segundos",
+            "format": "int64",
+            "examples": [
+              60
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Notas sobre a ligação",
+            "examples": [
+              "Notas sobre a ligação",
+              null
+            ]
+          },
+          "recordingUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "URL da gravação da ligação, só é preenchido quando a ligação é gravada",
+            "examples": [
+              "https://www.example.com/recording.mp3",
+              null
+            ]
+          },
+          "transcription": {
+            "type": "object",
+            "description": "Dados da transcrição da ligação, só é preenchido quando a ligação possui transcrição",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "ID da transcrição",
+                "examples": [
+                  "5f7f7b3b7b4f4b001f7b3b7b"
+                ]
+              },
+              "segments": {
+                "type": "array",
+                "description": "Segmentos da transcrição com texto e tempo",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "description": "Texto transcrito do segmento",
+                      "examples": [
+                        "Olá, tudo bem?"
+                      ]
+                    },
+                    "start": {
+                      "type": "number",
+                      "description": "Tempo de início do segmento em segundos",
+                      "examples": [
+                        0.5
+                      ]
+                    },
+                    "end": {
+                      "type": "number",
+                      "description": "Tempo de fim do segmento em segundos",
+                      "examples": [
+                        2.3
+                      ]
+                    },
+                    "speaker": {
+                      "type": "string",
+                      "description": "Identificador do falante no segmento",
+                      "examples": [
+                        "sdr",
+                        "lead"
+                      ]
+                    }
+                  }
+                }
+              },
+              "text": {
+                "type": "string",
+                "description": "Texto completo da transcrição",
+                "examples": [
+                  "Olá, tudo bem? Como posso ajudar?"
+                ]
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Data de criação da transcrição",
+                "format": "date-time",
+                "examples": [
+                  "2021-10-01T00:00:00Z",
+                  null
+                ]
+              }
+            }
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Resumo da ligação, só é preenchido quando a ligação é finalizada",
+            "examples": [
+              "Resumo da ligação",
+              null
+            ]
+          }
+        }
+      },
+      "TaskExecution": {
+        "title": "Atividade de Prospecção",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID da atividade de prospecção",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "prospection": {
+            "type": "string",
+            "description": "ID da prospecção em que a atividade está vinculada",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "responsible": {
+            "$ref": "#/components/schemas/User"
+          },
+          "type": {
+            "type": "string",
+            "description": "Tipo da atividade:\n  - SEARCH: Pesquisa\n  - EMAIL: E-mail\n  - CALL: Ligação\n  - LINKEDIN_MESSAGE: Mensagem no LinkedIn\n  - WHATSAPP_MESSAGE: Mensagem no WhatsApp\n  - SCHEDULE_MEETING: Agendamento de reunião\n",
+            "enum": [
+              "SEARCH",
+              "EMAIL",
+              "CALL",
+              "LINKEDIN_MESSAGE",
+              "WHATSAPP_MESSAGE",
+              "SCHEDULE_MEETING"
+            ],
+            "examples": [
+              "EMAIL"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Status da atividade de prospecção:\n  - SCHEDULED: Agendada\n  - FINISHED: Concluída\n  - IGNORED: Ignorada\n  - FROZEN: Congelada\n",
+            "enum": [
+              "SCHEDULED",
+              "FINISHED",
+              "IGNORED",
+              "FROZEN"
+            ],
+            "examples": [
+              "FINISHED"
+            ]
+          },
+          "isExtraTask": {
+            "type": "boolean",
+            "description": "Indica se é uma atividade extra",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "email": {
+            "description": "E-mail enviado, só é preenchido quando o tipo é EMAIL",
+            "$ref": "#/components/schemas/Email"
+          },
+          "calls": {
+            "type": "array",
+            "description": "Lista de ligações realizadas, só é preenchido quando o tipo é CALL",
+            "items": {
+              "$ref": "#/components/schemas/Call"
+            }
+          },
+          "socialMessageBody": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Texto da mensagem enviada, só é preenchido quando o tipo é LINKEDIN_MESSAGE ou WHATSAPP_MESSAGE e o status é FINISHED",
+            "examples": [
+              "Texto da mensagem",
+              null
+            ]
+          },
+          "meeting": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Informações da reunião agendada, só é preenchido quando existe uma reunião associada",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Título da reunião",
+                "examples": [
+                  "Reunião de apresentação"
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "description": "Provedor da reunião (ex: Google Meet, Zoom, Teams)",
+                "examples": [
+                  "Google Meet"
+                ]
+              },
+              "eventUrl": {
+                "type": "string",
+                "description": "URL do evento da reunião",
+                "examples": [
+                  "https://calendar.google.com/event/123"
+                ]
+              },
+              "conferenceUrl": {
+                "type": "string",
+                "description": "URL da conferência/chamada",
+                "examples": [
+                  "https://meet.google.com/abc-defg-hij"
+                ]
+              },
+              "participants": {
+                "type": "array",
+                "description": "Lista de participantes da reunião",
+                "items": {
+                  "type": "string"
+                },
+                "examples": [
+                  [
+                    "joao@exemplo.com",
+                    "maria@exemplo.com"
+                  ]
+                ]
+              },
+              "startTime": {
+                "type": "string",
+                "description": "Data e hora de início da reunião",
+                "format": "date-time",
+                "examples": [
+                  "2021-10-01T14:00:00Z"
+                ]
+              },
+              "endTime": {
+                "type": "string",
+                "description": "Data e hora de término da reunião",
+                "format": "date-time",
+                "examples": [
+                  "2021-10-01T15:00:00Z"
+                ]
+              }
+            },
+            "examples": [
+              {
+                "title": "Reunião de apresentação",
+                "provider": "Google Meet",
+                "eventUrl": "https://calendar.google.com/event/123",
+                "conferenceUrl": "https://meet.google.com/abc-defg-hij",
+                "participants": [
+                  "joao@exemplo.com",
+                  "maria@exemplo.com"
+                ],
+                "startTime": "2021-10-01T14:00:00Z",
+                "endTime": "2021-10-01T15:00:00Z"
+              },
+              null
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Única fonte de anotação na resposta. Quando existir Lead Note vinculada à task execution (`taskExecution` = id da execução),\no valor é o conteúdo dessa Lead Note. Caso contrário, usa-se o valor do documento (ex.: para tipo CALL, notas da ligação).\n",
+            "examples": [
+              "Conteúdo da Lead Note associada a esta execução (ou notas da ligação para tipo CALL).",
+              null
+            ]
+          },
+          "scheduledTo": {
+            "type": "string",
+            "description": "Data de agendamento da atividade de prospecção",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          },
+          "dueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de limite para conclusão da atividade de prospecção",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          },
+          "finishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de conclusão da atividade, só é preenchido quando o status é FINISHED ou IGNORED",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z",
+              null
+            ]
+          }
+        }
+      },
+      "CustomField": {
+        "title": "Campo Personalizado",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do campo personalizado",
+            "examples": [
+              "5f7f7b3b7b4f4b001f7b3b7b"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Nome do campo personalizado",
+            "examples": [
+              "Segmento"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Tipo do campo personalizado:\n  - TEXT: Texto\n  - TEXTAREA: Texto longo\n  - DATE: Data\n  - NUMBER: Número\n  - BOOLEAN: Verdadeiro/Falso\n  - SELECT: Lista de opções\n  - MULTISELECT: Lista de opções (múltipla escolha)\n",
+            "enum": [
+              "TEXT",
+              "TEXTAREA",
+              "DATE",
+              "NUMBER",
+              "BOOLEAN",
+              "SELECT",
+              "MULTISELECT"
+            ],
+            "examples": [
+              "TEXT"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "description": "Opções disponíveis para campos do tipo SELECT",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Valor da opção"
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Categoria da opção:\n  - RED_FLAG: Sinal vermelho\n  - ACCEPTABLE: Aceitável\n  - DESIRABLE: Desejável\n"
+                }
+              },
+              "examples": [
+                {
+                  "value": "B2B",
+                  "category": "ACCEPTABLE"
+                },
+                {
+                  "value": "B2C",
+                  "category": "RED_FLAG"
+                }
+              ]
+            }
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "Indica se o campo personalizado está arquivado",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "requiredUponWin": {
+            "type": "boolean",
+            "description": "Indica se o campo personalizado é obrigatório para o lead ser agendado",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "deletedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Data de exclusão do campo personalizado, se aplicável",
+            "format": "date-time",
+            "examples": [
+              null,
+              "2021-10-01T00:00:00Z"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Data de criação do campo personalizado",
+            "format": "date-time",
+            "examples": [
+              "2021-10-01T00:00:00Z"
+            ]
+          }
+        }
+      },
+      "PaginatedResource": {
+        "title": "Metadados de Paginação",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Número máximo de itens por página",
+            "format": "int64",
+            "examples": [
+              10
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "description": "Número total de itens vindos da consulta",
+            "format": "int64",
+            "examples": [
+              1
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "description": "Número total de itens disponíveis",
+            "format": "int64",
+            "examples": [
+              1
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Número da página atual",
+            "format": "int64",
+            "examples": [
+              0
+            ]
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Número total de páginas disponíveis",
+            "format": "int64",
+            "examples": [
+              1
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "description": "Envelope de erro padrão da API. O corpo sempre vem dentro de `error`.",
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Descrição do erro (em português).",
+                "examples": [
+                  "Os parâmetros de consulta são inválidos"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "description": "Código/nome do erro. Presente em alguns endpoints (não garantido).",
+                "examples": [
+                  "INVALID_BODY"
+                ]
+              },
+              "errors": {
+                "type": "array",
+                "description": "Detalhes de validação. Presente nos erros 400 de validação de corpo/query. `field` é o caminho (path) do campo no formato do Zod (um array).",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "array",
+                      "description": "Caminho do campo com erro (path do Zod).",
+                      "items": {
+                        "type": [
+                          "string",
+                          "integer"
+                        ]
+                      },
+                      "examples": [
+                        [
+                          "emails"
+                        ]
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Mensagem de erro do campo.",
+                      "examples": [
+                        "Pelo menos um contato (emails, phones ou mobiles) é obrigatório"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "User": {
+        "title": "Usuário",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do usuário",
+            "examples": [
+              "64cd1855ab0dfc2312301755"
+            ]
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Primeiro nome do usuário",
+            "examples": [
+              "John"
+            ]
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Sobrenome do usuário",
+            "examples": [
+              "Doe"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail do usuário",
+            "examples": [
+              "usuario@mail.com"
+            ]
+          }
+        }
+      },
+      "Agent": {
+        "title": "Agente de IA",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do Agente",
+            "examples": [
+              "64cd1855ab0dfc2312301756"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Nome do Agente",
+            "examples": [
+              "Agente de Vendas"
+            ]
+          }
+        }
+      },
+      "Webhook": {
+        "title": "Webhook",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID do webhook",
+            "examples": [
+              "64cd1855ab0dfc2312301755"
+            ]
+          },
+          "secret": {
+            "type": "string",
+            "description": "Segredo do webhook para validação de chamadas recebidas (apenas na resposta da criação)",
+            "examples": [
+              "b1f2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Nome do webhook",
+            "examples": [
+              "Webhook CRM"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "URL do webhook",
+            "examples": [
+              "https://webhook.site/12345678-1234-1234-1234-1234567890ab"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "description": "Lista de eventos que o webhook irá escutar",
+            "items": {
+              "type": "string",
+              "enum": [
+                "prospection.won",
+                "prospection.lost",
+                "prospection.started",
+                "prospection.handover",
+                "activity.finished",
+                "call.started",
+                "call.finished",
+                "call.transcribed"
+              ]
+            },
+            "examples": [
+              [
+                "prospection.won",
+                "prospection.lost",
+                "activity.finished"
+              ]
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Indica se o webhook está habilitado",
+            "examples": [
+              true
+            ]
+          },
+          "consecutiveFailures": {
+            "type": "integer",
+            "description": "Número de falhas consecutivas",
+            "examples": [
+              0
+            ]
+          },
+          "isFailing": {
+            "type": "boolean",
+            "description": "Indica se o webhook está em estado de falha",
+            "examples": [
+              false
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de atualização do webhook",
+            "examples": [
+              "2025-07-30T12:00:00Z"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação do webhook",
+            "examples": [
+              "2025-07-29T10:00:00Z"
+            ]
+          },
+          "deletedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Data de exclusão do webhook, se aplicável",
+            "examples": [
+              null
+            ]
+          }
+        }
+      },
+      "firstName": {
+        "type": "string",
+        "description": "Primeiro nome",
+        "maxLength": 255,
+        "examples": [
+          "João"
+        ]
+      },
+      "lastName": {
+        "type": "string",
+        "description": "Sobrenome",
+        "maxLength": 255,
+        "examples": [
+          "da Silva"
+        ]
+      },
+      "fullName": {
+        "type": "string",
+        "description": "Nome completo",
+        "maxLength": 255,
+        "examples": [
+          "João da Silva"
+        ]
+      },
+      "state": {
+        "type": "string",
+        "description": "Estado ou UF",
+        "maxLength": 255,
+        "examples": [
+          "RJ"
+        ]
+      },
+      "city": {
+        "type": "string",
+        "description": "Cidade",
+        "maxLength": 255,
+        "examples": [
+          "Rio de Janeiro"
+        ]
+      },
+      "jobTitle": {
+        "type": "string",
+        "description": "Cargo",
+        "maxLength": 255,
+        "examples": [
+          "CEO"
+        ]
+      },
+      "department": {
+        "type": "string",
+        "description": "Departamento",
+        "maxLength": 255,
+        "examples": [
+          "Diretoria"
+        ]
+      },
+      "emails": {
+        "type": "array",
+        "description": "Lista de e-mails de contato",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "E-mail de contato",
+              "maxLength": 255,
+              "format": "email"
+            },
+            "label": {
+              "type": "string",
+              "description": "Rótulo do e-mail",
+              "maxLength": 255
+            }
+          },
+          "examples": [
+            {
+              "value": "john.doe@example.com",
+              "label": "Work"
+            }
+          ]
+        }
+      },
+      "phones": {
+        "type": "array",
+        "description": "Lista de telefones de contato",
+        "items": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "Número de telefone de contato, deve ser um número de telefone válido",
+              "maxLength": 20
+            },
+            "label": {
+              "type": "string",
+              "description": "Rótulo do telefone",
+              "maxLength": 255
+            }
+          },
+          "examples": [
+            {
+              "value": "(21) 9999-9999",
+              "label": "Trabalho"
+            }
+          ]
+        }
+      },
+      "mobiles": {
+        "type": "array",
+        "description": "Lista de celulares de contato",
+        "items": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "description": "Número de telefone de contato, deve ser um número de telefone válido"
+            },
+            "label": {
+              "type": "string",
+              "description": "Rótulo do telefone",
+              "maxLength": 255
+            }
+          },
+          "examples": [
+            {
+              "value": "(21) 99999-9999",
+              "label": "Trabalho"
+            }
+          ]
+        }
+      },
+      "linkedinURL": {
+        "type": "string",
+        "description": "Perfil do LinkedIn do lead",
+        "maxLength": 2000,
+        "examples": [
+          "https://www.linkedin.com/in/joao"
+        ]
+      },
+      "companyName": {
+        "type": "string",
+        "description": "Nome da empresa",
+        "maxLength": 255,
+        "examples": [
+          "Empresa XPTO"
+        ]
+      },
+      "companySize": {
+        "type": "string",
+        "description": "Porte da empresa",
+        "maxLength": 255,
+        "examples": [
+          "1-10"
+        ]
+      },
+      "companyIndustry": {
+        "type": "string",
+        "description": "Segmento da empresa",
+        "maxLength": 255,
+        "examples": [
+          "Tecnologia"
+        ]
+      },
+      "companyWebsite": {
+        "type": "string",
+        "description": "Site da empresa",
+        "maxLength": 2000,
+        "format": "uri",
+        "examples": [
+          "https://www.empresa.com.br"
+        ]
+      },
+      "companyLinkedinURL": {
+        "type": "string",
+        "description": "Perfil da empresa no LinkedIn",
+        "maxLength": 2000,
+        "format": "uri",
+        "examples": [
+          "https://www.linkedin.com/company/empresa"
+        ]
+      },
+      "observation": {
+        "type": "string",
+        "description": "Observações sobre o lead",
+        "maxLength": 10000
+      },
+      "customFields": {
+        "type": "object",
+        "description": "Campos personalizados do lead",
+        "examples": [
+          {
+            "campo do tipo texto": "valor1",
+            "campo do tipo número": 123,
+            "campo do tipo data": "2021-10-01",
+            "campo do tipo booleano": true,
+            "campo do tipo seletor": "opção 1"
+          }
+        ]
+      }
+    }
+  }
+}

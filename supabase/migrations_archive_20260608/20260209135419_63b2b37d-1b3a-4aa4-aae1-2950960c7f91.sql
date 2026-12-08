@@ -1,0 +1,1 @@
+DELETE FROM diagnostic_questions WHERE is_active = false;

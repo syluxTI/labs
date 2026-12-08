@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia do Gestor | Plano Estratégico</title>
+<style>
+:root{--bg:hsl(var(--ae-background));--card:hsl(var(--ae-card));--ink:hsl(var(--ae-foreground));--mute:hsl(var(--ae-muted-foreground));--line:hsl(var(--ae-border));--y:hsl(var(--ae-primary));--yk:hsl(var(--ae-primary));--soft:hsl(var(--ae-primary) / .06);--g:hsl(var(--ae-sucesso));--gs:hsl(var(--ae-sucesso) / .12);--am:hsl(var(--ae-atencao));--ams:hsl(var(--ae-atencao) / .14);--r:hsl(var(--ae-destructive));--rs:hsl(var(--ae-destructive) / .12);--pri-fg:hsl(var(--ae-primary-foreground));--band:hsl(var(--ae-band));--band-fg:hsl(var(--ae-band-foreground))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px;margin-bottom:12px}h3{font-size:17px}
+a{color:inherit}
+.top{background:var(--band);color:var(--band-fg);display:flex;align-items:center;gap:16px;padding:10px max(3vw,14px)}
+.top img{height:40px;width:auto;display:block}
+.top .prod{border-left:1px solid hsl(0 0% 100% / .22);padding-left:16px;line-height:1.2}
+.top .prod b{font-family:Sora,system-ui,sans-serif;display:block;font-size:15px}.top .prod span{font-size:13px;color:hsl(0 0% 100% / .72)}
+.top .sp{flex:1}
+.pill{font-size:13px;padding:6px 12px;border-radius:99px;background:hsl(0 0% 100% / .14);color:var(--band-fg);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#888;display:inline-block}
+.pill.nuvem i{background:hsl(var(--ae-sucesso))}.pill.erro i{background:hsl(var(--ae-destructive))}.pill.leitura i{background:var(--am)}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+nav.side{border-right:1px solid var(--line);padding:22px 14px;background:var(--card);position:sticky;top:0;height:100vh;overflow:auto}
+nav.side .grp{font-size:13px;color:var(--mute);margin:18px 10px 6px}
+nav.side a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;text-decoration:none;font-weight:500;min-height:44px}
+nav.side a:hover{background:var(--bg)}
+nav.side a.on{background:hsl(var(--ae-primary) / .12);color:var(--y)}
+nav.side a.on{outline:0}
+nav.side .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+nav.side a.done .n{background:var(--y);border-color:var(--y);color:var(--pri-fg)}
+nav.side a.on .n{border-color:currentColor}
+nav.side .ic{width:26px;text-align:center;flex:none;font-weight:700}
+.navprog{margin:6px 10px 0;font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar>b{display:block;height:100%;background:var(--y)}
+main{padding:clamp(20px,3.5vw,48px) max(4vw,16px);max-width:1180px;width:100%}
+.kick{font-size:14px;color:var(--yk);font-weight:600;margin:0 0 6px}
+.lead{color:var(--mute);font-size:17px;max-width:68ch;margin:10px 0 0}
+.sh{margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);margin-bottom:18px}
+details.guide{background:var(--soft);border:1px solid color-mix(in srgb,var(--y) 55%,transparent);border-radius:14px;padding:4px 20px;margin-bottom:20px}
+details.guide summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;display:flex;align-items:center;gap:8px}
+details.guide summary::before{content:"?";width:24px;height:24px;border-radius:50%;background:var(--y);color:var(--pri-fg);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+details.guide ol,details.guide ul{padding-left:20px;margin:4px 0 12px}details.guide li{margin:4px 0}
+.ex{border-left:3px solid var(--y);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:8px 0 14px;font-size:15px}
+.ex b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fld{display:flex;flex-direction:column;gap:5px;font-weight:500;font-size:15px}
+.fld small{color:var(--mute);font-weight:400;font-size:13px;line-height:1.4}
+.fld.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--y);outline-offset:1px;border-color:#000}
+input:disabled,select:disabled,textarea:disabled{opacity:.85;cursor:not-allowed}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;min-height:44px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--y);color:var(--pri-fg);border-color:var(--y)}
+html .dark .btn.y{background:var(--band-fg);color:var(--band);border-color:var(--band-fg)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+html .x{border:0;background:transparent;color:var(--mute);font-size:22px;line-height:1;width:44px;height:44px;border-radius:10px;cursor:pointer;flex:none}
+html .x:hover{background:var(--rs);color:var(--r)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--card)}
+.q h3{display:flex;align-items:baseline;gap:10px}.q h3 em{font-style:normal;font-size:13px;color:var(--mute);font-family:inherit;font-weight:500}
+.q .ask{font-size:14px;color:var(--mute);margin:8px 0 10px;padding-left:18px}
+.q.F{border-top:5px solid var(--g)}.q.W{border-top:5px solid var(--r)}.q.O{border-top:5px solid var(--am)}.q.T{border-top:5px solid var(--ink)}
+.items{list-style:none;padding:0;margin:0 0 10px}
+.items li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:2px 0 2px 2px}
+.items li span{flex:1;overflow-wrap:anywhere}
+.addrow{display:flex;gap:8px}.addrow input{flex:1}
+.mini{font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 8px;cursor:pointer;min-height:32px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--gs);color:var(--g)}.tag.perto{background:var(--ams);color:var(--am)}.tag.abaixo{background:var(--rs);color:var(--r)}.tag.nd{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input{min-width:110px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .l{font-size:14px;color:var(--mute);font-weight:500}
+.kpi .v{font-family:Sora,system-ui,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:6px 0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.dark{background:var(--band);color:var(--band-fg);border-radius:14px;padding:clamp(18px,2.6vw,28px)}
+.dark .mute{color:hsl(0 0% 100% / .72)}
+.big{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1;color:var(--band-fg)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.hrow{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.hrow .bar{height:12px}.hrow .num{text-align:right;font-variant-numeric:tabular-nums}
+.stack3{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--line)}
+.stack3 b{display:block;height:100%}
+.mx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.mx .cell{border-radius:12px;padding:14px;border:1px solid var(--line);min-height:120px}
+.mx .cell h3{font-size:15px}.mx .cell p{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.mx ul{margin:0;padding-left:18px;font-size:14px}
+.c1{background:var(--rs)}.c2{background:var(--soft)}.c3{background:var(--bg)}.c4{background:var(--card)}
+.acao{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);margin-bottom:14px}
+.acao .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.acao .hd b{font-family:Sora,system-ui,sans-serif;flex:1}
+.months{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.months button{flex:none;font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px;text-align:left;line-height:1.2}
+.months button small{display:block;font-size:12px;color:var(--mute)}
+.months button.on{border-color:var(--y);background:var(--y);color:var(--pri-fg)}.months button.on small{color:hsl(0 0% 100% / .72)}
+.months button.rv{border-color:var(--g)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--pri-fg);display:grid;place-items:center;font-weight:700;font-family:Sora,system-ui,sans-serif}
+.steps li small{display:block;color:var(--mute);font-size:14px}
+.steps .t{font-size:13px;color:var(--mute);white-space:nowrap}
+.banner{background:hsl(var(--ae-primary) / .1);color:var(--ink);border:1px solid hsl(var(--ae-primary) / .3);border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:500}
+.banner .sp{flex:1}
+.note{font-size:13px;color:var(--mute)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute);text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:50;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast.on{display:flex}html .toast button{background:var(--y);color:var(--pri-fg);border:0;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;min-height:36px}
+.scroll{overflow-x:auto}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:60;padding:16px}
+.ovl.on{display:grid}.ovl .card{max-width:460px;margin:0}
+@media(max-width:900px){.app{display:block}html nav.side{position:sticky;top:0;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);z-index:10}nav.side .grp,nav.side .navprog{display:none}nav.side a{flex:none;white-space:nowrap;padding:8px 10px}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.top .prod{display:none}.top img{height:32px}.grid2,.grid3,.swot,.mx,.kpis{grid-template-columns:1fr}.steps li{grid-template-columns:34px minmax(0,1fr)}.steps .t{grid-column:2}.hrow{grid-template-columns:7em minmax(0,1fr) 3em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar>b{transition:width .5s ease}}
+</style>
+<script type="text/brl-adiado">new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>window.BRL_MODO="relacional";</script>
+<script>window.BRL_PREENCHER={"#f_empresa_resp":{"valor":"nome","travar":true},"#f_empresa_nome":{"valor":"empresa"}};</script>
+<script src="./ponte.js"></script>
+<link rel="stylesheet" href="./tema-academia.css">
+</head><body>
+<header class="top">
+<img alt="BRL Educação" src="/src/assets/academia/academia-horizontal-branca-colorida.png">
+<div class="prod"><b>Academia do Empresari</b><span>Plano Estratégico de 12 meses</span></div>
+<div class="sp"></div>
+<div class="pill" id="pill" role="status"><i></i><span>Conectando...</span></div>
+</header>
+<div class="app">
+<nav class="side ae-stepper" id="nav" aria-label="Etapas do plano"></nav>
+<main id="main"><p class="note">Carregando o seu plano...</p></main>
+</div>
+<div class="toast" id="toast" role="status"><span></span><button type="button" id="toastBtn" hidden>Desfazer</button></div>
+<div class="ovl" id="ovl"><div class="card" role="dialog" aria-modal="true"><h2 id="ovlT"></h2><p id="ovlP"></p><div class="row"><button class="btn pri" id="ovlOk" type="button">Confirmar</button><button class="btn" id="ovlNo" type="button">Cancelar</button></div></div></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script type="text/brl-adiado">
+{
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const STEPS=[
+ {id:'empresa',n:'Diagnóstico da empresa',t:'15 min',d:'Dados básicos e os números de hoje. É o ponto de partida para medir evolução.'},
+ {id:'swot',n:'Análise SWOT',t:'30 a 40 min',d:'Forças, fraquezas, oportunidades e ameaças, e o cruzamento entre elas para gerar clareza.'},
+ {id:'objetivos',n:'Objetivos',t:'20 min',d:'De 3 a 5 grandes resultados que a empresa precisa alcançar em 12 meses.'},
+ {id:'metas',n:'Metas e indicadores',t:'20 min',d:'Números mensais para cada indicador. São eles que dizem se o plano está funcionando.'},
+ {id:'tempo',n:'Gestão do tempo',t:'20 min',d:'Para onde vai o seu tempo e o que precisa ser arrumado primeiro.'},
+ {id:'acoes',n:'Plano de ação 5W2H',t:'40 min',d:'Cada objetivo vira ações com responsável, prazo, forma e custo.'},
+ {id:'revisoes',n:'Revisão mensal',t:'30 min por mês',d:'Todo mês: lançar os números, ver o que avançou e ajustar a rota.'}
+];
+const KPIS=[
+ {id:'fat',n:'Faturamento mensal',f:'brl',dir:1,d:'Tudo o que entrou de vendas no mês, antes de descontar custos.',c:m=>v(m.fat)},
+ {id:'margem',n:'Margem líquida',f:'pct',dir:1,d:'Quanto sobra de cada R$ 100 vendidos depois de pagar todos os custos e despesas.',c:m=>v(m.fat)&&m.fat>0&&v(m.custos)?(m.fat-m.custos)/m.fat*100:null},
+ {id:'ticket',n:'Ticket médio',f:'brl',dir:1,d:'Valor médio de cada venda (faturamento dividido pelo número de vendas).',c:m=>v(m.fat)&&v(m.vendas)&&m.vendas>0?m.fat/m.vendas:null},
+ {id:'novos',n:'Novos clientes',f:'int',dir:1,d:'Quantos clientes compraram pela primeira vez no mês.',c:m=>v(m.novos)},
+ {id:'cac',n:'Custo por novo cliente (CAC)',f:'brl',dir:-1,d:'Quanto você investiu em marketing e vendas para conquistar cada novo cliente. Quanto menor, melhor.',c:m=>v(m.mkt)&&v(m.novos)&&m.novos>0?m.mkt/m.novos:null},
+ {id:'caixa',n:'Saldo em caixa',f:'brl',dir:1,d:'Dinheiro disponível no fim do mês. Mostra o fôlego da empresa.',c:m=>v(m.caixa)}
+];
+const INS=[
+ ['fat','Faturamento do mês (R$)','Total vendido no mês.'],
+ ['custos','Custos e despesas totais (R$)','Tudo o que saiu: fornecedores, folha, aluguel, impostos, pró-labore.'],
+ ['vendas','Número de vendas','Quantidade de vendas ou pedidos fechados.'],
+ ['novos','Novos clientes','Clientes que compraram pela primeira vez.'],
+ ['mkt','Investimento em marketing e vendas (R$)','Anúncios, agência, comissões, eventos.'],
+ ['caixa','Saldo em caixa no fim do mês (R$)','Somando contas e aplicações de resgate rápido.']
+];
+const FAIXAS=['Até R$ 50 mil por mês','De R$ 50 mil a R$ 200 mil por mês','De R$ 200 mil a R$ 1 milhão por mês','Acima de R$ 1 milhão por mês'];
+const MATS=[['informal','Informal: os processos estão na cabeça do dono'],['transicao','Em transição: parte dos processos já está organizada'],['estruturado','Estruturado: processos, equipe e números organizados']];
+const CRUZ=[
+ ['fo','Atacar','Forças + Oportunidades','Como usar suas forças para aproveitar as oportunidades?'],
+ ['wo','Corrigir','Fraquezas + Oportunidades','Quais fraquezas impedem você de aproveitar as oportunidades? O que precisa ser arrumado?'],
+ ['ft','Proteger','Forças + Ameaças','Como usar suas forças para se defender das ameaças?'],
+ ['wt','Sobreviver','Fraquezas + Ameaças','Onde fraquezas e ameaças se somam e viram risco sério para o negócio?']
+];
+const QUADS=[
+ ['F','Forças','Interno, positivo',['O que a sua empresa faz melhor que os concorrentes?','Por que os clientes compram de você?','Que recursos, pessoas ou conhecimentos são diferenciais?'],'Ex.: atendimento rápido e personalizado'],
+ ['W','Fraquezas','Interno, negativo',['O que trava o crescimento hoje?','Onde você perde dinheiro, tempo ou clientes?','O que depende só de você e não deveria?'],'Ex.: vendas dependem 100% do dono'],
+ ['O','Oportunidades','Externo, positivo',['Que mudanças no mercado podem favorecer você?','Que clientes ou regiões ainda não foram atendidos?','Que parcerias ou canais novos existem?'],'Ex.: concorrente forte saiu da região'],
+ ['T','Ameaças','Externo, negativo',['O que no mercado pode prejudicar a empresa?','Novos concorrentes, preços, leis, tecnologia?','Dependência de um fornecedor ou cliente grande?'],'Ex.: 40% do faturamento vem de um único cliente']
+];
+const PRI=[['c1','Fazer agora','Urgente e importante'],['c2','Agendar','Importante, não urgente'],['c3','Delegar','Urgente, não importante'],['c4','Eliminar','Nem urgente, nem importante']];
+const STATUS=['A fazer','Em andamento','Concluída'];
+const DADOS=window.BRL_DADOS||{carregar:()=>Promise.resolve(null),salvar:()=>Promise.resolve(false),salvarAgora:()=>Promise.resolve(false)};
+const v=x=>typeof x==='number'&&isFinite(x)?x:null;
+const isN=x=>typeof x==='number'&&isFinite(x);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const ymNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,10);
+function months(s=S){const st=/^\d{4}-\d{2}$/.test(s.empresa.inicio)?s.empresa.inicio:ymNow();let [y,m]=st.split('-').map(Number);const out=[];for(let i=0;i<12;i++){out.push(y+'-'+String(m).padStart(2,'0'));m++;if(m>12){m=1;y++}}return out}
+const ml=k=>{const [y,m]=k.split('-');return MES[+m-1]+'/'+y.slice(2)};
+const mlong=k=>{const [y,m]=k.split('-');return MESL[+m-1]+' de '+y};
+function fmt(x,f){if(!isN(x))return 'sem dado';if(f==='brl')return x.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});if(f==='pct')return x.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';return Math.round(x).toLocaleString('pt-BR')}
+function blank(){return{v:1,updated:0,empresa:{nome:'',resp:'',setor:'',faixa:'',maturidade:'',equipe:'',inicio:ymNow()},base:{},swot:{F:[],W:[],O:[],T:[]},cruz:{fo:'',wo:'',ft:'',wt:''},objetivos:[],metas:{},tempo:{est:'',tat:'',op:'',metaEst:'',bloco:'',pend:[],top:['','','']},acoes:[],meses:{}}}
+function fix(r){const b=blank();if(!r||typeof r!=='object')return b;const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};const a=x=>Array.isArray(x)?x:[];const sw=o(r.swot),t=o(r.tempo);return{...b,v:1,updated:+r.updated||0,empresa:{...b.empresa,...o(r.empresa)},base:o(r.base),swot:{F:a(sw.F),W:a(sw.W),O:a(sw.O),T:a(sw.T)},cruz:{...b.cruz,...o(r.cruz)},objetivos:a(r.objetivos),metas:o(r.metas),tempo:{...b.tempo,...t,pend:a(t.pend),top:a(t.top).length?a(t.top):['','','']},acoes:a(r.acoes),meses:o(r.meses)}}
+function setP(o,p,val){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){if(x[k[i]]==null||typeof x[k[i]]!=='object')x[k[i]]={};x=x[k[i]]}x[k[k.length-1]]=val}
+function getP(o,p){return p.split('.').reduce((x,k)=>x==null?undefined:x[k],o)}
+
+let S=blank(),RO=false,ready=false,mode='init',uidMe=null,isAdmin=false,curMes=null;
+
+function prog(s=S){const e=s.empresa,c={};
+ c.empresa=!!(e.nome&&e.setor&&e.faixa&&e.maturidade&&e.inicio&&isN(s.base.fat));
+ c.swot=['F','W','O','T'].every(q=>s.swot[q].length>=2)&&CRUZ.some(([k])=>String(s.cruz[k]||'').trim());
+ c.objetivos=s.objetivos.some(o=>String(o.titulo||'').trim());
+ c.metas=KPIS.every(k=>isN(s.metas[k.id]));
+ c.tempo=isN(s.tempo.est)&&s.tempo.pend.length>0;
+ c.acoes=s.acoes.some(a=>a.what&&a.who&&a.when);
+ c.revisoes=months(s).some(k=>s.meses[k]&&isN(s.meses[k].fat));
+ c.pct=Math.round(STEPS.filter(x=>c[x.id]).length/STEPS.length*100);return c}
+function lastMes(s=S){const ms=months(s).filter(k=>s.meses[k]&&isN(s.meses[k].fat));return ms[ms.length-1]||null}
+function atrasadas(s=S){const t=today();return s.acoes.filter(a=>a.when&&a.when<t&&a.status!=='Concluída')}
+function kst(k,val,meta){if(!isN(val)||!isN(meta)||meta===0)return null;const r=k.dir>0?val/meta:(val<=0?9:meta/val);return r>=1?'ok':r>=.9?'perto':'abaixo'}
+const stTag=s=>s?`<span class="tag ${s}">${s==='ok'?'Meta atingida':s==='perto'?'Perto da meta':'Abaixo da meta'}</span>`:'<span class="tag nd">Sem meta ou dado</span>';
+
+/* ---------- salvar ---------- */
+function save(){if(RO||!ready)return;S.updated=Date.now();pill('salvando');DADOS.salvar(S).then(ok=>pill(ok?'nuvem':'erro'))}
+function pill(st){const p=$('#pill');p.className='pill '+(st==='salvando'?'':st==='conta'?'nuvem':st);const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ p.querySelector('span').textContent=st==='nuvem'?'Salvo na sua conta às '+t:st==='conta'?'Plano salvo na sua conta da BRL Labs':st==='salvando'?'Salvando...':st==='lento'?'Conexão lenta, tentando...':st==='leitura'?'Somente leitura':st==='erro'?'Não foi possível salvar agora':'Conectando...'}
+function exportar(){const txt=JSON.stringify(S,null,1);const nm='plano-estrategico-'+(String(S.empresa.nome||'empresa').normalize('NFD').replace(/[^\w]+/g,'-').toLowerCase().slice(0,40))+'-'+today()+'.json';
+ try{const blob=new Blob([txt],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Backup gerado. Guarde o arquivo em local seguro.')}
+ catch(e){toast('Este navegador bloqueou o backup. Tente em outro navegador.')}}
+$('#fileIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.v!==1||!o.empresa)throw 0;ask('Restaurar backup?','O plano atual será substituído pelo conteúdo do arquivo "'+f.name+'".',()=>{S=fix(o);S.updated=Date.now();pill('salvando');DADOS.salvarAgora(S).then(ok=>pill(ok?'nuvem':'erro'));render();toast('Backup restaurado.')})}catch(err){toast('Arquivo inválido. Use um backup gerado por esta ferramenta.')}});
+
+/* ---------- ui util ---------- */
+let undoFn=null,tt=null;
+function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;const b=$('#toastBtn');b.hidden=!undo;undoFn=undo||null;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?7000:4500)}
+$('#toastBtn').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null}$('#toast').classList.remove('on')});
+let okFn=null;function ask(t,p,fn){$('#ovlT').textContent=t;$('#ovlP').textContent=p;okFn=fn;$('#ovl').classList.add('on');$('#ovlOk').focus()}
+$('#ovlOk').addEventListener('click',()=>{$('#ovl').classList.remove('on');if(okFn)okFn()});$('#ovlNo').addEventListener('click',()=>$('#ovl').classList.remove('on'));
+function removeWith(arr,i,label){const snap=JSON.stringify(S);arr.splice(i,1);save();render();toast(label+' removido.',()=>{S=fix(JSON.parse(snap));save();render()})}
+
+function F(k,label,o={}){const val=getP(S,k)??'';const id='f_'+k.replace(/[^\w]/g,'_');let inp;
+ if(o.area)inp=`<textarea id="${id}" data-k="${k}" rows="${o.rows||3}" placeholder="${esc(o.ph||'')}"${o.live?` data-live-on="1"`:''}>${esc(val)}</textarea>`;
+ else if(o.opts)inp=`<select id="${id}" data-k="${k}"${o.re?' data-re="1"':''}><option value="">Selecione</option>${o.opts.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}"${String(val)===String(a)?' selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+ else inp=`<input id="${id}" data-k="${k}" type="${o.type||'text'}"${o.type==='number'?' inputmode="decimal" step="any"':''} value="${esc(val)}" placeholder="${esc(o.ph||'')}"${o.re?' data-re="1"':''}>`;
+ return `<label class="fld${o.full?' full':''}" for="${id}"><span>${esc(label)}</span>${o.hint?`<small>${esc(o.hint)}</small>`:''}${inp}</label>`}
+function guide(id,html){const p=prog();return `<details class="guide ae-ajuda"${p[id]?'':' open'}><summary>Como preencher esta etapa</summary>${html}</details>`}
+function head(id,lead){const i=STEPS.findIndex(x=>x.id===id);return `<header class="sh"><p class="kick">Etapa ${i+1} de ${STEPS.length}</p><h1>${STEPS[i].n}</h1><p class="lead">${lead}</p></header>`}
+function nextNav(id){const i=STEPS.findIndex(x=>x.id===id);const pv=i>0?STEPS[i-1]:{id:'guia',n:'Guia de uso'};const nx=i<STEPS.length-1?STEPS[i+1]:{id:'painel',n:'Painel'};return `<div class="next"><a class="btn" href="#${pv.id}">Voltar: ${esc(pv.n)}</a><a class="btn pri" href="#${nx.id}">Próximo: ${esc(nx.n)}</a></div>`}
+
+/* ---------- views ---------- */
+const V={},LIVE={};
+V.guia=()=>{const p=prog();const sv=mode==='leitura'?'Você está vendo este plano em modo somente leitura. O que você digitar aqui não será salvo.':'Tudo o que você preenche é salvo automaticamente na sua conta da BRL Labs. Você pode trocar de computador e continuar de onde parou. Os consultores da BRL conseguem ver o seu plano para apoiar você, outras empresas não veem.';
+ return `<header class="sh"><p class="kick">Academia do Gestor</p><h1>Seu plano estratégico de 12 meses, passo a passo</h1><p class="lead">Esta ferramenta guia você a sair do "apagar incêndios" e definir para onde a empresa vai, como vai chegar lá e como acompanhar isso todo mês.</p></header>
+ <div class="hero"><div class="card" style="margin:0"><h2>Plano estratégico não é plano de negócio</h2>
+ <p><b>Plano de negócio</b> serve para criar ou validar um negócio: mostra se a ideia é viável. <b>Plano estratégico</b> é para quem já tem empresa funcionando: define objetivos, metas, ações e responsáveis para os próximos 12 meses, e é revisado todo mês.</p>
+ <p class="note">Um plano que não é revisado vira documento de gaveta. A etapa 7 existe para que isso não aconteça.</p></div>
+ <div class="dark"><p class="mute" style="margin:0 0 6px">Seu plano está</p><div class="big">${p.pct}%</div><p class="mute" style="margin:6px 0 12px">preenchido</p><div class="bar ae-progresso" style="background:hsl(0 0% 100% / .22)"><b style="width:${p.pct}%"></b></div>
+ <div class="row" style="margin-top:16px"><a class="btn y" href="#${(STEPS.find(x=>!p[x.id])||{id:'painel'}).id}">${p.pct?'Continuar de onde parei':'Começar pelo diagnóstico'}</a></div></div></div>
+ <div class="card"><h2>As 7 etapas</h2><p class="note" style="margin-top:-6px">Faça na ordem. Cada etapa usa o que foi preenchido na anterior. Você pode parar e voltar quando quiser.</p>
+ <ol class="steps">${STEPS.map(s=>`<li><div><a href="#${s.id}"><b>${s.n}</b></a>${p[s.id]?' <span class="tag ok">Concluída</span>':''}<small>${s.d}</small></div><span class="t">${s.t}</span></li>`).join('')}</ol></div>
+ <div class="grid2"><div class="card"><h2>Ritual mensal</h2><p style="margin-top:-4px">Reserve 30 minutos até o dia 10 de cada mês:</p><ol style="padding-left:20px;margin:0"><li>Lance os números do mês anterior na Revisão mensal.</li><li>Atualize o status de cada ação do 5W2H.</li><li>Responda: o que avançou, o que travou e o que vai ajustar.</li><li>Confira o Painel e leve as dúvidas para o seu consultor.</li></ol></div>
+ <div class="card"><h2>Como seus dados são salvos</h2><p style="margin-top:-4px">${sv}</p><div class="row"><button class="btn" type="button" data-act="exp">Baixar backup</button><button class="btn" type="button" data-act="imp">Restaurar backup</button></div></div></div>`};
+
+V.empresa=()=>head('empresa','Comece registrando quem é a empresa e como ela está hoje. Esses números são a linha de partida para medir a evolução nos próximos 12 meses.')+
+ guide('empresa',`<ol><li>Preencha os dados da empresa. Eles ajudam o consultor a entender o seu contexto.</li><li>Escolha o <b>mês de início</b> do plano. A ferramenta monta os 12 meses a partir dele.</li><li>Em "Números de hoje", use a <b>média dos últimos 3 meses</b>. Não tem o número exato? Use a melhor estimativa e marque para conferir depois.</li></ol><div class="ex ae-exemplo"><b>Exemplo</b>Faturou R$ 80 mil, R$ 95 mil e R$ 90 mil nos últimos 3 meses: informe R$ 88.333.</div>`)+
+ `<div class="card"><h2>Dados da empresa</h2><div class="grid2">${F('empresa.nome','Nome da empresa')}${F('empresa.resp','Seu nome')}${F('empresa.setor','Setor de atuação',{hint:'Ex.: clínica nutricionista, loja de roupas, indústria de embalagens',ph:'O que a empresa vende e para quem'})}${F('empresa.equipe','Número de colaboradores',{type:'number'})}${F('empresa.faixa','Faturamento mensal médio',{opts:FAIXAS})}${F('empresa.maturidade','Como está a organização da empresa hoje?',{opts:MATS})}${F('empresa.inicio','Mês de início do plano',{type:'month',re:1,hint:'O plano cobre 12 meses a partir daqui.'})}</div></div>
+ <div class="card"><h2>Números de hoje</h2><p class="note" style="margin-top:-6px">Média mensal dos últimos 3 meses.</p><div class="grid3">${INS.map(([k,l,h])=>F('base.'+k,l,{type:'number',hint:h})).join('')}</div>
+ <div data-live="base" style="margin-top:18px"></div></div>`+nextNav('empresa');
+LIVE.base=()=>`<h3 style="margin-bottom:10px">O que esses números mostram</h3><div class="kpis">${KPIS.map(k=>`<div class="kpi ae-vidro"><div class="l">${k.n}</div><div class="v ae-num">${fmt(k.c(S.base),k.f)}</div></div>`).join('')}</div>`;
+
+V.swot=()=>head('swot','A SWOT organiza o que está dentro da empresa (forças e fraquezas) e o que está fora dela (oportunidades e ameaças). O cruzamento no final é o que transforma a lista em decisão.')+
+ guide('swot',`<ol><li>Responda às perguntas de cada quadro e escreva frases curtas e específicas. Coloque pelo menos 2 itens em cada quadro.</li><li><b>Forças e fraquezas</b> dependem de você. <b>Oportunidades e ameaças</b> vêm do mercado e você não controla.</li><li>Seja honesto nas fraquezas. Elas mostram o que precisa ser arrumado. Use o botão "Priorizar" para mandar uma fraqueza para a matriz de prioridades da Gestão do tempo.</li><li>Depois, faça o <b>cruzamento</b>: é ali que surgem os objetivos da próxima etapa.</li></ol><div class="ex ae-exemplo"><b>Evite</b>"Bom atendimento" (vago). <b>Prefira</b>"Respondemos orçamentos em até 2 horas, a concorrência leva 2 dias".</div>`)+
+ `<div class="swot">${QUADS.map(([q,n,sub,asks,ph])=>`<section class="q ${q} ae-vidro"><h3>${n} <em>${sub}</em></h3><ul class="ask">${asks.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <ul class="items">${S.swot[q].map((it,i)=>`<li><span>${esc(it.t)}</span>${q==='W'?`<button class="mini" type="button" data-act="w2p" data-i="${i}">Priorizar</button>`:''}<button class="x" type="button" aria-label="Remover" data-act="swDel" data-q="${q}" data-i="${i}">×</button></li>`).join('')||'<li class="note" style="border:0">Nenhum item ainda.</li>'}</ul>
+ <div class="addrow"><input id="in_${q}" placeholder="${esc(ph)}" data-enter="swAdd" data-q="${q}" aria-label="Novo item em ${n}"><button class="btn sm" type="button" data-act="swAdd" data-q="${q}">Adicionar</button></div></section>`).join('')}</div>
+ <div class="card" style="margin-top:18px"><h2>Cruzamento da SWOT</h2><p class="note" style="margin-top:-6px">Releia os quatro quadros e responda. Duas ou três linhas por quadro bastam.</p><div class="grid2">${CRUZ.map(([k,n,sub,qq])=>F('cruz.'+k,n+' ('+sub+')',{area:1,hint:qq})).join('')}</div></div>`+nextNav('swot');
+
+V.objetivos=()=>{const max=5;return head('objetivos','Objetivos são os grandes resultados que a empresa precisa alcançar em 12 meses. Eles saem do cruzamento da SWOT.')+
+ guide('objetivos',`<ol><li>Defina de <b>3 a 5 objetivos</b>. Mais que isso dispersa energia.</li><li>Comece com um verbo e diga o resultado, não a tarefa.</li><li>Ligue cada objetivo à parte do cruzamento de onde ele veio e ao indicador que vai mostrar se ele está sendo alcançado.</li></ol><div class="ex ae-exemplo"><b>Exemplo</b>"Reduzir a dependência do dono nas vendas", veio de Corrigir, medido por Faturamento mensal.</div>
+ ${CRUZ.some(([k])=>S.cruz[k])?`<p><b>Seu cruzamento:</b></p><ul>${CRUZ.filter(([k])=>S.cruz[k]).map(([k,n])=>`<li><b>${n}:</b> ${esc(S.cruz[k])}</li>`).join('')}</ul>`:'<p>Você ainda não preencheu o cruzamento da SWOT. <a href="#swot">Faça isso primeiro</a>.</p>'}`)+
+ (S.objetivos.map((o,i)=>`<div class="acao ae-vidro"><div class="hd"><b>Objetivo ${i+1}</b><button class="x" type="button" aria-label="Remover objetivo" data-act="objDel" data-i="${i}">×</button></div><div class="grid2">${F(`objetivos.${i}.titulo`,'Qual resultado a empresa precisa alcançar?',{full:1,ph:'Ex.: Aumentar o faturamento com clientes recorrentes'})}${F(`objetivos.${i}.porque`,'Por que isso é importante agora?',{area:1,rows:2,full:1})}${F(`objetivos.${i}.origem`,'De onde veio (cruzamento da SWOT)',{opts:CRUZ.map(c=>[c[0],c[1]+' ('+c[2]+')'])})}${F(`objetivos.${i}.kpi`,'Indicador que mostra o avanço',{opts:KPIS.map(k=>[k.id,k.n])})}</div></div>`).join('')||'<div class="empty">Nenhum objetivo ainda. Clique em "Adicionar objetivo".</div>')+
+ `<div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-act="objAdd"${S.objetivos.length>=max?' disabled':''}>Adicionar objetivo</button>${S.objetivos.length>=max?'<span class="note">Limite de 5 objetivos. Foco é escolher o que não fazer.</span>':''}</div>`+nextNav('objetivos')};
+
+V.metas=()=>head('metas','Cada indicador ganha uma meta mensal. É isso que o Painel compara com o realizado todo mês.')+
+ guide('metas',`<ol><li>Na coluna "Hoje" está o número que você informou no Diagnóstico.</li><li>Defina uma <b>meta mensal</b> desafiadora, mas possível. Se não tiver referência, comece com 10% a 20% acima do número de hoje e ajuste nas revisões.</li><li>No CAC a lógica é inversa: a meta é <b>gastar menos</b> para conquistar cada cliente.</li></ol><div class="ex ae-exemplo"><b>Exemplo</b>Faturamento hoje: R$ 88.000. Meta mensal: R$ 100.000. Meta do ano: R$ 1,2 milhão.</div>`)+
+ `<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>O que mede</th><th class="num ae-num">Hoje</th><th>Meta mensal</th><th class="num ae-num">Variação</th></tr></thead><tbody>${KPIS.map(k=>`<tr><td><b>${k.n}</b></td><td class="note">${k.d}</td><td class="num ae-num">${fmt(k.c(S.base),k.f)}</td><td><input type="number" inputmode="decimal" step="any" data-k="metas.${k.id}" value="${esc(S.metas[k.id]??'')}" aria-label="Meta mensal de ${k.n}" placeholder="${k.f==='pct'?'Ex.: 15 (%)':k.f==='int'?'Ex.: 30':'Ex.: 100000'}"></td><td class="num ae-num" data-live="var_${k.id}"></td></tr>`).join('')}</tbody></table></div>
+ <div data-live="anual" style="margin-top:14px"></div></div>`+nextNav('metas');
+KPIS.forEach(k=>LIVE['var_'+k.id]=()=>{const h=k.c(S.base),m=S.metas[k.id];if(!isN(h)||!isN(m)||h===0)return '<span class="note">sem base</span>';const d=(m-h)/Math.abs(h)*100;return (d>0?'+':'')+d.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%'});
+LIVE.anual=()=>isN(S.metas.fat)?`<p style="margin:0"><b>Meta de faturamento no ano:</b> ${fmt(S.metas.fat*12,'brl')}</p>`:'';
+
+V.tempo=()=>{const t=S.tempo;return head('tempo','O plano só sai do papel se você tiver tempo para ele. Aqui você enxerga para onde vai o seu tempo e organiza o que precisa ser arrumado, por ordem de prioridade.')+
+ guide('tempo',`<ol><li><b>Estratégico</b>: pensar o futuro, analisar números, tomar decisões, desenvolver líderes. <b>Tático</b>: organizar a equipe, acompanhar metas, reuniões de gestão. <b>Operacional</b>: atender cliente, vender, executar, apagar incêndio.</li><li>Estime as horas de uma semana típica, sem maquiar.</li><li>Liste tudo o que precisa ser arrumado e classifique na matriz. Comece pelo "Fazer agora", agende o "Agendar", passe o "Delegar" para alguém e corte o "Eliminar".</li><li>Escolha as 3 prioridades da semana e reserve um bloco fixo na agenda para o plano.</li></ol>`)+
+ `<div class="card"><h2>Para onde vai o seu tempo</h2><div class="grid3">${F('tempo.est','Horas por semana no estratégico',{type:'number'})}${F('tempo.tat','Horas por semana no tático',{type:'number'})}${F('tempo.op','Horas por semana no operacional',{type:'number'})}</div><div data-live="tempo" style="margin-top:16px"></div>
+ <div class="grid2" style="margin-top:16px">${F('tempo.metaEst','Meta de horas estratégicas por semana',{type:'number',hint:'Quanto tempo você quer dedicar a pensar e conduzir a empresa.'})}${F('tempo.bloco','Bloco fixo na agenda para o plano',{ph:'Ex.: toda terça, das 8h às 10h',hint:'Um horário que não é negociável, como uma reunião com cliente.'})}</div></div>
+ <div class="card"><h2>O que precisa ser arrumado</h2><p class="note" style="margin-top:-6px">Liste pendências, problemas e melhorias. Fraquezas marcadas na SWOT aparecem aqui.</p>
+ <div class="addrow"><input id="in_pend" placeholder="Ex.: organizar o contas a pagar" data-enter="pAdd" aria-label="Nova pendência"><button class="btn sm" type="button" data-act="pAdd">Adicionar</button></div>
+ ${t.pend.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Pendência</th><th>Classificação</th><th>Feito</th><th></th></tr></thead><tbody>${t.pend.map((p,i)=>`<tr><td>${esc(p.t)}</td><td><select data-k="tempo.pend.${i}.c" data-re="1" aria-label="Classificação"><option value="">Classificar</option>${PRI.map(([c,n,d])=>`<option value="${c}"${p.c===c?' selected':''}>${n}: ${d}</option>`).join('')}</select></td><td><input type="checkbox" style="width:22px;min-height:22px" data-k="tempo.pend.${i}.ok" data-re="1"${p.ok?' checked':''} aria-label="Feito"></td><td><button class="x" type="button" aria-label="Remover" data-act="pDel" data-i="${i}">×</button></td></tr>`).join('')}</tbody></table></div>`:''}
+ <div class="mx">${PRI.map(([c,n,d])=>{const its=t.pend.filter(p=>p.c===c&&!p.ok);return `<div class="cell ${c}"><h3>${n}</h3><p>${d}</p>${its.length?`<ul>${its.map(p=>`<li>${esc(p.t)}</li>`).join('')}</ul>`:'<p>Nada aqui.</p>'}</div>`}).join('')}</div></div>
+ <div class="card"><h2>3 prioridades da semana</h2><div class="grid3">${[0,1,2].map(i=>F('tempo.top.'+i,'Prioridade '+(i+1))).join('')}</div></div>`+nextNav('tempo')};
+LIVE.tempo=()=>{const t=S.tempo,e=+t.est||0,a=+t.tat||0,o=+t.op||0,tot=e+a+o;if(!tot)return '<p class="note">Preencha as horas para ver a distribuição.</p>';const pe=e/tot*100,pa=a/tot*100,po=o/tot*100;
+ const msg=pe<15?'Quase todo o seu tempo está no dia a dia. Sem tempo estratégico, o plano tende a não sair do papel. Comece reservando um bloco fixo por semana.':pe<30?'Você já reserva algum tempo para pensar a empresa. O próximo passo é proteger esse tempo e delegar parte do operacional.':'Boa parte do seu tempo já vai para o estratégico. Garanta que ele vira decisão e acompanhamento de metas.';
+ return `<div class="stack3" role="img" aria-label="Estratégico ${Math.round(pe)}%, tático ${Math.round(pa)}%, operacional ${Math.round(po)}%"><b style="width:${pe}%;background:var(--y)"></b><b style="width:${pa}%;background:var(--am)"></b><b style="width:${po}%;background:var(--mute)"></b></div>
+ <div class="legend"><span><i style="background:var(--y)"></i>Estratégico ${Math.round(pe)}%</span><span><i style="background:var(--am)"></i>Tático ${Math.round(pa)}%</span><span><i style="background:var(--mute)"></i>Operacional ${Math.round(po)}%</span><span>Total: ${tot} h por semana</span></div><p style="margin:10px 0 0">${msg}</p>`};
+
+V.acoes=()=>{const at=new Set(atrasadas().map(a=>a.id));const objs=S.objetivos.map((o,i)=>[String(i),'Objetivo '+(i+1)+': '+(o.titulo||'sem título')]);
+ return head('acoes','Cada objetivo vira ações concretas. O 5W2H garante que nenhuma ação fique sem dono, prazo ou forma de execução.')+
+ guide('acoes',`<ol><li>Crie de 2 a 5 ações para cada objetivo.</li><li>Responda as 7 perguntas: <b>O quê</b> será feito, <b>Por quê</b> (qual objetivo), <b>Quem</b> é o responsável, <b>Quando</b> fica pronto, <b>Onde</b> será feito, <b>Como</b> será feito e <b>Quanto</b> vai custar.</li><li>Um responsável por ação. "Todo mundo" não é responsável.</li><li>Atualize o status todo mês. Ações com prazo vencido aparecem em vermelho no Painel.</li></ol><div class="ex ae-exemplo"><b>Exemplo</b>O quê: contratar um vendedor. Por quê: Objetivo 1. Quem: Ana (RH). Quando: 30/03. Onde: loja matriz. Como: indicação de clientes e anúncio local, com período de experiência. Quanto: R$ 4.500 por mês.</div>`)+
+ (S.objetivos.length?'':'<div class="banner">Você ainda não tem objetivos. <a href="#objetivos">Defina os objetivos</a> antes para ligar cada ação a eles.</div>')+
+ (S.acoes.map((a,i)=>`<div class="acao ae-vidro"><div class="hd"><b>${esc(a.what||'Nova ação')}</b>${at.has(a.id)?'<span class="tag abaixo">Atrasada</span>':a.status==='Concluída'?'<span class="tag ok">Concluída</span>':''}<button class="x" type="button" aria-label="Remover ação" data-act="aDel" data-i="${i}">×</button></div>
+ <div class="grid3">${F(`acoes.${i}.what`,'O quê (what)',{ph:'A ação, começando com verbo'})}${F(`acoes.${i}.obj`,'Por quê (why): qual objetivo',{opts:objs})}${F(`acoes.${i}.who`,'Quem (who)',{ph:'Nome do responsável'})}${F(`acoes.${i}.when`,'Quando (when)',{type:'date',re:1})}${F(`acoes.${i}.where`,'Onde (where)',{ph:'Setor, unidade, canal'})}${F(`acoes.${i}.cost`,'Quanto (how much) R$',{type:'number'})}${F(`acoes.${i}.how`,'Como (how)',{area:1,rows:2,full:1,ph:'Passos principais'})}${F(`acoes.${i}.status`,'Status',{opts:STATUS,re:1})}</div></div>`).join('')||'<div class="empty">Nenhuma ação ainda. Clique em "Adicionar ação".</div>')+
+ `<div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-act="aAdd">Adicionar ação</button><span class="note" data-live="custo"></span></div>`+nextNav('acoes')};
+LIVE.custo=()=>{const t=S.acoes.reduce((s,a)=>s+(isN(a.cost)?a.cost:0),0);return t?'Investimento total previsto: '+fmt(t,'brl'):''};
+
+V.revisoes=()=>{const ms=months();if(!curMes||!ms.includes(curMes)){const prev=(()=>{const d=new Date();d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();curMes=ms.includes(prev)?prev:(lastMes()||ms[0])}
+ const k=curMes,at=atrasadas();
+ return head('revisoes','A revisão mensal é o que mantém o plano vivo. Lance os números do mês, compare com as metas e decida o que ajustar.')+
+ guide('revisoes',`<ol><li>Escolha o mês que está revisando (normalmente o mês que acabou de fechar).</li><li>Lance os 6 números. Os indicadores são calculados sozinhos e comparados com a meta.</li><li>Atualize o status das ações no <a href="#acoes">5W2H</a>.</li><li>Responda as 3 perguntas e dê uma nota de 0 a 10 para o mês. O consultor usa essas respostas para orientar você.</li></ol>`)+
+ `<div class="months" role="tablist" aria-label="Meses do plano">${ms.map(m=>{const d=S.meses[m]||{};const rv=isN(d.fat)&&String(d.ajustes||'').trim();return `<button type="button" role="tab" class="ro-ok${m===k?' on':''}${rv?' rv':''}" data-act="mes" data-m="${m}" aria-selected="${m===k}">${ml(m)}<small>${rv?'Revisado':isN(d.fat)?'Números lançados':'Pendente'}</small></button>`}).join('')}</div>
+ <div class="card" style="margin-top:14px"><h2>Números de ${mlong(k)}</h2><div class="grid3">${INS.map(([f,l,h])=>F(`meses.${k}.${f}`,l,{type:'number',hint:h})).join('')}</div><div data-live="rev" style="margin-top:18px"></div></div>
+ <div class="card"><h2>Análise do mês</h2>${at.length?`<div class="banner" style="background:var(--rs);color:var(--r)">${at.length} ${at.length>1?'ações estão atrasadas':'ação está atrasada'}. <a href="#acoes">Revisar o 5W2H</a></div>`:''}<div class="grid2">${F(`meses.${k}.avancou`,'O que avançou neste mês?',{area:1})}${F(`meses.${k}.travou`,'O que travou ou não funcionou? Por quê?',{area:1})}${F(`meses.${k}.ajustes`,'O que você vai ajustar no próximo mês?',{area:1,full:1})}${F(`meses.${k}.nota`,'Nota do mês, de 0 a 10',{type:'number'})}</div></div>`+
+ `<div class="next"><a class="btn" href="#acoes">Voltar: Plano de ação 5W2H</a><a class="btn pri" href="#painel">Ver o Painel</a></div>`};
+LIVE.rev=()=>{const m=S.meses[curMes]||{};return `<div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th class="num ae-num">Realizado</th><th class="num ae-num">Meta</th><th>Situação</th></tr></thead><tbody>${KPIS.map(k=>{const val=k.c(m),mt=S.metas[k.id];return `<tr><td>${k.n}</td><td class="num ae-num">${fmt(val,k.f)}</td><td class="num ae-num">${fmt(v(mt),k.f)}</td><td>${stTag(kst(k,val,mt))}</td></tr>`}).join('')}</tbody></table></div>`};
+
+V.painel=()=>{const p=prog(),ms=months(),lm=lastMes();const m=lm?S.meses[lm]:{};const pi=lm?ms.indexOf(lm):-1;const pm=pi>0?S.meses[ms[pi-1]]||{}:null;
+ const ac=S.acoes,at=atrasadas(),cnt=STATUS.map(s=>ac.filter(a=>(a.status||'A fazer')===s).length);
+ const acum=ms.reduce((s,k)=>s+(S.meses[k]&&isN(S.meses[k].fat)?S.meses[k].fat:0),0);const metaAno=isN(S.metas.fat)?S.metas.fat*12:null;
+ const t=S.tempo,tot=(+t.est||0)+(+t.tat||0)+(+t.op||0);const agora=t.pend.filter(x=>x.c==='c1'&&!x.ok);
+ const revs=ms.filter(k=>S.meses[k]&&String(S.meses[k].ajustes||'').trim()).length;
+ return `<header class="sh"><p class="kick">Painel${S.empresa.nome?' de '+esc(S.empresa.nome):''}</p><h1>${lm?'Resultado de '+mlong(lm):'Seu painel de acompanhamento'}</h1><p class="lead">Plano de ${mlong(ms[0])} a ${mlong(ms[11])}. ${lm?'Os números abaixo são do último mês lançado.':'Assim que você lançar o primeiro mês na Revisão mensal, os resultados aparecem aqui.'}</p></header>
+ <div class="hero"><div class="dark"><p class="mute" style="margin:0">Faturamento acumulado no plano</p><div class="big" style="margin:8px 0">${fmt(acum,'brl')}</div><p class="mute" style="margin:0 0 12px">${metaAno?'de '+fmt(metaAno,'brl')+' da meta anual ('+Math.round(acum/metaAno*100)+'%)':'Defina a meta de faturamento na etapa 4.'}</p>${metaAno?`<div class="bar ae-progresso" style="background:hsl(0 0% 100% / .22)"><b style="width:${Math.min(100,acum/metaAno*100)}%"></b></div>`:''}</div>
+ <div class="card" style="margin:0"><h3>Plano preenchido: ${p.pct}%</h3><div class="bar ae-progresso" style="margin:10px 0 12px"><b style="width:${p.pct}%"></b></div><div class="row">${STEPS.map(s=>`<a class="tag ${p[s.id]?'ok':'nd'}" href="#${s.id}" style="text-decoration:none">${s.n}</a>`).join('')}</div>
+ <p class="note" style="margin:12px 0 0">Revisões feitas: ${revs} de 12${S.tempo.bloco?'. Bloco fixo: '+esc(S.tempo.bloco):''}</p></div></div>
+ <h2>Indicadores ${lm?'de '+ml(lm):''}</h2><div class="kpis">${KPIS.map(k=>{const val=lm?k.c(m):null,mt=v(S.metas[k.id]);const pv=pm?k.c(pm):null;let dl='';if(isN(val)&&isN(pv)&&pv!==0){const d=(val-pv)/Math.abs(pv)*100;dl=(d>=0?'+':'')+d.toLocaleString('pt-BR',{maximumFractionDigits:0})+'% vs mês anterior'}
+ return `<div class="kpi ae-vidro"><div class="l">${k.n}</div><div class="v ae-num">${fmt(val,k.f)}</div><div class="m"><span>Meta ${fmt(mt,k.f)}</span>${stTag(kst(k,val,mt))}</div>${dl?`<div class="m" style="margin-top:6px">${dl}</div>`:''}</div>`}).join('')}</div>
+ <div class="card" style="margin-top:18px"><h2>Faturamento mês a mês</h2><div class="fig" id="chart"><svg id="chsvg" role="img" aria-label="Faturamento mensal comparado à meta"></svg></div><div class="legend"><span><i style="background:var(--am)"></i>Realizado</span><span><i style="background:var(--g)"></i>Realizado acima da meta</span><span><i style="background:transparent;border-top:2px dashed var(--ink);height:0;border-radius:0"></i>Meta mensal</span></div></div>
+ <div class="grid2"><div class="card"><h2>Plano de ação</h2>${ac.length?`${STATUS.map((s,i)=>`<div class="hrow"><span>${s}</span><div class="bar ae-progresso"><b style="width:${cnt[i]/ac.length*100}%;background:${i===2?'var(--g)':i===1?'var(--am)':'var(--mute)'}"></b></div><span class="num ae-num">${cnt[i]}</span></div>`).join('')}<div class="hrow"><span>Atrasadas</span><div class="bar ae-progresso"><b style="width:${at.length/ac.length*100}%;background:var(--r)"></b></div><span class="num ae-num">${at.length}</span></div>
+ ${at.length?`<h3 style="margin-top:14px">Atrasadas</h3><ul style="padding-left:18px;margin:6px 0 0">${at.slice(0,6).map(a=>`<li>${esc(a.what||'Sem título')} <span class="note">(${esc(a.who||'sem responsável')}, prazo ${esc(String(a.when).split('-').reverse().join('/'))})</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma ação atrasada.</p>'}`:'<div class="empty">Nenhuma ação cadastrada. <a href="#acoes">Montar o 5W2H</a></div>'}</div>
+ <div class="card"><h2>Objetivos</h2>${S.objetivos.length?S.objetivos.map((o,i)=>{const as=ac.filter(a=>a.obj===String(i));const dn=as.filter(a=>a.status==='Concluída').length;const pc=as.length?dn/as.length*100:0;return `<div style="margin-bottom:14px"><b>${esc(o.titulo||'Objetivo '+(i+1))}</b><div class="hrow" style="grid-template-columns:minmax(0,1fr) auto;margin-top:4px"><div class="bar ae-progresso"><b style="width:${pc}%"></b></div><span class="note">${as.length?dn+' de '+as.length+' ações':'sem ações'}</span></div></div>`}).join(''):'<div class="empty">Nenhum objetivo definido. <a href="#objetivos">Definir objetivos</a></div>'}</div></div>
+ <div class="grid2"><div class="card"><h2>Uso do tempo</h2>${tot?`<div class="stack3"><b style="width:${(+t.est||0)/tot*100}%;background:var(--y)"></b><b style="width:${(+t.tat||0)/tot*100}%;background:var(--am)"></b><b style="width:${(+t.op||0)/tot*100}%;background:var(--mute)"></b></div><div class="legend"><span><i style="background:var(--y)"></i>Estratégico ${+t.est||0} h</span><span><i style="background:var(--am)"></i>Tático ${+t.tat||0} h</span><span><i style="background:#000;outline:1px solid #666"></i>Operacional ${+t.op||0} h</span></div>${isN(t.metaEst)?`<p style="margin:10px 0 0">Meta: ${t.metaEst} h estratégicas por semana. ${(+t.est||0)>=t.metaEst?'<span class="tag ok">Atingida</span>':'<span class="tag abaixo">Faltam '+(t.metaEst-(+t.est||0))+' h</span>'}</p>`:''}`:'<div class="empty"><a href="#tempo">Preencher a gestão do tempo</a></div>'}
+ ${S.tempo.top.some(x=>x)?`<h3 style="margin-top:16px">Prioridades da semana</h3><ol style="padding-left:20px;margin:6px 0 0">${S.tempo.top.filter(x=>x).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>
+ <div class="card"><h2>Fazer agora</h2>${agora.length?`<ul style="padding-left:18px;margin:0">${agora.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`:'<p class="note">Nenhuma pendência urgente e importante em aberto.</p>'}<p class="note" style="margin-top:12px"><a href="#tempo">Abrir a matriz de prioridades</a></p></div></div>
+ <div class="row"><button class="btn" type="button" data-act="exp">Baixar backup</button><button class="btn" type="button" data-act="imp">Restaurar backup</button></div>`};
+function drawChart(){const s=$('#chsvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ms=months(),vals=ms.map(k=>S.meses[k]&&isN(S.meses[k].fat)?S.meses[k].fat:null),mt=v(S.metas.fat);
+ const mx=Math.max(1,...vals.filter(isN),mt||0)*1.1;const L=W<520?8:64,R=8,T=12,B=28,cw=(W-L-R)/12,bw=Math.max(6,cw*.62);const y=x=>T+(H-T-B)*(1-x/mx);
+ let g='';if(W>=520){for(let i=0;i<=4;i++){const val=mx/4*i,yy=y(val);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${val>=1e6?(val/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':Math.round(val/1000)+' mil'}</text>`}}
+ ms.forEach((k,i)=>{const x=L+cw*i+(cw-bw)/2;const val=vals[i];if(isN(val)){const ok=mt&&val>=mt;g+=`<rect x="${x}" y="${y(val)}" width="${bw}" height="${Math.max(0,H-B-y(val))}" rx="3" fill="${ok?'var(--g)':'var(--am)'}"><title>${ml(k)}: ${fmt(val,'brl')}</title></rect>`}
+  g+=`<text x="${L+cw*i+cw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${W<520?MES[+k.split('-')[1]-1][0].toUpperCase():ml(k)}</text>`});
+ if(mt)g+=`<line x1="${L}" x2="${W-R}" y1="${y(mt)}" y2="${y(mt)}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>`;
+ if(!vals.some(isN))g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Lance o primeiro mês na Revisão mensal</text>`;
+ s.style.color='var(--ink)';s.innerHTML=g}
+const chartRO=new ResizeObserver(()=>drawChart());
+
+
+/* ---------- render ---------- */
+const ROUTES=['guia','painel',...STEPS.map(s=>s.id)];
+function route(){const h=location.hash.slice(1);return ROUTES.includes(h)?h:'guia'}
+function buildNav(){const p=prog(),r=route();let h=`<div class="grp">Comece aqui</div><a href="#guia" class="ae-stepper-item ${r==='guia'?'on':''}"><span class="ic">?</span>Guia de uso</a><a href="#painel" class="ae-stepper-item ${r==='painel'?'on':''}"><span class="ic">▦</span>Painel</a><div class="grp">Etapas do plano</div>`;
+ h+=STEPS.map((s,i)=>`<a href="#${s.id}" class="ae-stepper-item ${r===s.id?'on':''}${p[s.id]?' done':''}"><span class="n">${i+1}</span>${s.n}</a>`).join('');
+ h+=`<div class="navprog"><div class="bar ae-progresso"><b style="width:${p.pct}%"></b></div><p>${p.pct}% do plano preenchido</p></div>`;
+ $('#nav').innerHTML=h}
+function render(){const r=route();buildNav();const m=$('#main');
+ let ban='';if(RO)ban=`<div class="banner">Você está vendo este plano em modo somente leitura. O que você digitar aqui não será salvo.</div>`;
+ m.innerHTML=ban+V[r]();refreshLive();
+ if(RO)m.querySelectorAll('input,select,textarea,button:not(.ro-ok)').forEach(x=>x.disabled=true);
+ chartRO.disconnect();const c=$('#chart');if(c){chartRO.observe(c);drawChart()}
+ }
+function refreshLive(){document.querySelectorAll('[data-live]').forEach(el=>{const f=LIVE[el.dataset.live];if(f)el.innerHTML=f()})}
+let navT=null;
+const main=$('#main');
+main.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||RO)return;if(!ready){pill('init');return}
+ let val=t.value;if(t.type==='number'){val=t.value===''?'':Number(t.value);if(val!==''&&!isFinite(val))return}if(t.type==='checkbox')val=t.checked;
+ setP(S,k,val);save();if(t.dataset.re){render()}else{refreshLive();clearTimeout(navT);navT=setTimeout(buildNav,400)}});
+main.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset.enter){e.preventDefault();act(t.dataset.enter,t)}});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b)});
+function act(a,b){if(a==='exp')return exportar();if(a==='imp')return $('#fileIn').click();
+ if(a==='mes'){curMes=b.dataset.m;render();return}
+ if(RO)return;if(!ready){pill('init');return}
+ if(a==='swAdd'){const q=b.dataset.q,i=$('#in_'+q),t=i.value.trim();if(!t)return i.focus();S.swot[q].push({t:t.slice(0,300)});save();render();$('#in_'+q).focus()}
+ else if(a==='swDel')removeWith(S.swot[b.dataset.q],+b.dataset.i,'Item');
+ else if(a==='w2p'){const it=S.swot.W[+b.dataset.i];if(S.tempo.pend.some(p=>p.t===it.t))return toast('Essa fraqueza já está na matriz de prioridades.');S.tempo.pend.push({id:uid(),t:it.t,c:'',ok:false});save();toast('Enviado para a matriz de prioridades em Gestão do tempo.')}
+ else if(a==='objAdd'){S.objetivos.push({id:uid(),titulo:'',porque:'',origem:'',kpi:''});save();render()}
+ else if(a==='objDel')removeWith(S.objetivos,+b.dataset.i,'Objetivo');
+ else if(a==='pAdd'){const i=$('#in_pend'),t=i.value.trim();if(!t)return i.focus();S.tempo.pend.push({id:uid(),t:t.slice(0,300),c:'',ok:false});save();render();$('#in_pend').focus()}
+ else if(a==='pDel')removeWith(S.tempo.pend,+b.dataset.i,'Pendência');
+ else if(a==='aAdd'){S.acoes.push({id:uid(),what:'',obj:'',who:'',when:'',where:'',how:'',cost:'',status:'A fazer'});save();render();const all=document.querySelectorAll('.acao');all[all.length-1]?.scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(a==='aDel')removeWith(S.acoes,+b.dataset.i,'Ação')}
+addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+/* ---------- iniciar ---------- */
+async function init(){render();
+ const ses=window.BRL_SESSAO||{};uidMe=ses.userId||null;isAdmin=!!ses.ehEquipe;const canW=!!ses.podeEscrever;
+ RO=!canW;mode=canW?'nuvem':'leitura';
+ const to=setTimeout(()=>pill('lento'),10000);let estado=null;
+ try{estado=await DADOS.carregar()}catch(e){estado=null}
+ clearTimeout(to);S=estado?fix(estado):blank();ready=true;
+ pill(canW?'conta':'leitura');
+ render()}
+init();
+}
+</script>
+</body></html>

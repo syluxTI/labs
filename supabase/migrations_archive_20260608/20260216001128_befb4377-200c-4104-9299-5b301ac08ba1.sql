@@ -1,0 +1,1 @@
+UPDATE diagnostic_sessions SET status = 'reviewed', reviewed_at = now() WHERE id = '418d0eaa-252f-4dd0-892b-9ea8d9e17c15';

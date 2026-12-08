@@ -1,0 +1,46 @@
+# Content-hashed assets — safe to cache forever
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static images in /public/images aren't hashed, so cap at 30 days
+/images/*
+  Cache-Control: public, max-age=2592000
+
+# Favicons / manifest — moderate cache
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon-16x16.png
+  Cache-Control: public, max-age=86400
+/favicon-32x32.png
+  Cache-Control: public, max-age=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+/android-chrome-192x192.png
+  Cache-Control: public, max-age=86400
+/android-chrome-512x512.png
+  Cache-Control: public, max-age=86400
+/site.webmanifest
+  Cache-Control: public, max-age=86400
+
+# Sourcemaps must never be served (defense in depth alongside vite 'hidden' mode)
+/*.map
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+# HTML and SPA fallback — always revalidate so new deploys go live immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# PWA do Match: o service worker e o manifesto precisam ser revalidados a cada
+# visita, senão uma versão nova demora a chegar nos celulares.
+/m/sw.js
+  Cache-Control: no-cache
+/m/manifest.webmanifest
+  Cache-Control: no-cache
+/m/icons/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,5 @@
+# PWA do BRL Match: /m e /m/... usam a entrada própria (manifesto e service
+# worker de /m). Arquivos que existem (ex.: /m/sw.js) são servidos antes destas regras.
+/m      /m.html   200
+/m/*    /m.html   200
+/*    /index.html   200

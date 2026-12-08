@@ -1,0 +1,1 @@
+UPDATE diagnostic_sessions SET status = 'reviewed', reviewed_at = now() WHERE status = 'completed';

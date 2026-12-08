@@ -1,0 +1,1 @@
+DELETE FROM user_onboarding WHERE user_id = 'd34e6483-582c-46af-bd62-1896d80f8f55';

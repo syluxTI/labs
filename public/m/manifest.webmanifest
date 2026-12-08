@@ -1,0 +1,27 @@
+{
+  "id": "/m/",
+  "name": "BRL Match",
+  "short_name": "Match",
+  "description": "A rede de negócios das empresas BRL. Conecta · Impulsiona · Fatura.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/m/",
+  "scope": "/m/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F7",
+  "theme_color": "#183870",
+  "categories": ["business", "social"],
+  "related_applications": [{ "platform": "webapp", "url": "https://brllabs.com.br/m/manifest.webmanifest" }],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/m/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/m/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/m/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Descobrir empresas", "short_name": "Descobrir", "url": "/m/descobrir", "icons": [{ "src": "/m/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meus matches", "short_name": "Matches", "url": "/m/matches", "icons": [{ "src": "/m/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Conversas", "short_name": "Conversas", "url": "/m/conversas", "icons": [{ "src": "/m/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

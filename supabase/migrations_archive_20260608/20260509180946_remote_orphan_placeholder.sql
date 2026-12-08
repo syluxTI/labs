@@ -1,0 +1,13 @@
+-- ============================================================================
+-- Placeholder for a migration that was applied directly to the remote
+-- (production) database but never committed to this repo's migrations folder.
+-- Detected on 2026-05-09 via `supabase migration list --linked`.
+--
+-- The remote DB already has this migration recorded as applied; this empty
+-- file exists only so the Supabase CLI's migration-history check passes when
+-- pushing newer local migrations.
+--
+-- TODO: Run `supabase db pull` to retrieve the actual SQL of this migration
+-- and replace this placeholder with its real content, so future fresh local
+-- stacks (`supabase db reset`) reproduce the production schema correctly.
+-- ============================================================================

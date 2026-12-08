@@ -1,0 +1,19 @@
+-- Academia — Atividades, parte 1 de 2: só o valor novo do enum.
+--
+-- Está sozinho de propósito. `ALTER TYPE ... ADD VALUE` roda dentro de uma
+-- transação, mas o valor criado NÃO pode ser USADO na mesma transação — e o
+-- Supabase aplica cada arquivo de migração numa transação. Juntar isto com o
+-- CHECK que menciona 'atividade' daria:
+--
+--   ERROR: unsafe use of new value "atividade" of enum type avaliacao_kind
+--
+-- As constraints e as RPCs vêm no arquivo seguinte (20260820170001).
+--
+-- Contexto de produto: o que existia como `exercicio` é o quiz curto que
+-- aparece no meio do vídeo (na interface, agora, "Perguntas"). A atividade é
+-- outra coisa — a avaliação que o professor escreve, 10 questões entre
+-- múltipla escolha e cálculo, feita para ser respondida junto com a aula, com
+-- o vídeo reduzido num canto. O motor é o mesmo (avaliacoes → questoes →
+-- tentativas → respostas, corrigidas por `academia._corrigir` no servidor); o
+-- que muda é o tipo, o disparo e a tela.
+ALTER TYPE academia.avaliacao_kind ADD VALUE IF NOT EXISTS 'atividade';

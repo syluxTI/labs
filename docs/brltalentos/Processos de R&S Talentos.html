@@ -1,0 +1,1115 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Processos de R&S Talentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: faixa preta fixa com navegação por abas; conteúdo em coluna única de até 1120px; tabelas e calculadoras em cartões. */
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#F2F1EC; --fg:#121212; --muted:#5E5D57; --line:#E2E0D8;
+  --ink:#0B0B0B; --ink-fg:#F6F5F0; --accent:#FFCD01; --accent-ink:#0B0B0B; --accent-soft:#FFF4C2;
+  --good:#1E8E4E; --warn:#C98A00; --bad:#C62828;
+  --series:#8A6F00; --series-2:#9A978E;
+  --display:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#0E0E0E; --surface:#171716; --surface-2:#1F1F1D; --fg:#F3F2EE; --muted:#A8A69E; --line:#2C2C29;
+    --ink:#000000; --ink-fg:#F6F5F0; --accent:#FFCD01; --accent-ink:#0B0B0B; --accent-soft:#3A3100;
+    --good:#4CC57F; --warn:#F2B533; --bad:#FF6B6B; --series:#A8830D; --series-2:#6E6C66; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --bg:#0E0E0E; --surface:#171716; --surface-2:#1F1F1D; --fg:#F3F2EE; --muted:#A8A69E; --line:#2C2C29;
+  --ink:#000000; --ink-fg:#F6F5F0; --accent:#FFCD01; --accent-ink:#0B0B0B; --accent-soft:#3A3100;
+  --good:#4CC57F; --warn:#F2B533; --bad:#FF6B6B; --series:#A8830D; --series-2:#6E6C66; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.5rem,1.2rem + 1.6vw,2.1rem);font-weight:700}
+h2{font-size:1.25rem;font-weight:600;margin-top:2rem}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:.5rem 0;max-width:72ch}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* cabeçalho */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:var(--ink-fg)}
+.top .wrap{display:flex;flex-direction:column;gap:10px;padding-block:14px 0}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand .mark{width:30px;height:30px;flex:none}
+.brand .name{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--accent);letter-spacing:.01em}
+.brand .sub{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--ink-fg);opacity:.85}
+.brand .doc{margin-left:auto;font-size:.82rem;color:var(--ink-fg);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.brand .doc:hover{opacity:1}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-fg);opacity:.75;font:600 .86rem var(--body);padding:10px 12px;cursor:pointer;letter-spacing:.01em;white-space:nowrap}
+nav.tabs button:hover{opacity:1}
+nav.tabs button[aria-current="page"]{opacity:1;color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main .wrap{padding-block:28px 56px}
+.view[hidden]{display:none}
+.lead{font-size:1.05rem;max-width:68ch;color:var(--fg)}
+.eyebrow{font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+
+/* grades e cartões */
+.grid{display:grid;gap:14px}
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card.accent{border-color:var(--accent);background:var(--accent-soft)}
+.card h3{margin-bottom:6px}
+.card p{margin:4px 0}
+.tile{background:var(--ink);color:var(--ink-fg);border-radius:12px;padding:16px;min-width:0}
+.tile .q{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--accent)}
+.tile p{color:var(--ink-fg);opacity:.9;margin:6px 0 0;font-size:.9rem}
+ul,ol{padding-left:1.2rem;margin:.4rem 0}
+li{margin:.25rem 0}
+li::marker{color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .9rem var(--display);display:grid;place-items:center}
+
+/* tabelas */
+.tbl-wrap{overflow-x:auto;margin:.75rem 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+th{background:var(--ink);color:var(--accent);font:600 .78rem var(--display);letter-spacing:.04em;text-align:left;padding:10px 12px;vertical-align:bottom}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+th.num{text-align:right}
+td strong{font-weight:600}
+.tbl-compact{min-width:0}
+
+/* funil */
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:1rem 0}
+@media (max-width:860px){.stepper{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stepper button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:left;cursor:pointer;color:var(--fg);font:500 .82rem var(--body);min-width:0}
+.stepper button .n{display:block;font:700 1.1rem var(--display);color:var(--muted)}
+.stepper button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.stepper button[aria-pressed="true"] .n{color:var(--accent-ink);background:var(--accent);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.95rem}
+.stage{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.stage .ret{border-left:4px solid var(--accent);padding:8px 12px;background:var(--surface-2);border-radius:0 8px 8px 0;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--surface-2)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5rem 0 1rem}
+.flow .box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.84rem;font-weight:600}
+.flow .arr{color:var(--muted)}
+
+/* catálogo */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:1rem 0}
+.toolbar input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);padding:6px 12px;font:600 .8rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ind{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;display:grid;gap:6px;align-content:start}
+.ind .g{font:600 .7rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ind .n{font:600 1rem var(--display);line-height:1.25}
+.ind .row{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:.86rem}
+.ind .row b{color:var(--muted);font-weight:600}
+.ind .m{color:var(--fg);font-weight:600}
+.count{font-size:.86rem;color:var(--muted)}
+
+/* calculadoras */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.field{display:grid;gap:4px;margin-bottom:10px;min-width:0}
+.field label{font-size:.84rem;font-weight:600}
+.field .hint{font-size:.76rem;color:var(--muted)}
+.field input,.field select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;width:100%;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
+.result{display:grid;gap:10px}
+.big{font:700 2.4rem var(--display);line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font:600 .82rem var(--body);background:var(--surface-2);border:1px solid var(--line)}
+.pill.good{background:var(--good);color:#fff;border-color:transparent}
+.pill.warn{background:var(--warn);color:#111;border-color:transparent}
+.pill.bad{background:var(--bad);color:#fff;border-color:transparent}
+.pill.neutral{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.scores{display:grid;gap:6px;font-size:.84rem}
+.scores div{display:grid;grid-template-columns:1fr 54px 50px;gap:8px;align-items:center}
+.scores div span:nth-child(2),.scores div span:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:.5rem 0}
+@media (max-width:560px){.pil{grid-template-columns:1fr}}
+.pil .card{text-align:center}
+.pil .big{font-size:2rem}
+
+/* roteiros */
+.script .sh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.script .when{font-size:.78rem;color:var(--muted);margin:2px 0 0}
+.script pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.88rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0 0;overflow-x:auto}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:7px 14px;font:600 .8rem var(--body);cursor:pointer;flex:none}
+.btn:hover{filter:brightness(.95)}
+.scripts{display:grid;gap:12px}
+
+/* parecer */
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+@media (max-width:860px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.field textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:.9rem;width:100%;min-width:0;min-height:56px;resize:vertical}
+.req{display:grid;grid-template-columns:150px 1fr 120px;gap:8px;align-items:center;margin-bottom:8px;font-size:.88rem}
+@media (max-width:560px){.req{grid-template-columns:1fr}}
+.req input,.req select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;width:100%;min-width:0}
+.pilrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--surface-2)}
+.pilrow .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pilrow .ph h3{flex:1 1 auto}
+.pilrow .ph input{width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+.out pre{white-space:pre-wrap;font:inherit;font-size:.84rem;line-height:1.5;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:460px;overflow:auto;margin:0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+
+/* dashboards */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1rem 0}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.kpi .l{font-size:.78rem;color:var(--muted);line-height:1.3}
+.kpi .v{font:600 1.55rem var(--body);line-height:1.15;margin:4px 0 2px}
+.kpi .s{font-size:.76rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+.chart h3{margin-bottom:2px}
+.chart .sub{font-size:.78rem;color:var(--muted);margin:0 0 10px}
+.chart h4{font-size:.8rem;font-weight:600;margin:8px 0 2px;color:var(--muted)}
+.brow{display:grid;grid-template-columns:minmax(90px,38%) 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:.84rem}
+.brow .bl{min-width:0;overflow-wrap:anywhere}
+.btrack{position:relative;height:18px;background:var(--surface-2);border-radius:4px}
+.btrack .bar{position:absolute;left:0;top:0;height:100%;background:var(--series);border-radius:0 4px 4px 0;min-width:2px}
+.btrack .bar.g2{background:var(--series-2)}
+.btrack .tgt{position:absolute;top:-3px;width:2px;height:24px;background:var(--fg);opacity:.75}
+.brow .bv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:flex;gap:10px;align-items:flex-end;height:170px;border-bottom:1px solid var(--line);padding:18px 4px 0}
+.cols .col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.cols .bars{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.cols .cb{width:22px;max-width:40%;background:var(--series);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.cols .cb.g2{background:var(--series-2)}
+.cols .cb span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.colx{display:flex;gap:10px;padding:0 4px}
+.colx span{flex:1 1 0;text-align:center;font-size:.78rem;color:var(--muted);margin-top:6px}
+.legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted);margin:4px 0 8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--series);vertical-align:-2px;margin-right:5px}
+.legend i.g2{background:var(--series-2)}
+details.tv{margin-top:8px;font-size:.82rem}
+details.tv summary{cursor:pointer;color:var(--muted)}
+details.tv table{min-width:0;font-size:.8rem;margin-top:6px}
+.mini{width:100%;border-collapse:collapse;font-size:.84rem;min-width:0}
+.mini td{padding:5px 6px;border-top:1px solid var(--line)}
+.mini td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0}
+@media (max-width:860px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.road{grid-template-columns:1fr}}
+.phase{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);min-width:0}
+.phase:first-child{border-color:var(--accent);background:var(--accent-soft)}
+.phase .when{font-size:.8rem;color:var(--muted)}
+.phase .gate{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.82rem}
+.phase .gate b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--display)}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+footer .wrap{padding-block:18px}
+@media (prefers-reduced-motion:no-preference){.view{animation:fade .18s ease-out}}
+@keyframes fade{from{opacity:.6}to{opacity:1}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#FFCD01" stroke-width="3.4" stroke-linecap="round"><line x1="20" y1="3" x2="20" y2="37"/><line x1="20" y1="3" x2="20" y2="37" transform="rotate(36 20 20)"/><line x1="20" y1="3" x2="20" y2="37" transform="rotate(72 20 20)"/><line x1="20" y1="3" x2="20" y2="37" transform="rotate(108 20 20)"/><line x1="20" y1="3" x2="20" y2="37" transform="rotate(144 20 20)"/></g></svg>
+      <span class="name">BRL Talentos</span>
+      <span class="sub">Processos de recrutamento e seleção</span>
+      <a class="doc" href="https://claude.ai/artifact/EA5m15z7DYYj6XzgBJViBR" target="_blank" rel="noopener">Documento-base</a>
+    </div>
+    <nav class="tabs" aria-label="Seções">
+      <button data-view="inicio">Início</button>
+      <button data-view="funil">Funil em 6 etapas</button>
+      <button data-view="indicadores">Indicadores</button>
+      <button data-view="porte">Por porte</button>
+      <button data-view="recrutadoras">Recrutadoras</button>
+      <button data-view="pilares">3 pilares</button>
+      <button data-view="parecer">Parecer</button>
+      <button data-view="eb">Employer branding</button>
+      <button data-view="dash">Dashboards</button>
+      <button data-view="paineis">Painéis e rituais</button>
+      <button data-view="implantacao">Implantação</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ================= INÍCIO ================= -->
+<section class="view" id="v-inicio">
+  <p class="eyebrow">Projeto de analytics de R&S</p>
+  <h1>Cada vaga, candidato e consultora gera dados que respondem a quatro perguntas</h1>
+  <p class="lead">O recrutamento da BRL vira uma operação medida: o dado nasce na etapa, no dia em que ela acontece, e alimenta os indicadores, o scorecard das consultoras e a decisão sobre cada candidato.</p>
+  <div class="grid c4" style="margin-top:1rem">
+    <div class="tile"><div class="q">Somos rápidos?</div><p>Prazo até os finalistas, time-to-fill, dias em aberto e onde o processo trava.</p></div>
+    <div class="tile"><div class="q">Somos eficientes?</div><p>Funil por etapa, aprovação da shortlist, aceite de proposta, custo e fontes.</p></div>
+    <div class="tile"><div class="q">Acertamos a contratação?</div><p>Retenção na garantia, avaliação do gestor aos 90 dias, acurácia do parecer.</p></div>
+    <div class="tile"><div class="q">O cliente ficou satisfeito?</div><p>Satisfação por vaga, NPS de cliente e candidato, indicação e recompra.</p></div>
+  </div>
+
+  <h2>Onde se aplica</h2>
+  <div class="grid c3">
+    <div class="card"><h3>BRL Talentos</h3><p>Vagas de clientes externos (alunos BRL e PMEs do mercado), com ticket de 1 salário (piso R$ 4.000), prazo acordado e garantia contratual de 30, 60 ou 90 dias.</p></div>
+    <div class="card"><h3>Vagas internas da BRL</h3><p>Mesmo funil e mesmos indicadores, sem receita e sem garantia contratual; a experiência de 90 dias faz o papel da garantia.</p></div>
+    <div class="card"><h3>Projetos de volume</h3><p>Um cliente abre várias posições iguais. O lote recebe um ID de projeto e indicadores próprios (seção Por porte).</p></div>
+  </div>
+
+  <h2>Quem usa e para quê</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Público</th><th>O que lê</th><th>Cadência</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Consultoras (recrutadoras)</strong></td><td>Carteira própria: vagas abertas, dias em aberto contra prazo, funil por vaga, clientes sem resposta</td><td>Diária e semanal</td></tr>
+      <tr><td><strong>Coordenação de R&S</strong></td><td>Funil consolidado, scorecard das consultoras, qualidade e garantia</td><td>Semanal e mensal</td></tr>
+      <tr><td><strong>Diretoria</strong></td><td>Vagas fechadas, receita, prazo mediano, reposições em garantia, satisfação do cliente</td><td>Mensal e trimestral</td></tr>
+      <tr><td><strong>Cliente da vaga</strong></td><td>Relatório da vaga: etapas, candidatos enviados, pareceres nos 3 pilares, prazo</td><td>Por vaga</td></tr>
+    </tbody></table></div>
+
+  <h2>Princípios de leitura dos números</h2>
+  <ul>
+    <li><strong>Dono, fórmula, fonte e meta.</strong> Um indicador só existe se tem os quatro.</li>
+    <li><strong>Contagem antes de percentual.</strong> Com menos de 10 casos, mostre o número absoluto; percentual só com 10 ou mais, ou em janela móvel de 3 meses.</li>
+    <li><strong>Prazo se lê pela mediana.</strong> A média é puxada por uma vaga atípica. Média só para custo e receita.</li>
+    <li><strong>Comparar iguais.</strong> Consultoras e vagas se comparam dentro da mesma complexidade (simples, complexa, estratégica) e do mesmo porte.</li>
+    <li><strong>Velocidade nunca anda sozinha.</strong> Vai sempre ao lado de um indicador de qualidade (garantia, retenção), para não premiar pressa.</li>
+    <li><strong>O dado nasce na etapa.</strong> Registrado no dia; o funil não se reconstrói no fim do mês.</li>
+  </ul>
+  <p class="small muted">Ferramentas do projeto: este painel de processos, o documento-base no Claude Docs e a planilha Analytics_RS_BRL_Talentos.xlsx (Vagas, Candidatos, Pós-contratação, Consultoras e Dashboard).</p>
+</section>
+
+<!-- ================= FUNIL ================= -->
+<section class="view" id="v-funil" hidden>
+  <p class="eyebrow">Funil padrão e modelo de dados</p>
+  <h1>Seis etapas, uma data em cada uma; só chega ao cliente quem passa nos três pilares</h1>
+  <p class="lead">Clique em uma etapa para ver o que acontece, que dado nasce ali, quem registra e quais indicadores ela alimenta. Os três retornos (reprovação em um pilar, rodada reprovada pelo cliente e saída na garantia) são os eventos que mais custam.</p>
+  <div class="stepper" id="stepper" role="tablist" aria-label="Etapas"></div>
+  <div class="stage" id="stage"></div>
+
+  <h2>Cinco tabelas, uma linha por evento</h2>
+  <div class="grid c2">
+    <div class="card"><h3>Vagas</h3><p>Uma linha por vaga (ou por posição, em lote): cliente, tipo, cliente BRL, cargo, família, complexidade, posições, consultora, quem prospectou, origem comercial, datas (briefing, abertura, 1º envio, fechamento, cancelamento), prazo, salário, ticket, garantia, status.</p></div>
+    <div class="card"><h3>Candidatos</h3><p>Uma linha por candidato em cada vaga: fonte, entrada, triagem (data, resultado, motivo), entrevista, notas nos 3 pilares, envio e rodada, devolutiva do cliente, proposta, aceite, início, feedback dado.</p></div>
+    <div class="card"><h3>Pós-contratação</h3><p>Uma linha por contratado: início, fim da garantia, check-ins de 30, 60 e 90 dias com nota do gestor por pilar, desligamento (data, motivo, quem decidiu), reposição, satisfação do cliente.</p></div>
+    <div class="card"><h3>Financeiro e parâmetros</h3><p>Ticket, taxa de abertura e de fechamento (datas), custos diretos, comissões, imposto. Cadastros: consultoras, listas fechadas (famílias, complexidades, fontes, motivos), metas e pesos.</p></div>
+  </div>
+
+  <h2>Regras de registro</h2>
+  <ol class="steps">
+    <li>A data é a do dia em que o fato aconteceu, registrada no mesmo dia.</li>
+    <li>Motivos de reprovação, recusa e desligamento só de lista fechada: perfil técnico abaixo, perfil comportamental, fit cultural, salário acima da faixa, localização ou modelo de trabalho, disponibilidade, desistiu, aceitou outra proposta, sem retorno.</li>
+    <li>Todo candidato enviado tem parecer com nota nos três pilares. Sem nota, não há envio.</li>
+    <li>O status da vaga é único: briefing, aberta, em avaliação, finalistas enviados, em proposta, fechada, cancelada ou congelada.</li>
+    <li>Vaga em lote recebe um ID de projeto e um ID por posição, para medir o lote e cada posição.</li>
+  </ol>
+</section>
+
+<!-- ================= INDICADORES ================= -->
+<section class="view" id="v-indicadores" hidden>
+  <p class="eyebrow">Catálogo de indicadores</p>
+  <h1>Todo indicador com fórmula, meta sugerida e leitura</h1>
+  <p class="lead">As metas são pontos de partida alinhados aos compromissos do contrato (15 ou 30 dias para finalistas, garantia de 30, 60 ou 90 dias, 4 vagas por consultora); revise com três meses de dados próprios.</p>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Buscar indicador, fórmula ou leitura" aria-label="Buscar indicador">
+    <div class="chips" id="chips" role="group" aria-label="Família de indicadores"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="cat" id="cat"></div>
+</section>
+
+<!-- ================= PORTE ================= -->
+<section class="view" id="v-porte" hidden>
+  <p class="eyebrow">Análise por porte</p>
+  <h1>O porte muda a unidade de análise, não os indicadores</h1>
+  <p class="lead">Em uma vaga única se lê a vaga; em um lote de 3 a 10 posições se lê o projeto; acima de 10 posições iguais se lê o funil semanal, e só aí a estatística de percentual passa a valer.</p>
+  <div class="grid c3" style="margin-top:1rem">
+    <div class="card"><p class="eyebrow">Pequeno volume</p><h3>1 a 2 posições</h3><p>A maioria das vagas Talentos: uma gerente de clínica, um SDR, uma enfermeira coordenadora. Briefing individual, hunting, 2 a 3 finalistas por rodada.</p></div>
+    <div class="card"><p class="eyebrow">Médio volume</p><h3>3 a 10 posições</h3><p>Plano de contratações de um cliente (clínica nova com recepção, administrativo, SDR e fisioterapeuta). Faseamento, cronograma com marco por cargo, uma consultora dona do projeto.</p></div>
+    <div class="card"><p class="eyebrow">Grande volume</p><h3>Mais de 10 posições iguais</h3><p>Time comercial ou operacional inteiro, loja, central de atendimento, sazonal. Funil industrial: eliminatórios na inscrição, testes em lote, dinâmicas, admissão em turmas.</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Dimensão</th><th>Pequeno (1 a 2)</th><th>Médio (3 a 10)</th><th>Grande (10+)</th></tr></thead>
+    <tbody id="porte"></tbody>
+  </table></div>
+  <p class="small muted">Em lote, o custo por posição tende a cair (captação e testes compartilhados), mas a garantia continua individual por posição. O ganho de escala real só é conhecido depois de medir dois ou três projetos.</p>
+
+  <h2>Armadilhas estatísticas que valem para todos os portes</h2>
+  <div class="grid c2">
+    <div class="card"><h3>Percentual com base pequena</h3><p>1 recusa em 3 propostas vira 33% e assusta; mostre o número absoluto.</p></div>
+    <div class="card"><h3>Média puxada por um caso</h3><p>Uma vaga estratégica de 90 dias dobra a média de prazo; use a mediana.</p></div>
+    <div class="card"><h3>Mistura de complexidades</h3><p>Comparar uma carteira de vagas simples com uma de estratégicas pune quem pega as difíceis; separe por complexidade ou pondere.</p></div>
+    <div class="card"><h3>Olhar só o que fechou</h3><p>Canceladas e congeladas somem do funil e inflam a taxa de fechamento; meça por coorte de abertura.</p></div>
+    <div class="card"><h3>Mês de abertura contra mês de fechamento</h3><p>Vaga aberta em outubro e fechada em novembro entra nos dois. Regra: coorte de abertura para funil e prazo, mês de fechamento para receita.</p></div>
+    <div class="card"><h3>Velocidade sem qualidade</h3><p>Meta de prazo sem meta de garantia premia o envio apressado.</p></div>
+  </div>
+</section>
+
+<!-- ================= RECRUTADORAS ================= -->
+<section class="view" id="v-recrutadoras" hidden>
+  <p class="eyebrow">Avaliação das recrutadoras</p>
+  <h1>A consultora é avaliada pelo que entrega: vagas no prazo, candidatos que o cliente aprova e contratados que ficam</h1>
+  <p class="lead">O scorecard junta esses resultados em uma nota de 0 a 100, lida em média móvel de 3 meses e sempre comparando vagas da mesma complexidade. Indicadores sem dado não entram na nota: o peso aplicável é a soma dos pesos com dado.</p>
+
+  <h2>Simulador do scorecard</h2>
+  <p class="small muted">Valores de exemplo preenchidos; altere qualquer campo. Deixe em branco o que ainda não tem dado.</p>
+  <div class="calc">
+    <div class="card">
+      <div class="fields">
+        <div class="field"><label for="s_fech">Vagas fechadas no mês (pontos)</label><input id="s_fech" type="number" min="0" step="0.5" value="3"><span class="hint">Simples 1,0 · complexa 1,5 · estratégica 2,0; meta 4</span></div>
+        <div class="field"><label for="s_sla">SLA de finalistas líquido (%)</label><input id="s_sla" type="number" min="0" max="100" value="100"><span class="hint">Vagas com 1º envio no prazo, sem a espera do cliente</span></div>
+        <div class="field"><label for="s_prosp">Vagas prospectadas no mês</label><input id="s_prosp" type="number" min="0" step="1" value="3"><span class="hint">Meta 4</span></div>
+        <div class="field"><label for="s_short">Aprovação da shortlist pelo cliente (%)</label><input id="s_short" type="number" min="0" max="100" value="90"></div>
+        <div class="field"><label for="s_rod">Rodadas por vaga fechada (média)</label><input id="s_rod" type="number" min="1" step="0.1" value="1"></div>
+        <div class="field"><label for="s_gar">Garantia acionada em 12 meses (%)</label><input id="s_gar" type="number" min="0" max="100" value="0"></div>
+        <div class="field"><label for="s_gest">Avaliação do gestor aos 90 dias (1 a 5)</label><input id="s_gest" type="number" min="1" max="5" step="0.1" value="4.3"></div>
+        <div class="field"><label for="s_sat">Satisfação do cliente com a vaga (0 a 10)</label><input id="s_sat" type="number" min="0" max="10" step="0.1" value="9.5"></div>
+        <div class="field"><label for="s_fb">Feedback dado aos avaliados (%)</label><input id="s_fb" type="number" min="0" max="100" value="70"></div>
+        <div class="field"><label for="s_nps">NPS do candidato (−100 a 100)</label><input id="s_nps" type="number" min="-100" max="100" value="15"></div>
+        <div class="field"><label for="s_proc">Processo: pareceres, check-ins e dados completos (% médio)</label><input id="s_proc" type="number" min="0" max="100" value="93"></div>
+      </div>
+    </div>
+    <div class="card result" id="s_out"></div>
+  </div>
+
+  <h2>Scorecard mensal (0 a 100)</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Bloco</th><th>Indicador</th><th>Como pontuar (0 a 100)</th><th class="num">Peso</th></tr></thead>
+    <tbody id="score_tbl"></tbody>
+  </table></div>
+  <p>Nota final = soma de (pontuação × peso) ÷ soma dos pesos com dado. Faixas: <span class="pill good">85 ou mais, referência</span> <span class="pill neutral">70 a 84, esperado</span> <span class="pill warn">55 a 69, atenção</span> <span class="pill bad">abaixo de 55, crítico</span></p>
+
+  <h2>Comparar iguais: normalização por complexidade</h2>
+  <ul>
+    <li><strong>Pontos de entrega:</strong> vaga simples vale 1,0; complexa 1,5; estratégica 2,0. A meta de 4 vagas vira 4 pontos no scorecard; a comissão continua contando vagas.</li>
+    <li><strong>Prazo:</strong> cada vaga é medida contra o próprio prazo acordado (15 ou 30 dias), nunca contra uma média geral.</li>
+    <li><strong>Espera do cliente:</strong> dias aguardando devolutiva ou pagamento são descontados do prazo (SLA líquido), como o contrato prevê.</li>
+    <li><strong>Mix da carteira:</strong> a coordenação distribui as vagas para que ninguém fique só com estratégicas ou só com simples; o scorecard mostra o mix ao lado da nota.</li>
+    <li><strong>Janela:</strong> a nota do mês é informativa; a que conta é a média móvel de 3 meses, porque qualidade e garantia chegam com atraso.</li>
+  </ul>
+
+  <h2>O que mais se analisa por consultora</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Análise</th><th>Pergunta que responde</th></tr></thead>
+    <tbody>
+      <tr><td>Reprovação por pilar</td><td>Ela reprova muito em fit cultural? A régua dela está mais dura ou o briefing de cultura está fraco?</td></tr>
+      <tr><td>Tempo por etapa</td><td>Onde ela trava: triagem, agendamento, parecer ou follow-up com o cliente?</td></tr>
+      <tr><td>Família de cargo</td><td>Em que tipo de vaga ela fecha mais rápido e com mais aprovação do cliente?</td></tr>
+      <tr><td>Fontes que usa</td><td>Depende de portal ou trabalha banco próprio e hunting?</td></tr>
+      <tr><td>Acurácia do parecer</td><td>A nota que ela dá prevê a avaliação do gestor aos 90 dias?</td></tr>
+      <tr><td>Carteira ativa</td><td>Está acima de 10 pontos? Então o atraso é de capacidade, não de desempenho.</td></tr>
+    </tbody></table></div>
+
+  <h2>Rituais e feedback</h2>
+  <ol class="steps">
+    <li><strong>Semanal, 30 minutos por consultora:</strong> carteira, dias em aberto contra prazo, próximos envios, clientes sem resposta, bloqueios.</li>
+    <li><strong>Mensal, no fechamento:</strong> scorecard de todas, receita por consultora e calibração: a coordenação relê 2 pareceres de cada uma e compara com a devolutiva do cliente.</li>
+    <li><strong>Trimestral:</strong> média móvel de 3 meses, faixas, plano de desenvolvimento, revisão das metas e das réguas (o plano de comissionamento prevê revisão após 90 dias).</li>
+  </ol>
+  <p>Regras do feedback: nunca cobrar um indicador isolado; mostrar a tendência de 3 meses; separar causa BRL de causa do cliente; reconhecer qualidade antes de velocidade. Parceiras externas e freelancers usam o mesmo scorecard, com SLA, aprovação da shortlist e garantia somando 60 de peso.</p>
+</section>
+
+<!-- ================= 3 PILARES ================= -->
+<section class="view" id="v-pilares" hidden>
+  <p class="eyebrow">Metodologia de avaliação de candidatos</p>
+  <h1>Três notas independentes de 1 a 5; só é apresentado quem tem 3 ou mais nos três pilares</h1>
+  <p class="lead">Os pesos por família de cargo servem para ordenar os aprovados e escrever o parecer, nunca para compensar um pilar fraco com outro forte.</p>
+
+  <h2>Calculadora da nota do candidato</h2>
+  <div class="calc">
+    <div class="card">
+      <div class="field"><label for="p_fam">Família de cargo</label><select id="p_fam"></select></div>
+      <div class="fields">
+        <div class="field"><label for="p_c">Comportamental (1 a 5)</label><input id="p_c" type="number" min="1" max="5" step="1" value="4"></div>
+        <div class="field"><label for="p_f">Fit cultural (1 a 5)</label><input id="p_f" type="number" min="1" max="5" step="1" value="3"></div>
+        <div class="field"><label for="p_t">Técnica (1 a 5)</label><input id="p_t" type="number" min="1" max="5" step="1" value="4"></div>
+      </div>
+      <p class="small muted">Exemplo: SDR (família comercial) com notas 4, 3 e 4. Requisitos eliminatórios (registro, formação, experiência mínima) são checados antes da nota.</p>
+    </div>
+    <div class="card result" id="p_out"></div>
+  </div>
+
+  <h2>O que cada pilar avalia e com que evidência</h2>
+  <div class="grid c3">
+    <div class="card"><p class="eyebrow">Pilar 1</p><h3>Comportamental</h3><p>Perfil, competências e habilidades para os desafios reais da vaga: 4 a 6 competências definidas no briefing (orientação a resultado, comunicação, organização, proatividade, resiliência, relacionamento; liderança quando houver equipe).</p><p class="small"><strong>Instrumentos:</strong> entrevista por competências (STAR), 2 perguntas por competência; 3 a 4 testes comportamentais aplicados por psicóloga como apoio, nunca eliminatórios sozinhos; 2 referências profissionais.</p></div>
+    <div class="card"><p class="eyebrow">Pilar 2</p><h3>Fit cultural</h3><p>Valores, cultura e propósito compatíveis com a empresa contratante: 3 a 5 valores reais levantados no briefing (como se decide, ritmo, formalidade, autonomia contra processo, relação com o dono, o que a empresa não tolera) e os aprendizados do desligamento anterior.</p><p class="small"><strong>Instrumentos:</strong> perguntas situacionais ligadas a cada valor; motivadores; preferências de ambiente; checagem das condições de trabalho (sábados, home office, horário).</p></div>
+    <div class="card"><p class="eyebrow">Pilar 3</p><h3>Técnica</h3><p>Conhecimento e experiência prática exigidos pela função, inclusive registros profissionais. Requisitos eliminatórios (CRC, COREN, formação, experiência mínima) como lista de sim ou não antes da nota; depois o domínio das entregas principais da vaga.</p><p class="small"><strong>Instrumentos:</strong> prova prática ou caso (role-play de venda, análise de caso, procedimento), entrevista técnica com gestor ou especialista, portfólio, certificações, referência sobre entregas.</p></div>
+  </div>
+
+  <h2>Escala ancorada, igual para os três pilares</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="num">Nota</th><th>Comportamental</th><th>Fit cultural</th><th>Técnica</th></tr></thead>
+    <tbody>
+      <tr><td class="num"><strong>1</strong></td><td>Evidências contrárias à competência</td><td>Valores em conflito com a empresa</td><td>Não domina o essencial da função</td></tr>
+      <tr><td class="num"><strong>2</strong></td><td>Evidência fraca ou genérica, sem exemplo</td><td>Adapta-se com esforço; sinais de atrito</td><td>Domina parte; exigiria treinamento longo</td></tr>
+      <tr><td class="num"><strong>3</strong></td><td>Atende, com um exemplo concreto</td><td>Compatível; nenhum sinal de atrito</td><td>Executa a função desde o início</td></tr>
+      <tr><td class="num"><strong>4</strong></td><td>Acima do exigido, com resultados</td><td>Alinhado, com exemplos vividos</td><td>Domina e melhora processos</td></tr>
+      <tr><td class="num"><strong>5</strong></td><td>Referência: exemplos múltiplos e mensuráveis</td><td>Encaixe natural; já viveu cultura semelhante</td><td>Especialista; referência no tema</td></tr>
+    </tbody></table></div>
+
+  <h2>Pesos por família de cargo (só para ordenar aprovados)</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Família de cargo</th><th class="num">Comportamental</th><th class="num">Fit cultural</th><th class="num">Técnica</th></tr></thead>
+    <tbody id="pesos_tbl"></tbody>
+  </table></div>
+
+  <h2>Regra de decisão</h2>
+  <ol class="steps">
+    <li>Eliminatórios técnicos primeiro: registro, formação ou experiência mínima ausente encerra a avaliação.</li>
+    <li>Nota abaixo de 3 em qualquer pilar: reprovado, não é apresentado ao cliente.</li>
+    <li>Aprovados são ordenados pela nota final: 4,2 ou mais = forte recomendação; 3,5 a 4,1 = recomendado; 3,0 a 3,4 = recomendado com ressalvas, e o parecer diz quais.</li>
+    <li>Dois avaliadores sempre que possível (consultora e psicóloga, ou segunda consultora). Divergência de mais de 1 ponto em um pilar é discutida antes do envio; prevalece a evidência, não a média.</li>
+    <li>Parecer enviado ao cliente: nota por pilar, duas evidências por pilar, riscos, recomendação e pontos a validar na entrevista do cliente.</li>
+    <li>Rodada com 2 a 3 finalistas; se nenhum chega a 3 nos três pilares, a consultora reabre a captação em vez de baixar a régua.</li>
+  </ol>
+
+  <h2>Salvaguardas</h2>
+  <ul>
+    <li><strong>Fit cultural não é semelhança pessoal.</strong> Gênero, idade, filhos, religião, origem e aparência não entram em nenhuma nota. Preferências informadas pelo cliente ficam registradas como preferência, com a nota de não discriminação.</li>
+    <li><strong>As mesmas perguntas para todos</strong> os candidatos da vaga, definidas antes da primeira entrevista.</li>
+    <li><strong>Calibração mensal:</strong> 3 pareceres por consultora relidos contra a devolutiva do cliente e, aos 90 dias, contra a avaliação do gestor; âncoras ajustadas quando a diferença média passa de 0,5 ponto.</li>
+    <li><strong>Em volume:</strong> testes e prova prática em lote, nota de corte definida antes da triagem, fit cultural observado em dinâmica de grupo com roteiro, entrevista individual só para quem passou nos dois primeiros filtros.</li>
+  </ul>
+</section>
+
+<!-- ================= PARECER ================= -->
+<section class="view" id="v-parecer" hidden>
+  <p class="eyebrow">Modelo de parecer</p>
+  <h1>Parecer do candidato nos três pilares, pronto para enviar ao cliente</h1>
+  <p class="lead">Preencha os campos; nota final, aderência e recomendação seguem as mesmas regras da calculadora e da planilha. Copie o texto para o e-mail ou para o documento. O rascunho fica salvo só neste navegador.</p>
+  <div class="calc">
+    <div>
+      <div class="card">
+        <h3>Identificação</h3>
+        <div class="form-grid">
+          <div class="field"><label for="pz_cliente">Cliente</label><input id="pz_cliente" type="text" value="Clínica Horizonte (exemplo fictício)"></div>
+          <div class="field"><label for="pz_vaga">Vaga</label><input id="pz_vaga" type="text" value="SDR / pré-vendas inbound"></div>
+          <div class="field"><label for="pz_fam">Família de cargo</label><select id="pz_fam"></select></div>
+          <div class="field"><label for="pz_compl">Complexidade</label><select id="pz_compl"><option>Simples</option><option>Complexa</option><option>Estratégica</option></select></div>
+          <div class="field"><label for="pz_cons">Consultora</label><input id="pz_cons" type="text" value="Juliana Castro (exemplo)"></div>
+          <div class="field"><label for="pz_data">Data</label><input id="pz_data" type="date" value="2026-11-12"></div>
+          <div class="field"><label for="pz_rodada">Rodada e posição</label><input id="pz_rodada" type="text" value="1ª rodada · finalista 1 de 3"></div>
+          <div class="field"><label for="pz_nome">Candidato(a)</label><input id="pz_nome" type="text" value="Camila Duarte Nogueira (exemplo fictício)"></div>
+          <div class="field"><label for="pz_fonte">Fonte</label><input id="pz_fonte" type="text" value="LinkedIn"></div>
+          <div class="field"><label for="pz_pret">Pretensão e disponibilidade</label><input id="pz_pret" type="text" value="R$ 3.200 fixo mais comissão · imediata"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Requisitos eliminatórios</h3>
+        <p class="small muted">Requisito ausente encerra a avaliação: o candidato não recebe nota nos pilares nem é apresentado.</p>
+        <div class="req"><strong>Registro profissional</strong><input id="pz_r1" type="text" value="Não exigido para a vaga" aria-label="Exigência de registro"><select id="pz_a1" aria-label="Atende registro"><option>N/A</option><option>Sim</option><option>Não</option></select></div>
+        <div class="req"><strong>Formação</strong><input id="pz_r2" type="text" value="Ensino médio completo; superior em curso é diferencial" aria-label="Exigência de formação"><select id="pz_a2" aria-label="Atende formação"><option>Sim</option><option>Não</option><option>N/A</option></select></div>
+        <div class="req"><strong>Experiência mínima</strong><input id="pz_r3" type="text" value="1 ano em pré-vendas ou vendas consultivas, com WhatsApp e CRM" aria-label="Exigência de experiência"><select id="pz_a3" aria-label="Atende experiência"><option>Sim</option><option>Não</option><option>N/A</option></select></div>
+        <div class="req"><strong>Condições de trabalho</strong><input id="pz_r4" type="text" value="Presencial em Goiânia, CLT, fixo de R$ 3.000 mais comissão, sábados alternados" aria-label="Exigência de condições"><select id="pz_a4" aria-label="Atende condições"><option>Sim</option><option>Não</option><option>N/A</option></select></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Avaliação nos três pilares</h3>
+        <p class="small muted">Nota de 1 a 5 com âncoras: 1 evidências contrárias · 2 evidência fraca ou genérica · 3 atende, com um exemplo concreto · 4 acima do exigido, com resultados · 5 referência. A nota exige evidência observada, não impressão.</p>
+        <div class="pilrow"><div class="ph"><h3>Comportamental</h3><label for="pz_c" class="small">Nota</label><input id="pz_c" type="number" min="1" max="5" step="1" value="4"></div>
+          <div class="field"><label for="pz_e1c">Evidência 1</label><textarea id="pz_e1c">Entrevista STAR: reativou uma carteira de 40 leads parados em 30 dias, com cadência diária de follow-up, e agendou 12 reuniões; resultado conferido no relatório do CRM que ela apresentou.</textarea></div>
+          <div class="field"><label for="pz_e2c">Evidência 2</label><textarea id="pz_e2c">Testes comportamentais (psicóloga): alta energia, comunicação direta e foco em resultado; resiliência a recusas acima da média, coerente com o relato de metas batidas em 5 dos últimos 6 meses.</textarea></div></div>
+        <div class="pilrow"><div class="ph"><h3>Fit cultural</h3><label for="pz_f" class="small">Nota</label><input id="pz_f" type="number" min="1" max="5" step="1" value="3"></div>
+          <div class="field"><label for="pz_e1f">Evidência 1</label><textarea id="pz_e1f">Valoriza metas claras e autonomia com cobrança próxima, como na clínica (decisão rápida pelos sócios, ritmo acelerado); citou rotina de metas semanais na empresa anterior, sem sinal de atrito.</textarea></div>
+          <div class="field"><label for="pz_e2f">Evidência 2</label><textarea id="pz_e2f">Sem vivência em saúde: mostrou interesse pelo propósito da clínica, mas nenhum exemplo concreto de atendimento a cliente em momento sensível, que é o dia a dia da vaga.</textarea></div></div>
+        <div class="pilrow"><div class="ph"><h3>Técnica</h3><label for="pz_t" class="small">Nota</label><input id="pz_t" type="number" min="1" max="5" step="1" value="4"></div>
+          <div class="field"><label for="pz_e1t">Evidência 1</label><textarea id="pz_e1t">Prova prática (role-play de venda): qualificou um lead de tráfego pago em 8 minutos, com perguntas de diagnóstico, registro no CRM e proposta de próximo passo; domina cadência e qualificação (SPIN).</textarea></div>
+          <div class="field"><label for="pz_e2t">Evidência 2</label><textarea id="pz_e2t">Referência da ex-gestora confirma taxa de conversão de lead em reunião de 18% (média do time: 11%) nos últimos 6 meses e domínio de RD Station e Pipedrive.</textarea></div></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Riscos, pontos a validar e próximos passos</h3>
+        <div class="field"><label for="pz_risco">Riscos e ressalvas (uma por linha)</label><textarea id="pz_risco">Fit cultural no limite (nota 3): sem experiência em saúde nem em atendimento a pacientes em momento delicado; exige treinamento de abordagem consultiva nas primeiras semanas.
+Pretensão no teto da faixa salarial: a regra de comissão precisa estar clara na proposta para evitar frustração nos primeiros meses.
+Experiência anterior 100% remota: acompanhar a adaptação à rotina presencial e aos sábados alternados durante o período de experiência.</textarea></div>
+        <div class="field"><label for="pz_val">Pontos a validar na entrevista com o cliente (um por linha)</label><textarea id="pz_val">Pedir que simule a conversa com um lead inseguro sobre o procedimento: tom consultivo, sem pressão, respeitando o tempo de decisão do paciente.
+Confirmar a disponibilidade para os sábados alternados e para os treinamentos presenciais da clínica.
+Alinhar a expectativa de carreira (quer ser closer em 12 meses) com o plano real da empresa para a função.</textarea></div>
+        <div class="field"><label for="pz_prox">Próximos passos (um por linha)</label><textarea id="pz_prox">Entrevista com os sócios: sugestão de agenda até 19/11/2026 (candidata disponível pela manhã); a BRL confirma o horário com ela.
+Devolutiva do cliente à BRL em até 3 dias úteis após a entrevista, para não perder a candidata para outros processos.
+Se aprovada: a BRL apoia a proposta e dá a devolutiva à candidata; garantia de reposição conforme contrato (90 dias, cliente BRL).</textarea></div>
+      </div>
+    </div>
+    <div class="card result out" id="pz_out"></div>
+  </div>
+</section>
+
+<!-- ================= EMPLOYER BRANDING ================= -->
+<section class="view" id="v-eb" hidden>
+  <p class="eyebrow">Employer branding e roteiros</p>
+  <h1>Duas marcas em cada vaga: a BRL Talentos como recrutadora e a marca empregadora do cliente</h1>
+  <p class="lead">O candidato julga a BRL pela resposta, pelo respeito e pelo feedback; a marca do cliente é traduzida na vaga a partir do briefing. Os roteiros padronizam cada contato para que as duas digam a mesma coisa no anúncio, na abordagem, na entrevista, na proposta e na devolutiva.</p>
+
+  <h2>Princípios</h2>
+  <div class="grid c3">
+    <div class="card"><h3>Verdade</h3><p>Só se promete o que o cliente confirmou no briefing; o que a empresa não tolera também entra na conversa com o candidato.</p></div>
+    <div class="card"><h3>Consistência</h3><p>A mesma proposta de valor da vaga no anúncio, na abordagem, na entrevista e na proposta.</p></div>
+    <div class="card"><h3>Resposta e feedback</h3><p>Resposta em até 2 dias úteis em todo contato e devolutiva para 100% dos avaliados.</p></div>
+    <div class="card"><h3>Respeito</h3><p>Gênero, idade, filhos, religião, origem e aparência não entram em anúncio, pergunta nem devolutiva; preferências do cliente ficam registradas como preferência.</p></div>
+    <div class="card"><h3>Tom BRL Talentos</h3><p>Direto, caloroso e sem jargão, na segunda pessoa, em frases curtas, sempre assinado por uma consultora com nome.</p></div>
+    <div class="card"><h3>Vagas internas</h3><p>Mesma ficha com a proposta de valor da própria BRL: formar o empresário, day off de aniversário, recesso a cada 6 meses, plano de saúde, atendimento psicológico, plano de carreira e mentorias.</p></div>
+  </div>
+
+  <h2>Proposta de valor da vaga em cinco perguntas</h2>
+  <p class="small muted">Preenchida no briefing e reaproveitada em todos os textos da vaga.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Pergunta</th><th>O que levantar no briefing</th><th>Onde aparece</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Propósito:</strong> para que existe esta vaga?</td><td>O desafio real, por exemplo assumir o comercial para os sócios saírem da venda</td><td>Primeira frase do anúncio e da abordagem</td></tr>
+      <tr><td><strong>Crescimento:</strong> o que a pessoa aprende e para onde vai?</td><td>Treinamentos, plano de carreira, expansão prevista (nova unidade, time maior)</td><td>Bloco "o que a empresa oferece" e entrevista</td></tr>
+      <tr><td><strong>Remuneração e condições:</strong> quanto, como e quando?</td><td>Fixo, variável, benefícios, CLT ou PJ, horário, local, home office, sábados</td><td>Anúncio (faixa sempre que o cliente autorizar) e triagem</td></tr>
+      <tr><td><strong>Ambiente e cultura:</strong> como se trabalha aqui?</td><td>Valores reais, ritmo, autonomia contra processo, o que a empresa não tolera, motivos do desligamento anterior</td><td>Entrevista (fit cultural) e preparação para a entrevista com o cliente</td></tr>
+      <tr><td><strong>Liderança:</strong> com quem a pessoa vai trabalhar?</td><td>Quem é o dono ou gestor, estilo, quem decide</td><td>Abordagem e proposta</td></tr>
+    </tbody></table></div>
+
+  <h2>Pontos de contato e padrão de experiência</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Momento</th><th>Canal</th><th>Roteiro</th><th>Prazo</th><th>Indicador que mede</th></tr></thead>
+    <tbody>
+      <tr><td>Anúncio</td><td>Portal de vagas, LinkedIn, Instagram, grupos</td><td>Roteiro 2</td><td>Publicado em até 2 dias úteis após a abertura</td><td>Candidaturas por anúncio; aprovação na triagem</td></tr>
+      <tr><td>Abordagem ativa</td><td>LinkedIn, WhatsApp, banco próprio</td><td>Roteiro 3</td><td>Resposta ao candidato em 24 horas</td><td>Taxa de resposta à abordagem</td></tr>
+      <tr><td>Triagem</td><td>WhatsApp ou ligação de 5 a 10 minutos</td><td>Roteiro 4</td><td>Em até 2 dias da entrada</td><td>Aprovação na triagem; tempo entrada → triagem</td></tr>
+      <tr><td>Entrevista com a consultora</td><td>Vídeo ou presencial, 45 a 60 minutos</td><td>Roteiro 5</td><td>Até 5 dias após a triagem</td><td>Avaliados por semana; no-show</td></tr>
+      <tr><td>Testes</td><td>Link da psicóloga</td><td>Roteiro 6</td><td>48 horas para responder</td><td>Conclusão dos testes</td></tr>
+      <tr><td>Envio ao cliente</td><td>E-mail e WhatsApp</td><td>Roteiro 7</td><td>1º envio dentro do prazo acordado</td><td>SLA de finalistas; tempo de resposta do cliente</td></tr>
+      <tr><td>Entrevista com o cliente</td><td>Presencial ou vídeo</td><td>Roteiro 8</td><td>Confirmação na véspera</td><td>No-show; aprovação da shortlist</td></tr>
+      <tr><td>Proposta</td><td>Ligação e mensagem</td><td>Roteiro 9</td><td>Em até 3 dias da devolutiva</td><td>Aceite de proposta; motivos de recusa</td></tr>
+      <tr><td>Devolutiva</td><td>Mensagem ou ligação</td><td>Roteiro 10</td><td>Até 2 dias úteis da decisão</td><td>Feedback dado; NPS do candidato</td></tr>
+      <tr><td>Pós-contratação</td><td>Ligação com gestor e contratado</td><td>Roteiros 11 e 12</td><td>30, 60 e 90 dias</td><td>Retenção na garantia; NPS do cliente</td></tr>
+    </tbody></table></div>
+  <p class="small muted">Os indicadores de employer branding (taxa de resposta à abordagem, candidaturas por anúncio, comparecimento, conclusão dos testes, NPS, indicações, retorno do banco) estão no catálogo, na família "Employer branding".</p>
+
+  <h2>Roteiros, por etapa do funil</h2>
+  <p class="small muted">Colchetes marcam o que muda a cada vaga: [NOME], [CARGO], [EMPRESA], [CONSULTORA]. Copie, preencha e mantenha o tom.</p>
+  <div class="scripts" id="scripts"></div>
+</section>
+
+<!-- ================= DASHBOARDS ================= -->
+<section class="view" id="v-dash" hidden>
+  <p class="eyebrow">Dashboards</p>
+  <h1>Todas as análises de R&S em um painel</h1>
+  <p class="lead">Números da planilha de exemplo (dados fictícios), período de setembro a novembro de 2026; qualidade e garantia em 12 meses móveis. Na operação real, estes painéis são a aba Dashboard da planilha Analytics_RS_BRL_Talentos.xlsx, lida pelo período definido em Parâmetros.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="charts" id="charts"></div>
+</section>
+
+<!-- ================= PAINÉIS ================= -->
+<section class="view" id="v-paineis" hidden>
+  <p class="eyebrow">Painéis, cruzamentos e rituais</p>
+  <h1>Três painéis, um por público, cada um respondendo poucas perguntas</h1>
+  <div class="grid c3" style="margin-top:1rem">
+    <div class="card"><p class="eyebrow">Diário e semanal · consultora</p><h3>Minha carteira</h3><p>Vagas abertas com dias em aberto contra prazo (verde, amarelo, vermelho), próximo marco de cada vaga, candidatos por etapa, envios pendentes, clientes sem resposta, check-ins de garantia vencendo.</p><p class="small muted">Qual vaga vence primeiro? Onde estou travada? Qual cliente ainda não respondeu?</p></div>
+    <div class="card"><p class="eyebrow">Semanal e mensal · coordenação e RH</p><h3>Operação de R&S</h3><p>Funil consolidado do mês, vagas abertas, fechadas e canceladas, SLA cumprido, mediana de prazo por complexidade, aprovação da shortlist, aceite de proposta, garantia acionada, receita fechada e a receber, scorecard das consultoras.</p><p class="small muted">Estamos entregando no prazo? Onde o funil perde? Quem precisa de ajuda? Vamos bater a meta do mês?</p></div>
+    <div class="card"><p class="eyebrow">Mensal e trimestral · diretoria</p><h3>Diretoria</h3><p>Vagas fechadas contra a meta e contra os cenários do plano (8, 15 ou 25 por mês), receita e ticket médio, mix por origem (base BRL e mercado), retenção na garantia, NPS do cliente, pipeline ponderado, custo por contratação e margem.</p><p class="small muted">O negócio cresce com qualidade? O ecossistema BRL gera a demanda prevista? Qual é a previsão do próximo mês?</p></div>
+  </div>
+
+  <h2>Cruzamentos que mais ensinam</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Cruzamento</th><th>O que se aprende</th></tr></thead>
+    <tbody>
+      <tr><td>Complexidade e prazo até finalistas</td><td>Se as metas de 15 e 30 dias são realistas para cada tipo de vaga</td></tr>
+      <tr><td>Fonte e contratação; fonte e aprovação nos 3 pilares</td><td>Qual canal traz quem fecha vaga, não só quem se inscreve</td></tr>
+      <tr><td>Consultora e pilar de reprovação</td><td>Réguas diferentes entre consultoras; pauta de calibração</td></tr>
+      <tr><td>Família de cargo e aceite de proposta, com motivo de recusa</td><td>Em que cargos o salário proposto está fora do mercado</td></tr>
+      <tr><td>Origem comercial, ticket e garantia</td><td>O cliente BRL (90 dias de garantia) dá mais ou menos retrabalho que o cliente de mercado?</td></tr>
+      <tr><td>Tempo de resposta do cliente e time-to-fill</td><td>Quanto do prazo total é demora do cliente; argumento para o follow-up comercial</td></tr>
+      <tr><td>Nota do parecer e avaliação do gestor aos 90 dias</td><td>Se o parecer prevê o desempenho; qual pilar erra mais</td></tr>
+      <tr><td>Rodadas e satisfação do cliente</td><td>Quanto cada rodada extra custa em satisfação</td></tr>
+      <tr><td>Coorte de abertura e fechamento em 30, 60 e 90 dias</td><td>Curva de fechamento da operação; base da previsão</td></tr>
+    </tbody></table></div>
+
+  <h2>Rituais de leitura</h2>
+  <div class="grid c4">
+    <div class="card"><p class="eyebrow">Segunda-feira · 15 min</p><h3>Todas as consultoras</h3><p>Vagas em amarelo e vermelho, bloqueios, clientes sem resposta.</p></div>
+    <div class="card"><p class="eyebrow">Semanal · 30 min</p><h3>Pipeline review</h3><p>Por consultora: carteira, próximos envios, dias em aberto contra prazo.</p></div>
+    <div class="card"><p class="eyebrow">Mensal · dia 1</p><h3>Fechamento</h3><p>Mês anterior, scorecard, receita, calibração de pareceres, previsão do mês que começa.</p></div>
+    <div class="card"><p class="eyebrow">Trimestral</p><h3>Revisão</h3><p>Média móvel de 3 meses, metas e referências com dados próprios, listas e pesos.</p></div>
+  </div>
+</section>
+
+<!-- ================= IMPLANTAÇÃO ================= -->
+<section class="view" id="v-implantacao" hidden>
+  <p class="eyebrow">Governança e implantação</p>
+  <h1>O projeto nasce na planilha e migra para um sistema quando passar de 15 vagas abertas ao mesmo tempo</h1>
+  <p class="lead">Antes disso, a disciplina de registro vale mais que a ferramenta. Quatro fases em 90 dias, cada uma com um critério de passagem.</p>
+  <div class="road">
+    <div class="phase"><h3>0. Preparar</h3><div class="when">Semanas 1 e 2</div><p>Listas, metas e pesos validados; vagas abertas migradas para a planilha; consultoras treinadas no registro.</p><div class="gate"><b>Critério de passagem</b>100% das vagas abertas na planilha</div></div>
+    <div class="phase"><h3>1. Registrar</h3><div class="when">Semanas 3 a 6</div><p>Todo candidato e toda devolutiva registrados no dia; painel da carteira em uso; primeiro fechamento mensal.</p><div class="gate"><b>Critério de passagem</b>Dados completos em 95% ou mais</div></div>
+    <div class="phase"><h3>2. Medir qualidade</h3><div class="when">Meses 2 e 3</div><p>Check-ins de 30, 60 e 90 dias, NPS de candidato e cliente, primeiro scorecard com 3 meses, calibração dos pareceres.</p><div class="gate"><b>Critério de passagem</b>Scorecard trimestral apresentado</div></div>
+    <div class="phase"><h3>3. Ajustar</h3><div class="when">Mês 4 em diante</div><p>Metas e referências revistas com dados próprios; probabilidades do pipeline recalculadas; decisão sobre ATS ou CRM.</p><div class="gate"><b>Critério de passagem</b>Previsão do mês com acurácia de 80% ou mais</div></div>
+  </div>
+
+  <h2>Donos e regras</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Dado</th><th>Dono</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td>Vagas e candidatos (datas, notas, devolutivas)</td><td>Consultora da vaga</td><td>Registrado no dia; campos obrigatórios completos antes do envio ao cliente</td></tr>
+      <tr><td>Taxas de abertura e fechamento, custos e comissões</td><td>Financeiro</td><td>Data de recebimento lançada na semana; receita conta no mês de início do contratado</td></tr>
+      <tr><td>Pós-contratação (check-ins, avaliação do gestor, garantia)</td><td>Consultora, com conferência da coordenação</td><td>Check-ins de 30, 60 e 90 dias agendados no fechamento da vaga</td></tr>
+      <tr><td>Scorecard, metas e réguas</td><td>Coordenação de R&S e RH</td><td>Revisão trimestral; mudança de régua só vale para o trimestre seguinte</td></tr>
+      <tr><td>Listas fechadas e parâmetros</td><td>RH</td><td>Alteração registrada com data na aba Parâmetros</td></tr>
+      <tr><td>Dados pessoais e consentimento</td><td>RH (LGPD)</td><td>Consentimento registrado; banco de talentos só com aprovados, revisado a cada 6 meses</td></tr>
+    </tbody></table></div>
+
+  <h2>Planilha de apoio: Analytics_RS_BRL_Talentos.xlsx</h2>
+  <div class="grid c2">
+    <div class="card"><h3>Leia-me e Parâmetros</h3><p>Ordem de preenchimento, legenda (amarelo = preencher, cinza = fórmula), listas fechadas, metas de prazo por complexidade, pesos dos 3 pilares, pesos e réguas do scorecard, probabilidades do pipeline, mês de referência e janela dos painéis.</p></div>
+    <div class="card"><h3>Vagas</h3><p>Uma linha por vaga com as datas de cada marco; prazo até finalistas, time-to-fill, dias em aberto, semáforo, SLA, funil da vaga e receita são calculados.</p></div>
+    <div class="card"><h3>Candidatos e Pós-contratação</h3><p>Uma linha por candidato em cada vaga, com as notas nos 3 pilares gerando aprovação, nota final e recomendação; uma linha por contratado, com garantia, retenção, índice de qualidade e acurácia do parecer.</p></div>
+    <div class="card"><h3>Consultoras e Dashboard</h3><p>Scorecard mensal calculado para o período de referência, com pontuação por indicador, nota final e faixa; dashboard com indicadores do período, funil consolidado, resultados por complexidade e por fonte e a lista das vagas em atraso.</p></div>
+  </div>
+  <p class="small muted">Regra de ouro: só as células amarelas são preenchidas; todo o resto se recalcula. Documento-base completo: <a href="https://claude.ai/artifact/EA5m15z7DYYj6XzgBJViBR" target="_blank" rel="noopener">Projeto de Analytics de Recrutamento e Seleção</a>.</p>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">BRL Talentos · unidade de recrutamento e seleção da BRL Educação · Processos de R&S, versão de 12/11/2026. Metas sugeridas são pontos de partida; revise com três meses de dados próprios.</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt1 = n => n.toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const fmt2 = n => n.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  /* ---------- navegação por abas (hash) ---------- */
+  const VIEWS = ['inicio','funil','indicadores','porte','recrutadoras','pilares','parecer','eb','dash','paineis','implantacao'];
+  function show(v){
+    if (!VIEWS.includes(v)) v = 'inicio';
+    VIEWS.forEach(k => { const el = $('#v-' + k); if (el) el.hidden = (k !== v); });
+    $$('nav.tabs button').forEach(b => { if (b.dataset.view === v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.view;
+    if (location.hash !== '#' + v) location.hash = v; else show(v);
+  }));
+  window.addEventListener('hashchange', () => show(location.hash.replace('#','')));
+
+  /* ---------- funil ---------- */
+  const ETAPAS = [
+    {n:'1', t:'Reunião de briefing', o:'Entender a vaga, o time, a cultura e o perfil ideal com o cliente. Sai o relatório de abertura: perfil, competências, valores reais da empresa, complexidade (simples, complexa ou estratégica), salário, prazo e garantia propostos.', d:['Data do briefing','Origem comercial da vaga e quem prospectou','Complexidade e família de cargo','Preferências do cliente registradas como preferência, com a nota de não discriminação'], q:'Consultora', i:['Briefing até abertura','Conversão de briefing em abertura','Relatório de abertura no prazo'], r:null},
+    {n:'2', t:'Abertura da vaga', o:'Taxa de abertura confirmada e briefing feito: o prazo acordado começa a contar (15 dias em vaga simples, 30 em complexa ou estratégica). Enquanto a taxa não é paga, a vaga fica em briefing e não entra no prazo.', d:['Data de abertura','Prazo acordado','Ticket, número de posições, garantia (30, 60 ou 90 dias)','Consultora responsável'], q:'Consultora e financeiro', i:['Dias em aberto (aging)','Vagas abertas por origem','Receita a receber','Pipeline ponderado'], r:null},
+    {n:'3', t:'Recrutamento e triagem', o:'Busca ativa em bases próprias e canais especializados; triagem pelos critérios eliminatórios (registro, formação, experiência mínima, condições de trabalho).', d:['Data de entrada e fonte de cada candidato','Data e resultado da triagem','Motivo da reprovação, de lista fechada'], q:'Consultora', i:['Candidatos captados por vaga','Aprovação na triagem','Captação e rendimento por fonte','Custo por candidato captado'], r:null},
+    {n:'4', t:'Avaliações nos 3 pilares', o:'Entrevista por competências, perguntas situacionais de fit cultural, prova prática ou caso e testes comportamentais aplicados por psicóloga. Nota de 1 a 5 em cada pilar; abaixo de 3 em qualquer um, o candidato não é apresentado.', d:['Data da entrevista e dos testes','Nota comportamental, fit cultural e técnica','Aprovado nos três (sim ou não) e parecer escrito'], q:'Consultora e psicóloga', i:['Aprovação nos 3 pilares','Reprovação por pilar','Até o 1º aprovado nos 3 pilares','Candidatos avaliados por semana','Pareceres completos'], r:'Reprovou em um pilar: não é apresentado; a consultora volta a buscar candidatos.'},
+    {n:'5', t:'Envio de candidatos', o:'2 a 3 finalistas por rodada, com parecer nos três pilares. O cliente entrevista e devolve; a espera pelo cliente é registrada e descontada do prazo (SLA líquido).', d:['Data do 1º envio (marco do prazo) e número da rodada','Data da entrevista com o cliente','Devolutiva (aprovado, reprovado, fora do perfil, sem retorno) e motivo'], q:'Consultora', i:['Prazo até finalistas','SLA cumprido e SLA líquido','Aprovação da shortlist','Rodadas por vaga','Tempo de resposta do cliente','Enviados fora do perfil'], r:'Cliente reprova a rodada: nova rodada com 2 a 3 finalistas, no mesmo processo.'},
+    {n:'6', t:'Contratação', o:'Proposta, aceite e início. A vaga fecha no dia em que o contratado começa; a taxa de fechamento é cobrada e a garantia passa a contar.', d:['Data da proposta e da resposta','Resultado da proposta e motivo de recusa','Data de início = fechamento da vaga','Taxa de fechamento recebida'], q:'Consultora e financeiro', i:['Time-to-fill','Tempo da BRL','Time-to-hire','Aceite de proposta','Receita fechada','Margem por vaga'], r:'Proposta recusada: outro finalista da rodada, ou nova rodada.'},
+    {n:'G', t:'Garantia de 30, 60 ou 90 dias', o:'Check-ins de 30, 60 e 90 dias com o gestor, com nota por pilar. Se o profissional sai dentro da garantia, a vaga é reposta uma única vez, sem nova cobrança.', d:['Check-ins feitos e nota do gestor por pilar','Data e motivo do desligamento, quem decidiu','Reposição acionada e data da reposição','Satisfação do cliente (0 a 10)'], q:'Consultora, com conferência da coordenação', i:['Retenção na garantia','Garantia acionada','Avaliação do gestor aos 90 dias','Acurácia do parecer','Índice de qualidade da contratação','Tempo de reposição'], r:'Saiu dentro da garantia: reposição única, sem nova cobrança; o registro diz qual pilar falhou.'}
+  ];
+  let etapa = 0;
+  function renderStepper(){
+    $('#stepper').innerHTML = ETAPAS.map((e, i) => `<button type="button" role="tab" aria-pressed="${i===etapa}" data-i="${i}"><span class="n">${esc(e.n)}</span>${esc(e.t)}</button>`).join('');
+    $$('#stepper button').forEach(b => b.addEventListener('click', () => { etapa = +b.dataset.i; renderStepper(); renderStage(); }));
+  }
+  function renderStage(){
+    const e = ETAPAS[etapa];
+    const ret = e.r ? `<div class="ret"><strong>Retorno:</strong> ${esc(e.r)}</div>` : '';
+    $('#stage').innerHTML = `
+      <div class="card">
+        <p class="eyebrow">${e.n === 'G' ? 'Pós-contratação' : 'Etapa ' + esc(e.n)}</p>
+        <h3>${esc(e.t)}</h3>
+        <p>${esc(e.o)}</p>
+        ${ret}
+      </div>
+      <div class="card accent">
+        <p class="eyebrow">Dado que nasce aqui</p>
+        <ul>${e.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="small"><strong>Quem registra:</strong> ${esc(e.q)}</p>
+        <p class="eyebrow" style="margin-top:10px">Indicadores que alimenta</p>
+        <div class="tags">${e.i.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+      </div>`;
+  }
+
+  /* ---------- catálogo de indicadores ---------- */
+  const GRUPOS = {tempo:'Tempo e velocidade', funil:'Funil e conversão', qualidade:'Qualidade da contratação', custo:'Custo e receita', fontes:'Fontes e origem', experiencia:'Experiência e oferta', capacidade:'Capacidade e SLA', previsao:'Previsibilidade', diversidade:'Diversidade e conformidade', eb:'Employer branding'};
+  const IND = [
+    ['tempo','Prazo até finalistas (dias corridos)','Data do 1º envio de candidatos menos data de abertura','Até 15 em vaga simples; até 30 em complexa ou estratégica','É o compromisso contratual. Lido por vaga e como % de vagas no prazo.'],
+    ['tempo','Time-to-fill (dias)','Data de início do contratado menos data de abertura','Mediana até 30 simples; 45 complexa; 60 estratégica','Tempo total que o cliente espera, incluindo o tempo dele.'],
+    ['tempo','Tempo da BRL (dias)','Time-to-fill menos dias aguardando resposta ou pagamento do cliente','Mediana até 20 simples; 30 complexa','Separa a demora da BRL da demora do cliente, como o contrato prevê.'],
+    ['tempo','Tempo de resposta do cliente (dias)','Data da devolutiva menos data do envio, por rodada','Até 3','Cliente lento perde candidato; vira pauta de follow-up.'],
+    ['tempo','Time-to-hire (dias)','Data do aceite menos data de entrada do candidato contratado','Até 20','Ritmo do processo para quem foi contratado; candidato bom não espera.'],
+    ['tempo','Briefing até abertura (dias)','Data de abertura menos data do briefing','Até 7','Mede a conversão comercial da proposta em pagamento.'],
+    ['tempo','Tempo por etapa (dias)','Dias entre marcos consecutivos de cada candidato: entrada, triagem, entrevista, envio, devolutiva, proposta, início','Triagem até 2; entrevista até 5 após a triagem; proposta até 3 após a devolutiva','Mostra em que etapa o processo trava, por consultora e por vaga.'],
+    ['tempo','Até o 1º aprovado nos 3 pilares (dias)','Data da 1ª aprovação menos data de abertura','Até 10 simples; 20 complexa','Antecipa se o prazo de finalistas vai ser cumprido.'],
+    ['tempo','Dias em aberto (aging)','Hoje menos data de abertura, para cada vaga aberta','Amarelo a 80% do prazo; vermelho acima do prazo','Lido todo dia pela consultora. Depois do 1º envio, o prazo de referência passa a ser a meta de time-to-fill.'],
+    ['tempo','Vagas em atraso (%)','Vagas abertas com dias em aberto acima do prazo, dividido por vagas abertas','0','Quantas promessas estão vencidas agora.'],
+    ['tempo','Tempo de reposição em garantia (dias)','Data de início do substituto menos data do desligamento','Até o prazo original da vaga','A reposição não tem nova cobrança; cada dia dela é custo.'],
+    ['tempo','Tempo até o feedback ao candidato (dias úteis)','Data do feedback menos data da decisão','Até 2','Experiência do candidato e marca BRL.'],
+    ['funil','Candidatos captados por vaga','Candidatos que entraram dividido por vagas','30 a 80 em vaga simples; 15 a 40 em complexa (hunting)','Volume de atração; abaixo disso a vaga ou o canal está fraco.'],
+    ['funil','Aprovação na triagem (%)','Aprovados na triagem dividido por captados','20 a 35','Muito alta, o filtro está frouxo; muito baixa, a captação erra o alvo.'],
+    ['funil','Aprovação nos 3 pilares (%)','Aprovados nos três dividido por avaliados','30 a 50','Rigor da avaliação; acima de 70 o filtro não filtra.'],
+    ['funil','Reprovação por pilar (%)','Reprovados em cada pilar dividido por avaliados','Nenhum pilar acima de 50','O pilar que mais corta aponta o problema: fit cultural alto = briefing de cultura fraco ou captação errada.'],
+    ['funil','Finalistas por vaga','Enviados ao cliente dividido por vagas','2 a 3 por rodada (padrão BRL)','Funil estreito é escolha; mais que 5 é insegurança no parecer.'],
+    ['funil','Rodadas por vaga','Número de envios até o fechamento','1','Duas ou mais rodadas = perfil mal lido no briefing ou cliente mudou a vaga.'],
+    ['funil','Aprovação da shortlist pelo cliente (%)','Enviados que o cliente chamou para entrevista dividido por enviados','70 ou mais','Acurácia do perfil; o indicador de qualidade da consultora mais rápido de obter.'],
+    ['funil','Entrevista do cliente para proposta (%)','Propostas feitas dividido por entrevistados pelo cliente','40 ou mais','Se o cliente entrevista e não propõe, faltou alinhamento de expectativa.'],
+    ['funil','Aceite de proposta (%)','Propostas aceitas dividido por propostas feitas','85 ou mais','Atratividade da vaga (salário, modelo) e condução da oferta.'],
+    ['funil','Candidatos por contratação','Captados dividido por contratados','25 a 60','Esforço real de uma vaga; base para custo e capacidade.'],
+    ['funil','Desistência por etapa (%)','Candidatos que desistiram na etapa dividido por candidatos que entraram na etapa','Até 10 por etapa','Onde o candidato abandona: demora, proposta fraca, experiência ruim.'],
+    ['funil','Sem retorno, ghosting (%)','Candidatos que pararam de responder dividido por ativos na etapa','Até 10','Sinal de processo lento ou de comunicação fraca.'],
+    ['funil','Vagas fechadas na coorte (%)','Vagas fechadas em até 60 dias dividido por vagas abertas no mês','85 ou mais','Das vagas abertas em setembro, quantas fecharam em 60 dias.'],
+    ['funil','Vagas canceladas ou congeladas (%)','Canceladas mais congeladas dividido por abertas','Até 10','Cliente desistiu: olhar origem comercial e briefing.'],
+    ['qualidade','Retenção na garantia (%)','Contratados ativos ao fim da garantia dividido por contratados com garantia vencida','90 ou mais','Por complexidade e por consultora, em 12 meses móveis.'],
+    ['qualidade','Garantia acionada (%)','Reposições acionadas dividido por contratações','Até 10','Cada acionamento custa uma vaga inteira sem receita.'],
+    ['qualidade','Desligamento na garantia por motivo','Contagem por motivo: pediu demissão, desempenho, comportamento, vaga mudou, cliente reestruturou','Erro de seleção em até 5% das contratações','Separa erro de seleção (qual pilar falhou) de causa do cliente, que o contrato exclui da garantia.'],
+    ['qualidade','Avaliação do gestor aos 30, 60 e 90 dias (1 a 5)','Média das notas do gestor em cada pilar','4,0 ou mais aos 90 dias','Mostra se o parecer acertou e em qual pilar erra mais.'],
+    ['qualidade','Acurácia do parecer (pontos)','Diferença entre a nota da consultora e a nota do gestor aos 90 dias, por pilar','Diferença média até 0,5','Nosso parecer prevê o desempenho? Base da calibração mensal.'],
+    ['qualidade','Índice de qualidade da contratação (0 a 100)','Média de: ficou até o fim da garantia (100 ou 0), avaliação do gestor (nota ÷ 5 × 100) e satisfação do cliente (nota ÷ 10 × 100)','85 ou mais','Um número só por contratação, por consultora e por período.'],
+    ['qualidade','Retenção aos 6 e 12 meses (%)','Contratados ativos aos 6 e 12 meses dividido por contratados','80 ou mais aos 12 meses','Pós-garantia; depende de o cliente responder ao check-in.'],
+    ['qualidade','Enviados fora do perfil (%)','Enviados que o cliente classificou como fora do perfil dividido por enviados','Até 15','Reclamação precoce de qualidade; alimenta o scorecard.'],
+    ['qualidade','Reabertura de vaga (%)','Vagas reabertas em até 12 meses pelo mesmo motivo dividido por fechadas','Até 5','Inclui saídas depois da garantia; sinal de perfil ou de cliente problemático.'],
+    ['qualidade','Reposição bem-sucedida (%)','Reposições cujo substituto passou da garantia dividido por reposições','100','A segunda chance não pode falhar.'],
+    ['qualidade','Satisfação do cliente com a vaga (0 a 10)','Nota única pedida no fechamento e aos 90 dias','9 ou mais','Também entra no NPS do cliente.'],
+    ['qualidade','Vagas internas: aprovação na experiência (%)','Aprovados ao fim do contrato de experiência dividido por admitidos','90 ou mais','Mesma lógica da garantia, para a própria BRL.'],
+    ['custo','Receita fechada no mês (R$)','Soma dos tickets das vagas fechadas no mês','Cenários do plano: 8, 15 ou 25 vagas por mês','A vaga conta no mês do início do contratado.'],
+    ['custo','Receita a receber (R$)','Taxas de fechamento pendentes das vagas abertas mais taxas de abertura pendentes','Acompanhar','É o pipeline financeiro; vaga em briefing não entra.'],
+    ['custo','Ticket médio (R$)','Receita fechada dividido por vagas fechadas','R$ 5.000 ou mais','Por complexidade e por origem comercial.'],
+    ['custo','Custo direto por contratação (R$)','Anúncios, testes e psicóloga, ferramentas e horas da consultora, dividido por contratações','Até 25% do ticket','Horas da consultora valem pelo custo-hora.'],
+    ['custo','Custo total por contratação (R$)','Custo direto mais comissões (prospecção e fechamento) mais imposto','Até 45% do ticket','Base da margem.'],
+    ['custo','Margem por vaga (R$ e %)','Ticket menos custo total','55% ou mais','Vaga com 2 rodadas ou reposição derruba a margem.'],
+    ['custo','Custo da garantia (R$)','Custo direto das reposições sem cobrança no período','Até 5% da receita','É o preço da qualidade que faltou.'],
+    ['custo','Custo por candidato captado e por finalista (R$)','Custo de atração dividido por captados; custo total dividido por enviados','Acompanhar por canal','Útil em volume, quando o anúncio pago pesa.'],
+    ['custo','Receita por consultora (R$ por mês)','Soma dos tickets fechados pela consultora','4 vagas vezes o ticket médio','Lido com o scorecard, nunca sozinho.'],
+    ['custo','Inadimplência (%)','Taxas de fechamento não pagas em 30 dias dividido por vagas fechadas','0','O contrato condiciona a garantia ao pagamento.'],
+    ['fontes','Captação por fonte (%)','Captados pela fonte dividido por captados','Nenhuma fonte acima de 60','Dependência de um canal é risco.'],
+    ['fontes','Contratação por fonte, source of hire (%)','Contratados vindos da fonte dividido por contratados','Banco próprio 25 ou mais; indicação 20 ou mais','De onde vem quem fecha vaga.'],
+    ['fontes','Rendimento da fonte (%)','Contratados da fonte dividido por captados da fonte','Hunting e indicação altos; portal baixo','A fonte que mais traz não é a que mais fecha.'],
+    ['fontes','Aprovação nos 3 pilares por fonte (%)','Aprovados dividido por avaliados, por fonte','Comparar entre fontes','Qualidade do candidato por canal.'],
+    ['fontes','Custo por contratação por fonte (R$)','Custo do canal dividido por contratados do canal','Comparar','Decide onde investir o anúncio.'],
+    ['fontes','Prazo até finalistas por fonte (dias)','Mediana do prazo nas vagas em que a fonte deu o contratado','Comparar','Banco próprio deve ser a fonte mais rápida.'],
+    ['fontes','Reuso do banco de talentos (%)','Contratados vindos de candidato já avaliado em outra vaga dividido por contratados','25 ou mais','Quanto o banco já paga a captação.'],
+    ['fontes','Banco de talentos: tamanho e idade','Candidatos aprovados nos 3 pilares e não contratados; meses desde a última atualização','Idade média até 6 meses','Banco velho não fecha vaga.'],
+    ['fontes','Vagas abertas por origem comercial','Contagem: base BRL (alunos), indicação de cliente, evento, inbound, outbound','Acompanhar','Mostra se o ecossistema BRL gera a demanda prevista.'],
+    ['fontes','Conversão de briefing em abertura (%)','Vagas abertas dividido por briefings feitos, por origem','Acompanhar','Proposta que não vira pagamento.'],
+    ['fontes','Ticket médio por origem (R$)','Receita dividido por vagas fechadas, por origem','Comparar','Origem com ticket baixo e garantia de 90 dias (cliente BRL) exige mais acerto.'],
+    ['fontes','Clientes recorrentes (%)','Clientes com 2 ou mais vagas dividido por clientes','Acompanhar','Recompra é o sinal de qualidade mais barato.'],
+    ['experiencia','NPS do candidato','% de promotores (9 e 10) menos % de detratores (0 a 6), entre todos que chegaram à entrevista','50 ou mais','Por consultora e por etapa em que o candidato saiu.'],
+    ['experiencia','Feedback dado (%)','Candidatos avaliados que receberam devolutiva dividido por avaliados','100','Compromisso do método: parecer sincero sobre contratar ou não.'],
+    ['experiencia','Falta em entrevista, no-show (%)','Entrevistas não comparecidas dividido por agendadas','Até 10','Alto em volume e em vagas operacionais; confirmar na véspera.'],
+    ['experiencia','Desistência no processo (%)','Candidatos que desistiram dividido por ativos','Até 10','Motivo registrado: demora, salário, outra proposta.'],
+    ['experiencia','Motivos de recusa da proposta','Contagem por motivo: salário, contraproposta, outra oferta, modelo de trabalho, localização, desistiu','Salário em até 30% das recusas','Salário como motivo principal pede correção no briefing.'],
+    ['experiencia','Aceitou e não iniciou (%)','Aceites sem início dividido por aceites','Até 5','Risco entre o aceite e o primeiro dia; manter contato semanal.'],
+    ['experiencia','NPS do cliente','Mesma pergunta, feita no fechamento e aos 90 dias','70 ou mais','Cliente BRL e cliente de mercado lidos em separado.'],
+    ['experiencia','Satisfação com o processo (1 a 5)','Nota do cliente para clareza do relatório de abertura, qualidade dos pareceres, comunicação e prazo','4,5 ou mais','Diferente da satisfação com o contratado.'],
+    ['experiencia','Cliente respondido em até 3 dias (%)','Devolutivas do cliente em até 3 dias dividido por envios','80 ou mais','Cliente lento é risco de perder o finalista; vira pauta comercial.'],
+    ['experiencia','Indicação por cliente (%)','Clientes que indicaram outro cliente dividido por clientes atendidos','20 ou mais','Prova social e origem comercial mais barata.'],
+    ['experiencia','Reclamações por vaga','Contagem e tipo: prazo, perfil, comunicação, cobrança','0','Toda reclamação vira item no scorecard.'],
+    ['capacidade','Carteira ativa por consultora (pontos)','Vagas abertas atribuídas, ponderadas: simples 1,0; complexa 1,5; estratégica 2,0','6 a 10 pontos','Acima disso o prazo cai; abaixo há capacidade ociosa.'],
+    ['capacidade','Vagas fechadas por consultora no mês','Contagem, e também em pontos ponderados','Meta do plano: 4','Mesma meta do comissionamento.'],
+    ['capacidade','Vagas prospectadas por consultora no mês','Vagas formalizadas (taxa de abertura paga) trazidas pela consultora','Meta do plano: 4','Base da comissão de prospecção.'],
+    ['capacidade','Entrada e saída de vagas','Vagas abertas no mês menos fechadas e canceladas','Saldo zero ou negativo em 3 meses','Backlog crescendo = contratar ou redistribuir.'],
+    ['capacidade','Candidatos avaliados por semana','Entrevistas e testes concluídos por consultora','10 a 15','Produtividade da etapa mais cara.'],
+    ['capacidade','Vagas por família de cargo por consultora','Distribuição da carteira','Especialização visível','Mostra quem é melhor em quê.'],
+    ['capacidade','SLA de finalistas cumprido (%)','Vagas com 1º envio dentro do prazo acordado dividido por vagas com envio no período','90 ou mais','Indicador de entrega número um.'],
+    ['capacidade','SLA líquido (%)','Mesmo cálculo, descontando os dias de espera pelo cliente e pelo pagamento','95 ou mais','O contrato permite descontar a demora do cliente.'],
+    ['capacidade','Pareceres completos (%)','Enviados com nota nos 3 pilares e parecer escrito dividido por enviados','100','Compromisso do contrato.'],
+    ['capacidade','Check-ins de garantia feitos (%)','Check-ins de 30, 60 e 90 dias realizados dividido por devidos','100','Sem check-in, a qualidade não é medida.'],
+    ['capacidade','Relatório de abertura no prazo (%)','Relatórios emitidos em até 2 dias úteis após o briefing dividido por briefings','100','Primeira entrega ao cliente.'],
+    ['capacidade','Dados completos (%)','Vagas e candidatos com todos os campos obrigatórios dividido por total','95 ou mais','Qualidade do dado é pré-requisito dos outros indicadores.'],
+    ['previsao','Acurácia da previsão de fechamentos (%)','1 menos o erro absoluto entre previsto no dia 1 e realizado, dividido pelo previsto','80 ou mais','Previsão feita pela consultora, vaga a vaga.'],
+    ['previsao','Pipeline ponderado (vagas e R$)','Soma das vagas abertas vezes a probabilidade de fechar em 30 dias no status atual: briefing 10%, aberta 20%, em avaliação 40%, finalistas enviados 70%, em proposta 90%','Cobrir a meta do mês','As probabilidades passam a vir do histórico próprio depois de 3 meses.'],
+    ['previsao','Vagas fechadas no prazo previsto (%)','Fechadas até a data prevista pela consultora dividido por fechadas','70 ou mais','Mede a leitura de cada consultora sobre a própria carteira.'],
+    ['diversidade','Composição do funil por etapa','% por gênero, faixa etária e PCD (dados autodeclarados e opcionais) em captados, avaliados, enviados e contratados','Acompanhar','Queda forte entre etapas aponta viés no filtro, não na captação.'],
+    ['diversidade','Preferências sensíveis registradas como preferência (%)','Vagas com a nota de não discriminação no relatório de abertura dividido por vagas com preferência informada','100','Prática já adotada nos relatórios de abertura da BRL.'],
+    ['diversidade','Consentimento LGPD (%)','Candidatos com consentimento registrado para uso no banco dividido por candidatos','100','Condição para o banco de talentos.'],
+    ['eb','Taxa de resposta à abordagem (%)','Candidatos que responderam dividido por abordados','40 ou mais','Mensagem e vaga atrativas; abaixo disso, rever o gancho e a faixa salarial.'],
+    ['eb','Candidaturas por anúncio e por canal','Captados por anúncio, por canal','30 a 80 em vaga simples','Compara canais; anúncio com salário converte mais.'],
+    ['eb','Conclusão da inscrição (%)','Concluíram dividido por iniciaram, quando o canal mede','70 ou mais','Formulário longo demais.'],
+    ['eb','Comparecimento às entrevistas (%)','Compareceram dividido por agendadas','90 ou mais','Confirmação na véspera; o oposto do no-show.'],
+    ['eb','Conclusão dos testes em 48 horas (%)','Concluíram dividido por convidados','85 ou mais','Convite claro e prazo curto.'],
+    ['eb','Indicações de candidatos (%)','Captados indicados por outro candidato dividido por captados','10 ou mais','Quem passou pelo processo recomenda.'],
+    ['eb','Retorno do banco (%)','Candidatos do banco que aceitam participar de nova vaga dividido por convidados','60 ou mais','O banco confia na BRL.'],
+    ['eb','Avaliação pública da BRL Talentos','Nota média como recrutadora em Google e LinkedIn, quando houver','4,5 ou mais','Reputação; responder a toda avaliação.']
+  ];
+  let grupo = 'todos', busca = '';
+  function renderChips(){
+    const keys = ['todos'].concat(Object.keys(GRUPOS));
+    $('#chips').innerHTML = keys.map(k => `<button type="button" class="chip" aria-pressed="${k===grupo}" data-g="${k}">${k==='todos' ? 'Todos' : esc(GRUPOS[k])}</button>`).join('');
+    $$('#chips .chip').forEach(b => b.addEventListener('click', () => { grupo = b.dataset.g; renderChips(); renderCat(); }));
+  }
+  function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  function renderCat(){
+    const q = norm(busca.trim());
+    const rows = IND.filter(r => (grupo==='todos' || r[0]===grupo) && (!q || norm(r.slice(1).join(' ')).includes(q)));
+    $('#count').textContent = rows.length === IND.length ? `${IND.length} indicadores` : `${rows.length} de ${IND.length} indicadores`;
+    $('#cat').innerHTML = rows.map(r => `<div class="ind"><div class="g">${esc(GRUPOS[r[0]])}</div><div class="n">${esc(r[1])}</div><div class="row"><b>Cálculo</b><span>${esc(r[2])}</span></div><div class="row"><b>Meta</b><span class="m">${esc(r[3])}</span></div><div class="row"><b>Leitura</b><span>${esc(r[4])}</span></div></div>`).join('') || '<p class="muted">Nenhum indicador com esse termo.</p>';
+  }
+  $('#q').addEventListener('input', e => { busca = e.target.value; renderCat(); });
+
+  /* ---------- porte ---------- */
+  const PORTE = [
+    ['Unidade de análise','A vaga','O projeto (lote) e cada posição dentro dele','A coorte semanal de candidatos e a curva de preenchimento'],
+    ['Como é gerido','Briefing individual, hunting, 2 a 3 finalistas por rodada','Plano de faseamento (ordem de abertura por perfil), cronograma com marco por cargo, uma consultora dona do projeto','Funil industrial: critérios eliminatórios na inscrição, testes em lote, dinâmicas e entrevistas coletivas, admissão em turmas'],
+    ['Indicadores prioritários','Prazo até finalistas, aprovação da shortlist, aceite de proposta, retenção na garantia, satisfação do cliente','Posições preenchidas sobre planejadas (fill rate), marcos no prazo, reuso de candidatos entre posições, custo por posição do lote, tempo por posição comparado à vaga unitária','Candidatos processados por dia, comparecimento por etapa, conversão por canal, custo por candidato captado, fill rate semanal contra a curva planejada, saída nos primeiros 30 dias, NPS do candidato'],
+    ['Estatística','Contagens e prazos individuais; percentual só na soma de 10 ou mais vagas (trimestre)','Percentual por projeto quando houver 30 ou mais candidatos; comparar com o histórico da família de cargo','Percentuais e limites de controle por semana; amostragem de qualidade (10% dos pareceres relidos por uma consultora sênior)'],
+    ['Janela de leitura','Trimestre móvel; nunca mês contra mês','Vida do projeto, com corte semanal','Semana, com acumulado do projeto'],
+    ['Três pilares','Entrevista individual completa; 2 avaliadores quando possível','Mesma régua para todas as posições do lote; candidato avaliado uma vez pode ser aproveitado em outra posição da mesma família','Nota de corte definida antes; testes e prova prática em lote; fit cultural em dinâmica de grupo com observador; entrevista individual só para quem passou'],
+    ['Ritual','Pipeline semanal da consultora','Reunião de projeto semanal com o cliente (marcos, bloqueios)','Reunião diária de funil nas semanas de pico'],
+    ['Armadilha típica','Tirar conclusão de 2 ou 3 casos','Abrir tudo de uma vez e estourar a capacidade da consultora','Medir só volume e esquecer qualidade: alta saída nos primeiros 30 dias']
+  ];
+  $('#porte').innerHTML = PORTE.map(r => `<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+  /* ---------- scorecard ---------- */
+  const SC = [
+    {k:'fech', bloco:'Entrega', nome:'Vagas fechadas no mês contra a meta de 4, em pontos ponderados por complexidade', regua:'Pontos dividido pela meta, vezes 100, limitado a 100', peso:15},
+    {k:'sla', bloco:'Entrega', nome:'SLA de finalistas cumprido (líquido, sem a espera do cliente)', regua:'90% ou mais = 100; 75 a 89 = 70; 60 a 74 = 40; abaixo de 60 = 0', peso:15},
+    {k:'prosp', bloco:'Entrega', nome:'Vagas prospectadas no mês contra a meta de 4', regua:'Prospectadas dividido pela meta, vezes 100, limitado a 100', peso:5},
+    {k:'short', bloco:'Qualidade', nome:'Aprovação da shortlist pelo cliente', regua:'70% ou mais = 100; 50 a 69 = 60; abaixo de 50 = 20', peso:10},
+    {k:'rod', bloco:'Qualidade', nome:'Rodadas por vaga fechada', regua:'1 rodada = 100; até 2 = 60; acima de 2 = 20', peso:5},
+    {k:'gar', bloco:'Qualidade', nome:'Garantia acionada (12 meses móveis)', regua:'0% = 100; até 10% = 70; até 20% = 30; acima = 0', peso:10},
+    {k:'gest', bloco:'Qualidade', nome:'Avaliação do gestor aos 90 dias (média dos 3 pilares)', regua:'Nota dividido por 5, vezes 100', peso:10},
+    {k:'sat', bloco:'Relacionamento', nome:'Satisfação do cliente com a vaga (0 a 10)', regua:'Nota vezes 10', peso:10},
+    {k:'fbnps', bloco:'Relacionamento', nome:'Feedback dado a 100% dos avaliados e NPS do candidato', regua:'Feedback 100% = 50 pontos; NPS 50 ou mais = 50 pontos', peso:10},
+    {k:'proc', bloco:'Processo', nome:'Pareceres completos, check-ins feitos e dados completos', regua:'Média dos três percentuais', peso:10}
+  ];
+  $('#score_tbl').innerHTML = SC.map(r => `<tr><td>${esc(r.bloco)}</td><td>${esc(r.nome)}</td><td>${esc(r.regua)}</td><td class="num">${r.peso}</td></tr>`).join('');
+  function val(id){ const v = $('#' + id).value; if (v === '' || v === null) return null; const n = Number(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function scores(){
+    const fech = val('s_fech'), sla = val('s_sla'), prosp = val('s_prosp'), short = val('s_short'), rod = val('s_rod'), gar = val('s_gar'), gest = val('s_gest'), sat = val('s_sat'), fb = val('s_fb'), nps = val('s_nps'), proc = val('s_proc');
+    const S = {};
+    S.fech = fech === null ? null : Math.min(100, fech / 4 * 100);
+    S.sla = sla === null ? null : (sla >= 90 ? 100 : sla >= 75 ? 70 : sla >= 60 ? 40 : 0);
+    S.prosp = prosp === null ? null : Math.min(100, prosp / 4 * 100);
+    S.short = short === null ? null : (short >= 70 ? 100 : short >= 50 ? 60 : 20);
+    S.rod = rod === null ? null : (rod <= 1 ? 100 : rod <= 2 ? 60 : 20);
+    S.gar = gar === null ? null : (gar === 0 ? 100 : gar <= 10 ? 70 : gar <= 20 ? 30 : 0);
+    S.gest = gest === null ? null : gest / 5 * 100;
+    S.sat = sat === null ? null : sat * 10;
+    S.fbnps = (fb === null && nps === null) ? null : (fb === null ? 0 : Math.min(50, fb / 100 * 50)) + (nps === null ? 0 : Math.min(50, Math.max(0, nps)));
+    S.proc = proc === null ? null : proc;
+    return S;
+  }
+  function faixa(n){ return n >= 85 ? ['Referência','good'] : n >= 70 ? ['Esperado','neutral'] : n >= 55 ? ['Atenção','warn'] : ['Crítico','bad']; }
+  function renderScore(){
+    const S = scores(); let soma = 0, pesoAp = 0;
+    SC.forEach(r => { if (S[r.k] !== null) { soma += S[r.k] * r.peso; pesoAp += r.peso; } });
+    const nota = pesoAp ? soma / pesoAp : null;
+    const fx = nota === null ? null : faixa(nota);
+    $('#s_out').innerHTML = `
+      <p class="eyebrow">Nota final da consultora</p>
+      <div class="big">${nota === null ? '–' : Math.round(nota)}</div>
+      ${fx ? `<div><span class="pill ${fx[1]}">${fx[0]}</span> <span class="small muted">peso aplicável ${pesoAp} de 100</span></div>` : '<p class="muted">Preencha ao menos um indicador.</p>'}
+      <div class="bar" aria-hidden="true"><i style="width:${nota === null ? 0 : Math.max(0, Math.min(100, nota))}%"></i></div>
+      <div class="scores">
+        <div><span class="small muted">Indicador</span><span class="small muted">Pontos</span><span class="small muted">Peso</span></div>
+        ${SC.map(r => `<div><span>${esc(r.nome.split(' (')[0].split(' contra')[0])}</span><span>${S[r.k] === null ? '<span class="muted">sem dado</span>' : Math.round(S[r.k])}</span><span>${r.peso}</span></div>`).join('')}
+      </div>
+      <p class="small muted">Faixas: 85 ou mais referência; 70 a 84 esperado; 55 a 69 atenção; abaixo de 55 crítico. A nota que conta é a média móvel de 3 meses.</p>`;
+  }
+  ['s_fech','s_sla','s_prosp','s_short','s_rod','s_gar','s_gest','s_sat','s_fb','s_nps','s_proc'].forEach(id => $('#' + id).addEventListener('input', renderScore));
+
+  /* ---------- 3 pilares ---------- */
+  const FAM = [
+    ['Operacional e administrativo',35,35,30],['Comercial',40,30,30],['Técnica e especialista',25,25,50],['Liderança e gestão',40,35,25],['Estratégica',35,45,20]
+  ];
+  $('#pesos_tbl').innerHTML = FAM.map(f => `<tr><td>${esc(f[0])}</td><td class="num">${f[1]}</td><td class="num">${f[2]}</td><td class="num">${f[3]}</td></tr>`).join('');
+  $('#p_fam').innerHTML = FAM.map((f, i) => `<option value="${i}" ${i===1?'selected':''}>${esc(f[0])} (${f[1]} / ${f[2]} / ${f[3]})</option>`).join('');
+  function renderPil(){
+    const f = FAM[+$('#p_fam').value];
+    const c = val('p_c'), fi = val('p_f'), t = val('p_t');
+    const ok = [c, fi, t].every(x => x !== null && x >= 1 && x <= 5);
+    if (!ok) { $('#p_out').innerHTML = '<p class="muted">Informe as três notas, de 1 a 5.</p>'; return; }
+    const minimo = 3, rep = [];
+    if (c < minimo) rep.push('comportamental'); if (fi < minimo) rep.push('fit cultural'); if (t < minimo) rep.push('técnica');
+    const nota = (c * f[1] + fi * f[2] + t * f[3]) / 100;
+    const ader = nota / 5;
+    let rec, cls;
+    if (rep.length) { rec = 'Não apresentar'; cls = 'bad'; }
+    else if (nota >= 4.2) { rec = 'Forte recomendação'; cls = 'good'; }
+    else if (nota >= 3.5) { rec = 'Recomendado'; cls = 'neutral'; }
+    else { rec = 'Recomendado com ressalvas'; cls = 'warn'; }
+    $('#p_out').innerHTML = `
+      <p class="eyebrow">Resultado</p>
+      <div class="pil">
+        <div class="card"><div class="eyebrow">Comportamental</div><div class="big">${c}</div><div class="small muted">peso ${f[1]}</div></div>
+        <div class="card"><div class="eyebrow">Fit cultural</div><div class="big">${fi}</div><div class="small muted">peso ${f[2]}</div></div>
+        <div class="card"><div class="eyebrow">Técnica</div><div class="big">${t}</div><div class="small muted">peso ${f[3]}</div></div>
+      </div>
+      <div><strong>Aprovado nos três pilares:</strong> ${rep.length ? `<span class="pill bad">Não</span> <span class="small">reprovado em ${esc(rep.join(' e '))}</span>` : '<span class="pill good">Sim</span>'}</div>
+      <div><strong>Nota final ponderada:</strong> <span class="big" style="font-size:1.6rem">${fmt2(nota)}</span> <span class="small muted">= (${c} × ${f[1]} + ${fi} × ${f[2]} + ${t} × ${f[3]}) ÷ 100</span></div>
+      <div><strong>Aderência:</strong> ${Math.round(ader * 100)}%</div>
+      <div><strong>Recomendação:</strong> <span class="pill ${cls}">${rec}</span></div>
+      <p class="small muted">${rep.length ? 'Abaixo de 3 em qualquer pilar o candidato não é apresentado ao cliente; a consultora registra o motivo e dá a devolutiva.' : 'Faixas: 4,2 ou mais forte recomendação; 3,5 a 4,1 recomendado; 3,0 a 3,4 recomendado com ressalvas (o parecer diz quais).'}</p>`;
+  }
+  ['p_fam','p_c','p_f','p_t'].forEach(id => { const el = $('#' + id); el.addEventListener('input', renderPil); el.addEventListener('change', renderPil); });
+
+  /* ---------- roteiros ---------- */
+  const SCRIPTS = [
+    {t:'Roteiro 1. Reunião de briefing', w:'30 minutos · etapa 1 · com o cliente', b:
+"1. Contexto (5 min): o que mudou na empresa para abrir a vaga? É vaga nova ou reposição? Se reposição, o que aconteceu com quem saiu?\n2. O cargo (7 min): as três entregas dos primeiros 90 dias; a quem reporta; com quem trabalha; ferramentas e sistemas.\n3. Requisitos (3 min): o que é eliminatório (registro, formação, experiência mínima, deslocamento, horário) e o que é só desejável.\n4. Comportamento e cultura (8 min): como é quem dá certo aqui? Como se decide? Qual é o ritmo? O que você não tolera? Por que as pessoas saíram antes?\n5. Condições (4 min): fixo, variável, benefícios, CLT ou PJ, horário, local, home office, sábados.\n6. Processo BRL (3 min): 3 pilares, 2 a 3 finalistas em 15 ou 30 dias, garantia de reposição, investimento e pagamento em duas parcelas, e o que precisamos do cliente: devolutiva em até 3 dias.\n7. Fechamento: próximos passos e data da resposta. Preferência sensível citada pelo cliente: registrar como preferência e dizer que não entra no filtro.\n\nSaída: relatório de abertura em até 2 dias úteis, com a ficha de proposta de valor preenchida."},
+    {t:'Roteiro 2. Anúncio de vaga', w:'etapa 3 · título sem siglas, salário sempre que autorizado, até 250 palavras, sem referência a gênero, idade, filhos, religião ou aparência', b:
+"[CARGO] · [EMPRESA ou segmento e cidade] · [CLT ou PJ] · [presencial, híbrido ou home office]\n\nA [EMPRESA] [o que faz em uma frase; tamanho; momento, por exemplo: dobra de tamanho a cada ano e quer tirar os sócios da operação de venda].\n\nO desafio: [a entrega principal em uma frase, por exemplo: transformar os leads do tráfego pago em agendamentos e vendas].\n\nO que você vai fazer\n- [entrega 1]\n- [entrega 2]\n- [entrega 3]\n\nO que precisa ter\n- [requisito eliminatório 1]\n- [requisito eliminatório 2]\n- Diferencial: [desejável]\n\nO que a empresa oferece\n- [fixo de R$ X mais comissão, ou faixa autorizada]\n- [benefícios]\n- [horário, local e modelo de trabalho]\n- [crescimento: treinamento, plano de carreira, expansão prevista]\n\nComo funciona a seleção: conduzida pela BRL Talentos em três etapas (triagem, entrevista e testes, entrevista com a empresa), com devolutiva para todos os candidatos. Prazo previsto: [X] dias.\n\nCandidate-se por [link ou WhatsApp]. Vaga aberta a todas as pessoas: selecionamos por competência, comportamento e fit cultural."},
+    {t:'Roteiro 3. Abordagem ativa no LinkedIn e no WhatsApp', w:'etapa 3 · resposta ao candidato em 24 horas', b:
+"Mensagem 1 (até 3 linhas)\nOi, [NOME]. Sou [CONSULTORA], da BRL Talentos. Estou selecionando [CARGO] para [EMPRESA ou segmento, cidade] e [gancho do perfil: vi que você liderou o comercial da X]. [Fixo de R$ X mais comissão, CLT, presencial em Águas Claras.] Faz sentido conversarmos 15 minutos esta semana?\n\nFollow-up 1 (2 dias depois)\nOi, [NOME], passando para deixar a vaga visível: [uma frase do desafio]. Se não for o momento, me diz e não insisto.\n\nFollow-up 2 (5 dias depois, encerramento)\nVou seguir com o processo, [NOME]. Se mudar de ideia ou conhecer alguém com esse perfil, meu contato fica aqui. Obrigada!\n\nSe perguntar quanto paga\nA faixa é de R$ [X] a R$ [Y], conforme experiência; detalho na conversa.\n\nSe disser que não tem interesse\nEntendo e agradeço. Conhece alguém com esse perfil? Posso manter seu contato no nosso banco para vagas futuras?"},
+    {t:'Roteiro 4. Triagem por WhatsApp ou ligação', w:'5 a 10 minutos · etapa 3 · registrar resultado e motivo no mesmo dia', b:
+"Abertura\nOi, [NOME], aqui é [CONSULTORA], da BRL Talentos, sobre a vaga de [CARGO]. Tem 5 minutos agora?\n\nPerguntas eliminatórias\n1. Quando você poderia começar? Tem aviso prévio a cumprir?\n2. A vaga é [presencial em LOCAL, das H às H, com sábados alternados]. Funciona para você?\n3. Qual é a sua pretensão? A faixa da vaga é [R$ X a Y].\n4. [Registro ou formação exigida]: você tem?\n5. [Experiência mínima]: me dá um exemplo rápido do que você fez?\n6. Você está em outros processos agora? Em que etapa?\n\nComo funciona\nAvaliamos em três pilares: comportamental, fit cultural e técnica. As etapas são entrevista comigo, testes com a psicóloga e entrevista com a empresa; o prazo é de [15 ou 30] dias e você recebe devolutiva em todas as etapas.\n\nConsentimento\nPosso guardar seus dados para esta vaga e, se você autorizar, para vagas futuras? [registrar sim ou não]\n\nEncerramento\nPróximo passo: [entrevista em DATA e HORA por LINK]. Qualquer mudança, me avise por aqui."},
+    {t:'Roteiro 5. Entrevista com a consultora', w:'45 a 60 minutos · etapa 4 · duas evidências por pilar, nota de 1 a 5, registradas no mesmo dia', b:
+"Abertura (5 min): quem é a BRL Talentos, como funciona a avaliação, a proposta de valor da vaga em três frases e o tempo combinado.\n\nTrajetória (5 min): me conte sua trajetória em três minutos, começando pelo emprego atual.\n\nComportamental (20 min): duas perguntas STAR por competência do briefing.\n- Orientação a resultado: conte uma meta que você não ia bater e o que fez. Qual resultado em número você mais se orgulha e como chegou nele?\n- Comunicação: uma situação em que precisou convencer alguém que discordava de você.\n- Organização e disciplina: como você organiza a semana? Um prazo que ficou apertado e como terminou.\n- Proatividade e autonomia: algo que você mudou no trabalho sem ninguém pedir.\n- Resiliência: uma recusa ou um erro recente e o que você fez no dia seguinte.\n- Relacionamento: um conflito com colega ou cliente e como resolveu.\n- Liderança: como você desenvolveu alguém do time? Como conduziu um desligamento?\n- Aprofundar sempre: o que exatamente você fez? Qual foi o resultado em número? O que faria diferente?\n\nFit cultural (10 min): uma pergunta situacional por valor real da empresa: aqui [as decisões são rápidas e o dono está perto da operação]; conte uma situação em que você viveu algo parecido. Motivadores: por que sair de onde está? O que busca? O que te faria sair de novo em seis meses? Checagem das condições: sábados, home office, horário, deslocamento.\n\nTécnica (10 min): caso curto por família de cargo. Comercial: role-play de 5 minutos com objeção de preço. Administrativo e financeiro: como você faria [rotina da vaga], mais um exercício prático. Técnica e especialista: perguntas de domínio e conferência do registro. Liderança: seus primeiros 90 dias nesta vaga.\n\nFechamento (5 min): dúvidas do candidato, próximos passos com datas, devolutiva garantida em até 2 dias úteis após cada etapa, consentimento para o banco de talentos.\n\nPerguntas proibidas: estado civil, filhos ou planos de ter, religião, idade, saúde, orientação, opinião política."},
+    {t:'Roteiro 6. Convite aos testes', w:'etapa 4 · 48 horas para responder', b:
+"[NOME], obrigada pela conversa. O próximo passo são os testes comportamentais aplicados pela psicóloga [NOME]: levam cerca de [40] minutos e não têm resposta certa ou errada. Link: [LINK]. Pode responder até [DATA]. Qualquer dúvida, me chame por aqui."},
+    {t:'Roteiro 7. Envio de finalistas ao cliente', w:'etapa 5 · 1º envio dentro do prazo acordado · devolutiva em até 3 dias', b:
+"Envio\n[CLIENTE], segue a [1ª] rodada de finalistas para [CARGO]: [NOME 1], [NOME 2] e [NOME 3]. Os três passaram nos três pilares; os pareceres estão anexos, com nota por pilar, evidências e os pontos para você validar na entrevista. Sugiro entrevistas em [DATA] ou [DATA]; os candidatos estão disponíveis em [HORÁRIOS]. Peço sua devolutiva em até 3 dias, porque bons candidatos recebem outras propostas nesse prazo. Se algo no perfil precisar de ajuste, me diga e recalibramos.\n\nFollow-up no dia 3\n[CLIENTE], conseguiu olhar os pareceres? Se preferir, agendo as entrevistas por você.\n\nFollow-up no dia 5\nPara não perder os finalistas, preciso de um retorno até [DATA]. Posso marcar 15 minutos para alinharmos?\n\nSe o cliente reprova todos\nO que faltou em cada um? Qual deles chegou mais perto e por quê? Mudou algo na vaga desde o briefing? [registrar o motivo de cada devolutiva, ajustar o briefing e abrir a nova rodada]"},
+    {t:'Roteiro 8. Preparação do candidato para a entrevista com o cliente', w:'etapa 5 · confirmação na véspera reduz o no-show', b:
+"Convite\n[NOME], boa notícia: a [EMPRESA] quer te entrevistar. Será [DATA, HORA, LOCAL ou LINK], com [NOME DO ENTREVISTADOR, cargo]. Três pontos que eles valorizam: [1], [2], [3]. Leve [documentos ou portfólio]. Me conta como foi assim que terminar?\n\nConfirmação na véspera\n[NOME], confirma a entrevista de amanhã às [HORA] em [LOCAL]? Se precisar remarcar, me avise hoje.\n\nDepois da entrevista\nComo foi? Quer seguir? Alguma dúvida que eu possa levar ao cliente?"},
+    {t:'Roteiro 9. Proposta', w:'etapa 6 · antes, alinhar valor e data com o cliente e pretensão, outras propostas e aviso prévio com o candidato', b:
+"Apresentação (ligação)\n[NOME], a [EMPRESA] quer você para [CARGO]. A proposta é [fixo], [variável], [benefícios], [CLT ou PJ], início em [DATA]. Antes de responder, quero ouvir o que você achou.\n\nSe o salário ficou abaixo\nO que faria você aceitar? Levo ao cliente hoje, sem prometer o resultado.\n\nSe houver contraproposta do empregador atual\nO que mudou lá? Os motivos que fizeram você buscar outra vaga seguem valendo?\n\nSe houver outra oferta\nCompare desafio, liderança e crescimento, não só o fixo. Posso te ajudar a montar essa comparação.\n\nAceite\nConfirmo por aqui: [CARGO], [valor], início em [DATA]. Documentos: [LISTA]. Vou te acompanhar toda semana até o primeiro dia.\n\nRecusa: registrar o motivo da lista fechada no mesmo dia. Aceite: contato semanal até o início (meta de aceitou e não iniciou: até 5%)."},
+    {t:'Roteiro 10. Devolutivas', w:'até 2 dias úteis da decisão · um motivo objetivo ligado a um pilar, sem rótulo pessoal nem dado sensível, sem comparar com outro candidato pelo nome', b:
+"Reprovado na triagem (mensagem)\n[NOME], obrigada por se candidatar a [CARGO]. Desta vez seguimos com perfis mais próximos de [requisito objetivo: experiência em X, disponibilidade Y]. Com sua autorização, mantenho seu currículo no nosso banco para vagas futuras. Posso? Sucesso!\n\nReprovado na avaliação (ligação de 5 minutos ou mensagem)\n[NOME], obrigada pela conversa e pelos testes. Para esta vaga, a empresa precisa de [um ponto objetivo ligado ao pilar: mais experiência com venda consultiva por telefone]. Um ponto forte que registrei: [evidência]. Quero te considerar para [tipo de vaga] quando surgir, se você topar ficar no banco.\n\nNão escolhido entre os finalistas\n[NOME], você foi até a última etapa e a empresa escolheu outro perfil por [motivo objetivo: experiência prévia no segmento]. Seu parecer foi forte em [pilar]; já estou de olho em [outra vaga] para você.\n\nDepois da devolutiva: registrar a data do feedback e pedir o NPS."},
+    {t:'Roteiro 11. NPS e indicação', w:'candidato após a devolutiva ou a contratação · cliente no fechamento e aos 90 dias', b:
+"Candidato\nDe 0 a 10, quanto você recomendaria o processo da BRL Talentos a um amigo? Uma frase do porquê ajuda muito.\n\nCliente\nDe 0 a 10, quanto você recomendaria a BRL Talentos a outro empresário? O que faríamos melhor?\n\nIndicação (cliente promotor)\nConhece outro empresário que precisa contratar bem? Posso falar com ele em seu nome?"},
+    {t:'Roteiro 12. Check-ins de 30, 60 e 90 dias', w:'garantia · registrar na aba Pós-contratação no mesmo dia', b:
+"Com o gestor (15 minutos)\n1. Como foram as entregas dos primeiros [30] dias?\n2. De 1 a 5, como avalia comportamento, fit cultural e técnica? Um exemplo de cada.\n3. Há algum risco de saída, de um lado ou de outro?\n4. O que a BRL pode fazer agora?\n5. De 0 a 10, sua satisfação com a contratação.\nAos 90 dias: NPS e pedido de indicação.\n\nCom o contratado (aos 30 dias, 10 minutos)\nComo está? O que foi diferente do combinado? Algum risco? O que precisa de ajuda?"}
+  ];
+  function renderScripts(){
+    $('#scripts').innerHTML = SCRIPTS.map((s, i) => `<div class="card script"><div class="sh"><div><h3>${esc(s.t)}</h3><p class="when">${esc(s.w)}</p></div><button type="button" class="btn" data-i="${i}">Copiar</button></div><pre id="script-${i}">${esc(s.b)}</pre></div>`).join('');
+    $$('#scripts .btn').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i, text = SCRIPTS[i].b, pre = $('#script-' + i);
+      const done = () => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 2000); };
+      const fallback = () => { try { const r = document.createRange(); r.selectNodeContents(pre); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selecione e copie'; } catch (e) { b.textContent = 'Copie manualmente'; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback); else fallback();
+    }));
+  }
+
+  /* ---------- parecer ---------- */
+  const PZ_IDS = ['pz_cliente','pz_vaga','pz_fam','pz_compl','pz_cons','pz_data','pz_rodada','pz_nome','pz_fonte','pz_pret','pz_r1','pz_a1','pz_r2','pz_a2','pz_r3','pz_a3','pz_r4','pz_a4','pz_c','pz_f','pz_t','pz_e1c','pz_e2c','pz_e1f','pz_e2f','pz_e1t','pz_e2t','pz_risco','pz_val','pz_prox'];
+  const PZ_DEF = {};
+  function pzLoad(){ try { const s = JSON.parse(localStorage.getItem('parecer-draft') || 'null'); if (s) PZ_IDS.forEach(id => { const el = $('#' + id); if (el && s[id] !== undefined) el.value = s[id]; }); } catch (e) {} }
+  function pzSave(){ try { const s = {}; PZ_IDS.forEach(id => { const el = $('#' + id); if (el) s[id] = el.value; }); localStorage.setItem('parecer-draft', JSON.stringify(s)); } catch (e) {} }
+  function v(id){ const el = $('#' + id); return el ? el.value : ''; }
+  function fmtData(iso){ if (!iso) return ''; const p = iso.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso; }
+  function lines(t){ return String(t || '').split('\n').map(s => s.trim()).filter(Boolean); }
+  function pzCalc(){
+    const f = FAM[+v('pz_fam')] || FAM[0];
+    const c = val('pz_c'), fi = val('pz_f'), t = val('pz_t');
+    const ok = [c, fi, t].every(x => x !== null && x >= 1 && x <= 5);
+    const elim = ['pz_a1','pz_a2','pz_a3','pz_a4'].some(id => v(id) === 'Não');
+    if (!ok) return {f, ok:false, elim};
+    const rep = []; if (c < 3) rep.push('comportamental'); if (fi < 3) rep.push('fit cultural'); if (t < 3) rep.push('técnica');
+    const nota = (c * f[1] + fi * f[2] + t * f[3]) / 100;
+    let rec, cls;
+    if (elim) { rec = 'Não apresentar: requisito eliminatório não atendido'; cls = 'bad'; }
+    else if (rep.length) { rec = 'Não apresentar'; cls = 'bad'; }
+    else if (nota >= 4.2) { rec = 'Forte recomendação'; cls = 'good'; }
+    else if (nota >= 3.5) { rec = 'Recomendado'; cls = 'neutral'; }
+    else { rec = 'Recomendado com ressalvas'; cls = 'warn'; }
+    return {f, ok:true, elim, c, fi, t, rep, nota, ader: nota / 5, rec, cls};
+  }
+  function pzText(r){
+    const L = [];
+    L.push('PARECER DO CANDIDATO · BRL Talentos');
+    L.push(`Cliente: ${v('pz_cliente')} · Vaga: ${v('pz_vaga')} · Família: ${r.f[0]} · Complexidade: ${v('pz_compl')}`);
+    L.push(`Consultora: ${v('pz_cons')} · Data: ${fmtData(v('pz_data'))} · ${v('pz_rodada')}`);
+    L.push('');
+    L.push(`Candidato(a): ${v('pz_nome')} · Fonte: ${v('pz_fonte')} · Pretensão e disponibilidade: ${v('pz_pret')}`);
+    L.push('');
+    L.push('1. Requisitos eliminatórios');
+    [['Registro profissional','pz_r1','pz_a1'],['Formação','pz_r2','pz_a2'],['Experiência mínima','pz_r3','pz_a3'],['Condições de trabalho','pz_r4','pz_a4']].forEach(x => L.push(`- ${x[0]}: ${v(x[1])} · Atende: ${v(x[2])}`));
+    L.push('');
+    L.push('2. Avaliação nos três pilares (nota de 1 a 5)');
+    if (r.ok) {
+      L.push(`- Comportamental: nota ${r.c} (peso ${r.f[1]})`); lines(v('pz_e1c')).concat(lines(v('pz_e2c'))).forEach(s => L.push(`  · ${s}`));
+      L.push(`- Fit cultural: nota ${r.fi} (peso ${r.f[2]})`); lines(v('pz_e1f')).concat(lines(v('pz_e2f'))).forEach(s => L.push(`  · ${s}`));
+      L.push(`- Técnica: nota ${r.t} (peso ${r.f[3]})`); lines(v('pz_e1t')).concat(lines(v('pz_e2t'))).forEach(s => L.push(`  · ${s}`));
+      L.push('');
+      L.push('3. Resultado');
+      L.push(`- Aprovado nos três pilares: ${r.rep.length ? 'Não (reprovado em ' + r.rep.join(' e ') + ')' : 'Sim'}`);
+      L.push(`- Nota final ponderada: ${fmt2(r.nota)} = (${r.c} × ${r.f[1]} + ${r.fi} × ${r.f[2]} + ${r.t} × ${r.f[3]}) ÷ 100 · Aderência: ${Math.round(r.ader * 100)}%`);
+      L.push(`- Recomendação: ${r.rec}`);
+    } else { L.push('- Notas incompletas.'); }
+    L.push('');
+    L.push('4. Riscos e ressalvas'); lines(v('pz_risco')).forEach((s, i) => L.push(`${i + 1}. ${s}`));
+    L.push('');
+    L.push('5. Pontos a validar na entrevista com o cliente'); lines(v('pz_val')).forEach((s, i) => L.push(`${i + 1}. ${s}`));
+    L.push('');
+    L.push('6. Próximos passos'); lines(v('pz_prox')).forEach((s, i) => L.push(`${i + 1}. ${s}`));
+    L.push('');
+    L.push('Confidencial. Dados pessoais tratados pela BRL Talentos nos termos da LGPD, exclusivamente para a seleção desta vaga; o currículo só permanece no banco de talentos com o consentimento do candidato. Não repasse este documento a terceiros.');
+    return L.join('\n');
+  }
+  function renderParecer(){
+    const r = pzCalc();
+    const txt = pzText(r);
+    const head = r.ok ? `<div><span class="pill ${r.cls}">${esc(r.rec)}</span> <span class="small muted">nota final ${fmt2(r.nota)} · aderência ${Math.round(r.ader * 100)}%${r.rep.length ? ' · reprovado em ' + esc(r.rep.join(' e ')) : ''}</span></div>` : '<p class="muted">Informe as três notas, de 1 a 5.</p>';
+    $('#pz_out').innerHTML = `<p class="eyebrow">Parecer gerado</p>${head}<div class="btnrow"><button type="button" class="btn" id="pz_copy">Copiar parecer</button><button type="button" class="btn ghost" id="pz_clear">Limpar rascunho</button></div><pre id="pz_pre">${esc(txt)}</pre>`;
+    $('#pz_copy').addEventListener('click', () => {
+      const b = $('#pz_copy'); const done = () => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar parecer'; }, 2000); };
+      const fallback = () => { try { const rg = document.createRange(); rg.selectNodeContents($('#pz_pre')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg); b.textContent = 'Selecione e copie'; } catch (e) { b.textContent = 'Copie manualmente'; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback); else fallback();
+    });
+    $('#pz_clear').addEventListener('click', () => { PZ_IDS.forEach(id => { const el = $('#' + id); if (!el) return; if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; }); try { localStorage.removeItem('parecer-draft'); } catch (e) {} renderParecer(); });
+  }
+  $('#pz_fam').innerHTML = FAM.map((f, i) => `<option value="${i}" ${i===1?'selected':''}>${esc(f[0])}</option>`).join('');
+  pzLoad();
+  PZ_IDS.forEach(id => { const el = $('#' + id); if (!el) return; el.addEventListener('input', () => { renderParecer(); pzSave(); }); el.addEventListener('change', () => { renderParecer(); pzSave(); }); });
+
+  /* ---------- dashboards (dados fictícios da planilha de exemplo) ---------- */
+  const DASH = {
+    kpis: [
+      {l:'Vagas abertas no período', v:'13', s:'7 em andamento hoje'}, {l:'Vagas fechadas no período', v:'8', s:'1 cancelada'},
+      {l:'SLA de finalistas cumprido', v:'91%', s:'líquido 100% · meta 90%'}, {l:'Mediana do prazo até finalistas', v:'21 dias', s:'percentil 80: 25 dias'},
+      {l:'Mediana do time-to-fill', v:'40 dias', s:'tempo da BRL: 34 dias'}, {l:'Aprovação da shortlist', v:'78%', s:'meta 70%'},
+      {l:'Aceite de proposta', v:'88%', s:'meta 85%'}, {l:'Candidatos por contratação', v:'27', s:'referência 25 a 60'},
+      {l:'Receita fechada no período', v:'R$ 60,8 mil', s:'ticket médio R$ 8.688'}, {l:'Receita a receber', v:'R$ 14,5 mil', s:'pipeline ponderado R$ 15,6 mil'},
+      {l:'Retenção na garantia (12 meses)', v:'80%', s:'garantia acionada 8%'}, {l:'Índice de qualidade da contratação', v:'75', s:'gestor aos 90 dias: 4,0'},
+      {l:'NPS do cliente', v:'63', s:'satisfação média 8,8'}, {l:'NPS do candidato', v:'29', s:'feedback dado a 75%'},
+      {l:'Vagas em atraso hoje', v:'3', s:'1 em alerta'}, {l:'Margem média por vaga', v:'R$ 6.520', s:'fechadas no período'}
+    ],
+    funil: [['Captados',186],['Aprovados na triagem',90],['Avaliados (entrevista e testes)',56],['Aprovados nos 3 pilares',32],['Enviados ao cliente',25],['Aprovados pelo cliente',19],['Propostas feitas',9],['Propostas aceitas',7],['Iniciaram',7]],
+    meses: ['jul','ago','set','out','nov'], abertas: [2,3,6,6,1], fechadas: [1,1,2,6,0],
+    prazo: [['Simples',13,15,'80%'],['Complexa',23,30,'100%'],['Estratégica',28,30,'100%']],
+    pilar: [['Comportamental',5],['Fit cultural',13],['Técnica',6]], avaliados: 56,
+    fontes: [['Banco próprio',53,4],['LinkedIn',41,0],['Portal de vagas',37,1],['Indicação',21,1],['Tráfego pago',12,0],['Hunting',22,1]],
+    equipe: [['Ana Souza',88,'Referência','2 fechadas · SLA 100% · shortlist 90%'],['Bruna Lima',74,'Esperado','2 fechadas · SLA 100% · shortlist 64%'],['Carla Mendes',93,'Referência','4 fechadas · SLA 100% · shortlist 83%']],
+    qualidade: [['Retenção na garantia','80%'],['Garantia acionada','8%'],['Contratações com garantia concluída','5'],['Avaliação do gestor aos 90 dias','4,0'],['Acurácia do parecer (diferença média)','1,00 ponto'],['Satisfação do cliente com a vaga','8,8'],['Feedback dado aos avaliados','75%'],['Check-ins de 30, 60 e 90 dias feitos','92%'],['Clientes respondidos em até 3 dias','48%'],['Sem retorno na triagem (ghosting)','12%'],['Mediana de dias até o feedback','1'],['Mediana do time-to-hire','19 dias']],
+    atraso: [['V-006','Fisioterapeuta · Studio Pilates Movimento','Ana Souza',62,45,'Em proposta'],['V-010','Supervisor administrativo · Instituto Nova Saúde','Carla Mendes',32,30,'Em avaliação'],['V-012','Assistente de cobrança · Tech Agro','Carla Mendes',20,15,'Aberta']]
+  };
+  const pct = n => Math.round(n * 100) + '%';
+  function barList(rows, opt){
+    const max = opt.max || Math.max(...rows.map(r => r.v), 1);
+    return rows.map(r => `<div class="brow"><div class="bl">${esc(r.l)}</div><div class="btrack" title="${esc(r.l)}: ${esc(r.d || r.v)}"><div class="bar${r.g2 ? ' g2' : ''}" style="width:${Math.max(0, Math.min(100, r.v / max * 100))}%"></div>${r.t !== undefined ? `<i class="tgt" style="left:${Math.min(100, r.t / max * 100)}%" title="meta ${esc(r.t)}"></i>` : ''}</div><div class="bv">${esc(r.d || r.v)}</div></div>`).join('');
+  }
+  function tableView(head, rows){
+    return `<details class="tv"><summary>Ver como tabela</summary><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+  }
+  function card(title, sub, body){ return `<div class="card chart"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>${body}</div>`; }
+  function renderDash(){
+    $('#kpis').innerHTML = DASH.kpis.map(k => `<div class="kpi"><div class="l">${esc(k.l)}</div><div class="v">${esc(k.v)}</div><div class="s">${esc(k.s || '')}</div></div>`).join('');
+    const F = DASH.funil;
+    const funil = barList(F.map((r, i) => ({l:r[0], v:r[1], d:String(r[1]) + (i ? ' · ' + pct(r[1] / F[i-1][1]) : '')})), {max: F[0][1]}) + tableView(['Etapa','Quantidade','% da etapa anterior','% dos captados'], F.map((r, i) => [r[0], r[1], i ? pct(r[1]/F[i-1][1]) : '', pct(r[1]/F[0][1])]));
+    const mmax = Math.max(...DASH.abertas, ...DASH.fechadas, 1);
+    const cols = `<div class="legend"><span><i class="g2"></i>abertas</span><span><i></i>fechadas</span></div><div class="cols">${DASH.meses.map((m, i) => `<div class="col"><div class="bars"><div class="cb g2" style="height:${DASH.abertas[i] / mmax * 100}%" title="${m}: ${DASH.abertas[i]} abertas"><span>${DASH.abertas[i]}</span></div><div class="cb" style="height:${DASH.fechadas[i] / mmax * 100}%" title="${m}: ${DASH.fechadas[i]} fechadas"><span>${DASH.fechadas[i]}</span></div></div></div>`).join('')}</div><div class="colx">${DASH.meses.map(m => `<span>${esc(m)}</span>`).join('')}</div>` + tableView(['Mês','Abertas','Fechadas'], DASH.meses.map((m, i) => [m, DASH.abertas[i], DASH.fechadas[i]]));
+    const prazo = barList(DASH.prazo.map(r => ({l:r[0], v:r[1], t:r[2], d:`${r[1]} dias`})), {max: 40}) + `<p class="small muted" style="margin-top:8px">A marca vertical é a meta (15 dias em vaga simples, 30 em complexa ou estratégica). SLA cumprido: ${DASH.prazo.map(r => `${r[0]} ${r[3]}`).join(' · ')}.</p>` + tableView(['Complexidade','Mediana (dias)','Meta (dias)','SLA cumprido'], DASH.prazo);
+    const pilar = barList(DASH.pilar.map(r => ({l:r[0], v:r[1], d:`${r[1]} · ${pct(r[1] / DASH.avaliados)}`})), {max: DASH.avaliados}) + `<p class="small muted" style="margin-top:8px">Entre ${DASH.avaliados} avaliados com nota nos três pilares. Fit cultural é o pilar que mais corta: pauta para o briefing de cultura e para a captação.</p>` + tableView(['Pilar','Reprovados','% dos avaliados'], DASH.pilar.map(r => [r[0], r[1], pct(r[1] / DASH.avaliados)]));
+    const fontes = `<h4>Captados</h4>` + barList(DASH.fontes.map(r => ({l:r[0], v:r[1], g2:true})), {}) + `<h4>Contratados</h4>` + barList(DASH.fontes.map(r => ({l:r[0], v:r[2], d:`${r[2]} · ${r[1] ? (r[2] / r[1] * 100).toFixed(1).replace('.', ',') : '0'}%`})), {max: Math.max(...DASH.fontes.map(r => r[2]), 1)}) + tableView(['Fonte','Captados','Contratados','Rendimento'], DASH.fontes.map(r => [r[0], r[1], r[2], r[1] ? (r[2] / r[1] * 100).toFixed(1).replace('.', ',') + '%' : '0%']));
+    const equipe = barList(DASH.equipe.map(r => ({l:r[0], v:r[1], d:`${r[1]} · ${r[2]}`})), {max: 100}) + `<p class="small muted" style="margin-top:8px">${DASH.equipe.map(r => `${r[0]}: ${r[3]}`).join('. ')}.</p>` + tableView(['Consultora','Nota final','Faixa','Resumo'], DASH.equipe);
+    const qual = `<table class="mini"><tbody>${DASH.qualidade.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+    const atraso = `<div class="tbl-wrap"><table class="tbl-compact" style="min-width:0"><thead><tr><th>Vaga</th><th>Consultora</th><th>Dias em aberto</th><th>Prazo</th><th>Atraso</th></tr></thead><tbody>${DASH.atraso.map(r => `<tr><td><strong>${esc(r[0])}</strong> · ${esc(r[1])}<br><span class="small muted">${esc(r[5])}</span></td><td>${esc(r[2])}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num"><span class="pill bad">+${r[3] - r[4]}</span></td></tr>`).join('')}</tbody></table></div>`;
+    $('#charts').innerHTML = card('Funil consolidado', 'Candidatos que entraram no período, por etapa, com a conversão sobre a etapa anterior', funil)
+      + card('Vagas abertas e fechadas por mês', 'Contagem por mês de abertura e por mês de fechamento (início do contratado)', cols)
+      + card('Prazo até finalistas por complexidade', 'Mediana dos dias entre a abertura e o 1º envio, contra a meta', prazo)
+      + card('Reprovação por pilar', 'Candidatos avaliados com nota abaixo de 3 em cada pilar', pilar)
+      + card('Fontes de candidatos', 'Captados e contratados por canal, com o rendimento do canal', fontes)
+      + card('Scorecard das consultoras', 'Nota final de 0 a 100 no período, com a faixa', equipe)
+      + card('Qualidade e experiência', 'Garantia, parecer, feedback e resposta do cliente', qual)
+      + card('Vagas em atraso hoje', 'Dias em aberto acima do prazo de referência (semáforo vermelho)', atraso);
+  }
+
+  /* ---------- início ---------- */
+  renderStepper(); renderStage(); renderChips(); renderCat(); renderScore(); renderPil(); renderScripts(); renderParecer(); renderDash();
+  show(location.hash.replace('#','') || 'inicio');
+})();
+</script>
+
+</body></html>

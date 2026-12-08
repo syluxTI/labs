@@ -1,0 +1,21 @@
+-- core.subcriterio_scores.respondent_id is POLYMORPHIC by design:
+--   • respondent_kind='leader'   → references core.leader_contacts(id)
+--   • respondent_kind='document' → references core.onboarding_documents(id)
+--   • respondent_kind='dono'     → NULL
+--
+-- The baseline schema modeled it with a single hard FK to leader_contacts
+-- (subcriterio_scores_respondent_id_fkey ... REFERENCES core.leader_contacts).
+-- That FK REJECTS document rows, whose respondent_id is an
+-- onboarding_documents.id, not a leader_contacts.id:
+--   ERROR: violates foreign key constraint "subcriterio_scores_respondent_id_fkey"
+--
+-- The violation was never observed because the only writer of document rows
+-- (core-analyze-document) was orphaned/never invoked. The new consultant
+-- document-scoring flow (core-score-document) is the first to write them.
+--
+-- A single-table FK cannot express a polymorphic reference, so drop it.
+-- Integrity is enforced in the application layer: each score writer
+-- (core-score-pilar, core-analyze-document, core-score-document) writes the
+-- id that matches the respondent_kind it emits.
+ALTER TABLE "core"."subcriterio_scores"
+  DROP CONSTRAINT IF EXISTS "subcriterio_scores_respondent_id_fkey";

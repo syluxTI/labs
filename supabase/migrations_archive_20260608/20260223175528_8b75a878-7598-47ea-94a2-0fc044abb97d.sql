@@ -1,0 +1,1 @@
+DELETE FROM consulting_sessions WHERE id = '319e4409-27a0-4a3d-af57-c4cf328933e5';

@@ -1,0 +1,954 @@
+project_id = "blrufsaciiefiujeeifn"
+
+# Schemas exposed via PostgREST (the Supabase REST API).
+# Each product lives in its own schema; `public` hosts Vanguard Core + shared infra today.
+# When adding a new product schema, list it here so PostgREST exposes it to clients.
+[api]
+schemas = ["public", "shared", "maestro", "core", "leads", "match", "atlas", "salus", "vanguard", "academia", "talentos"]
+extra_search_path = ["public", "extensions"]
+
+# Without this section the local GoTrue uses the CLI defaults (site_url
+# http://localhost:3000) and REJECTS the app's redirect_to
+# http://localhost:8080/reset-password — recovery emails then point at a dead
+# port-3000 URL and every reset link "expires". Vite serves at :8080, so both
+# site_url and the allowlist must say :8080. Emails land in Mailpit
+# (http://localhost:54324) when running the local stack.
+[auth]
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080",
+  "http://localhost:8080/**",
+  "http://127.0.0.1:8080",
+  "http://127.0.0.1:8080/**",
+]
+
+# BRL-183. Política de senha no próprio GoTrue — é a última linha de defesa:
+# vale pro reset via /auth/v1/user (que o ResetPassword chama direto, sem SDK) e
+# pra qualquer chamada que não passe por uma edge function nossa. As mesmas
+# regras estão em src/lib/password.ts (UX) e supabase/functions/_shared/password.ts
+# (enforcement). Mudou aqui, muda nos três.
+#
+# `lower_upper_letters_digits` = exige minúscula + maiúscula + dígito. É o modo
+# mais forte que o GoTrue oferece sem obrigar símbolo — símbolo entra como bônus
+# no medidor de força, não como requisito (evita fricção no cadastro comercial).
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+
+# Sessão: token de acesso curto (1h) + rotação do refresh token, pra que um
+# refresh token roubado só sirva uma vez. O intervalo de reuso tolera corridas
+# entre abas do mesmo usuário sem revogar a sessão inteira.
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+[auth.email]
+enable_confirmations = false
+otp_expiry = 3600
+max_frequency = "10s"
+
+# Teto por hora/janela pra dificultar força bruta e enumeração de contas.
+# Valores acima do uso normal da plataforma — se algum começar a estourar em
+# produção, investigue antes de aumentar.
+[auth.rate_limit]
+# Tentativas de login/cadastro por IP, por hora.
+sign_in_sign_ups = 30
+# Emails de recovery/convite por hora (o max_frequency de 10s acima já limita
+# a cadência; este é o volume).
+email_sent = 30
+# Verificações de OTP/recovery por IP, por hora.
+token_verifications = 30
+# Refreshes de token por IP, a cada 5 minutos.
+token_refresh = 150
+
+[functions.assign-consultant]
+verify_jwt = false
+
+[functions.capture-lead]
+verify_jwt = false
+
+[functions.chat-triage-agent]
+verify_jwt = false
+
+[functions.clint-poll]
+verify_jwt = false
+
+# Clint ↔ GS Engage (AI SDR). gsengage-sync authenticates the pg_cron bearer
+# in-function (and fails closed without it); gsengage-webhook is called by GS
+# Engage itself and verifies an HMAC-SHA256 signature over the raw body.
+[functions.gsengage-sync]
+verify_jwt = false
+
+[functions.gsengage-webhook]
+verify_jwt = false
+
+# BRL-202: troca de email confirmada pelo email atual. request valida o bearer
+# em-function; confirm usa o token de uso único do link como credencial.
+[functions.request-email-change]
+verify_jwt = false
+
+[functions.confirm-email-change]
+verify_jwt = false
+
+[functions.create-calendar-event]
+verify_jwt = false
+
+[functions.core-create-meeting]
+verify_jwt = false
+
+[functions.core-delete-meeting]
+verify_jwt = false
+
+[functions.core-extract-interview]
+verify_jwt = false
+
+[functions.core-generate-perfil-ideal]
+verify_jwt = false
+
+[functions.core-add-leader-contact]
+verify_jwt = false
+
+[functions.core-promote-leader-contact]
+verify_jwt = false
+
+[functions.core-promote-leader-to-platform]
+verify_jwt = false
+
+[functions.core-manage-leader]
+verify_jwt = false
+
+[functions.core-reschedule-meeting]
+verify_jwt = false
+
+[functions.core-transfer-meeting]
+verify_jwt = false
+
+[functions.transfer-agendas]
+verify_jwt = false
+
+[functions.consultoria-gestores]
+verify_jwt = false
+
+[functions.core-list-cs-calendar-events]
+verify_jwt = false
+
+[functions.core-get-booking]
+verify_jwt = false
+
+[functions.core-book-leader-interview]
+verify_jwt = false
+
+[functions.core-book-dono-interview]
+verify_jwt = false
+
+# Cliente agenda a apresentação do Diagnóstico (devolutiva). Mesma auth
+# in-function das demais: dono do engagement OU staff.
+[functions.core-book-devolutiva]
+verify_jwt = false
+
+[functions.core-get-cs-availability]
+verify_jwt = false
+
+[functions.get-gcal-busy]
+verify_jwt = false
+
+[functions.core-classify-leader-pilar]
+verify_jwt = false
+
+[functions.core-send-leader-invites]
+verify_jwt = false
+
+[functions.core-resend-leader-invite]
+verify_jwt = false
+
+[functions.core-confirm-imersao-docs]
+verify_jwt = false
+
+[functions.create-test-user]
+verify_jwt = false
+
+[functions.create-user]
+verify_jwt = false
+
+[functions.delete-calendar-event]
+verify_jwt = false
+
+[functions.cancel-consulting-session]
+verify_jwt = false
+
+# Publicadas em produção sem estar no repo até a migração para o Railway; a
+# autenticação está no código (backfill: service role, cron secret ou staff;
+# cleanup: só service role).
+[functions.core-backfill-transcript]
+verify_jwt = false
+
+[functions.cleanup-ended-meetings]
+verify_jwt = false
+
+[functions.vanguard-impersonate]
+verify_jwt = false
+
+[functions.delete-user]
+verify_jwt = false
+
+[functions.delete-company]
+verify_jwt = false
+
+[functions.fetch-meeting-artifacts]
+verify_jwt = false
+
+[functions.generate-ai-report]
+verify_jwt = false
+
+[functions.generate-brand-audit-report]
+verify_jwt = false
+
+[functions.generate-executive-report]
+verify_jwt = false
+
+# Generates meeting ATAs from consulting_sessions transcripts (Claude Sonnet).
+# verify_jwt=false so the function's own auth runs for BOTH callers: the
+# consultant's browser (validates the user JWT + staff role) and the transcript
+# poller's server-to-server call (matches the service-role key). With the
+# gateway pre-verifying, the service-role Bearer from the poller was rejected.
+[functions.generate-meeting-ata]
+verify_jwt = false
+
+# Drafts CORE meeting ATAs from core.meetings transcripts (Claude Sonnet).
+# verify_jwt=false so the function's own auth runs for BOTH callers: a staff
+# browser (validates the user JWT + role) and the core-poll-meeting-transcripts
+# poller's server-to-server service-role call.
+[functions.generate-core-ata]
+verify_jwt = false
+
+# Fase 4 (Arquitetura) AI report agents. Each validates the staff user JWT +
+# role in-function (admin.auth.getUser + is_internal_staff). verify_jwt=false so
+# the gateway doesn't pre-reject the platform's ES256 user JWTs with a 401 before
+# the function's own auth runs (the gateway can't verify ES256 signing keys).
+[functions.generate-core-blueprint]
+verify_jwt = false
+
+[functions.generate-core-okr]
+verify_jwt = false
+
+[functions.generate-core-plano-16-semanas]
+verify_jwt = false
+
+[functions.generate-core-diagnostico]
+verify_jwt = false
+
+[functions.generate-core-mapa-decisao]
+verify_jwt = false
+
+# Fase 7 (Consolidação): Relatório Final / Parecer Executivo e PESTEL Completo.
+# Mesma auth in-function das demais (staff JWT ou credencial interna); geram
+# em background e respondem { accepted } — a UI acompanha pelo artifact.
+[functions.generate-core-relatorio-final]
+verify_jwt = false
+
+# Relatório de Evolução Mensal (fase 6) — mesmo shape do relatorio-final.
+[functions.generate-core-relatorio-evolucao]
+verify_jwt = false
+
+[functions.generate-core-pestel-completo]
+verify_jwt = false
+
+# Cron poller that auto-fetches Vanguard meeting transcripts (mirrors CORE's
+# core-poll-meeting-transcripts). Authenticates via the service-role secret
+# passed by pg_cron, so the gateway must not pre-verify the JWT.
+[functions.vanguard-poll-meeting-transcripts]
+verify_jwt = false
+
+[functions.generate-implementation-timeline]
+verify_jwt = false
+
+[functions.google-calendar-auth]
+verify_jwt = false
+
+[functions.invite-user]
+verify_jwt = false
+
+[functions.maestro-enroll]
+verify_jwt = false
+
+[functions.maestro-activity-cac-ltv]
+verify_jwt = false
+
+[functions.maestro-activity-churn-retencao]
+verify_jwt = false
+
+[functions.maestro-activity-persona]
+verify_jwt = false
+
+[functions.maestro-validate-link]
+verify_jwt = false
+
+[functions.maestro-validate-main-product]
+verify_jwt = false
+
+[functions.maestro-validate-pain-points]
+verify_jwt = false
+
+[functions.maestro-validate-expectations]
+verify_jwt = false
+
+# Every maestro function does its own JWT check via
+# `anonClient.auth.getUser(token)` because the Supabase gateway can't verify
+# the ES256-signed user JWTs (only HS256). Pinning verify_jwt=false here so
+# `supabase functions deploy` never flips them back to the default.
+[functions.atlas-dia-output]
+verify_jwt = false
+
+[functions.atlas-enroll]
+verify_jwt = false
+
+[functions.atlas-save-profile]
+verify_jwt = false
+
+[functions.atlas-planejamento]
+verify_jwt = false
+
+[functions.atlas-claim-event]
+verify_jwt = false
+
+[functions.atlas-activity-prompt-initial]
+verify_jwt = false
+
+[functions.atlas-activity-prompt-estruturado]
+verify_jwt = false
+
+[functions.atlas-activity-raio-x-9d]
+verify_jwt = false
+
+[functions.atlas-activity-swot-area-critica]
+verify_jwt = false
+
+[functions.atlas-activity-jtbd]
+verify_jwt = false
+
+[functions.atlas-activity-service-blueprint]
+verify_jwt = false
+
+[functions.atlas-activity-conexao-jtbd-blueprint]
+verify_jwt = false
+
+[functions.atlas-activity-matriz-valor]
+verify_jwt = false
+
+[functions.atlas-activity-analise-vertical-horizontal]
+verify_jwt = false
+
+[functions.atlas-deliver-cartas-futuro]
+verify_jwt = false
+
+# Salus functions — clone of the atlas set (same self-JWT-check pattern).
+[functions.salus-dia-output]
+verify_jwt = false
+
+[functions.salus-enroll]
+verify_jwt = false
+
+[functions.salus-planejamento]
+verify_jwt = false
+
+[functions.salus-claim-event]
+verify_jwt = false
+
+[functions.salus-save-profile]
+verify_jwt = false
+
+[functions.salus-activity-prompt-initial]
+verify_jwt = false
+
+[functions.salus-activity-prompt-estruturado]
+verify_jwt = false
+
+[functions.salus-activity-raio-x-9d]
+verify_jwt = false
+
+[functions.salus-activity-swot-area-critica]
+verify_jwt = false
+
+[functions.salus-activity-jtbd]
+verify_jwt = false
+
+[functions.salus-activity-service-blueprint]
+verify_jwt = false
+
+[functions.salus-activity-conexao-jtbd-blueprint]
+verify_jwt = false
+
+[functions.salus-activity-matriz-valor]
+verify_jwt = false
+
+[functions.salus-activity-matriz-bcg]
+verify_jwt = false
+
+[functions.salus-activity-analise-vertical-horizontal]
+verify_jwt = false
+
+[functions.salus-deliver-cartas-futuro]
+verify_jwt = false
+
+[functions.maestro-activity-prompt-initial]
+verify_jwt = false
+
+[functions.maestro-activity-prompt-estruturado]
+verify_jwt = false
+
+[functions.maestro-activity-audit-10d]
+verify_jwt = false
+
+[functions.maestro-activity-iceberg-mapping]
+verify_jwt = false
+
+[functions.maestro-activity-mission]
+verify_jwt = false
+
+[functions.maestro-activity-zmot]
+verify_jwt = false
+
+[functions.maestro-activity-vision]
+verify_jwt = false
+
+[functions.maestro-activity-valores]
+verify_jwt = false
+
+[functions.maestro-activity-golden-circle]
+verify_jwt = false
+
+[functions.maestro-activity-posicionamento]
+verify_jwt = false
+
+[functions.maestro-activity-cinco-formas]
+verify_jwt = false
+
+[functions.maestro-activity-brand-story]
+verify_jwt = false
+
+[functions.maestro-activity-tom-de-voz]
+verify_jwt = false
+
+[functions.maestro-activity-personalidade]
+verify_jwt = false
+
+[functions.maestro-activity-organograma]
+verify_jwt = false
+
+[functions.maestro-activity-mapa-objecoes]
+verify_jwt = false
+
+[functions.maestro-activity-regua-pos-venda]
+verify_jwt = false
+
+[functions.maestro-activity-regua-cadencia]
+verify_jwt = false
+
+[functions.maestro-activity-playbook-diagnostico]
+verify_jwt = false
+
+[functions.maestro-activity-atrito-jornada]
+verify_jwt = false
+
+[functions.maestro-activity-oferta-irresistivel]
+verify_jwt = false
+
+[functions.maestro-activity-time-comercial]
+verify_jwt = false
+
+[functions.maestro-activity-proxima-contratacao]
+verify_jwt = false
+
+[functions.maestro-activity-sla-mkt-vendas]
+verify_jwt = false
+
+[functions.maestro-activity-radar-gargalos]
+verify_jwt = false
+
+[functions.maestro-activity-blueprint-automacao]
+verify_jwt = false
+
+[functions.maestro-activity-raio-x-pipeline]
+verify_jwt = false
+
+[functions.maestro-activity-governanca-ia]
+verify_jwt = false
+
+[functions.maestro-activity-maturidade-ia]
+verify_jwt = false
+
+[functions.maestro-activity-mapa-consciencia]
+verify_jwt = false
+
+[functions.maestro-activity-eisenhower]
+verify_jwt = false
+
+[functions.maestro-activity-vendedor-ideal]
+verify_jwt = false
+
+# Maestro admin endpoints — verify the bearer token internally and check
+# `maestro.user_roles.role = 'admin'` before performing privileged ops.
+[functions.maestro-admin-grant]
+verify_jwt = false
+
+[functions.maestro-admin-update-user]
+verify_jwt = false
+
+[functions.maestro-checkin]
+verify_jwt = false
+
+[functions.maestro-image-proxy]
+verify_jwt = false
+
+[functions.maestro-instagram-analyze]
+verify_jwt = false
+
+[functions.maestro-instagram-feedback]
+verify_jwt = false
+
+[functions.maestro-linkedin-analyze]
+verify_jwt = false
+
+[functions.maestro-linkedin-feedback]
+verify_jwt = false
+
+[functions.maestro-website-analyze]
+verify_jwt = false
+
+[functions.maestro-website-feedback]
+verify_jwt = false
+
+[functions.maestro-google-reviews-analyze]
+verify_jwt = false
+
+[functions.maestro-tiktok-analyze]
+verify_jwt = false
+
+[functions.maestro-tiktok-feedback]
+verify_jwt = false
+
+[functions.register-company]
+verify_jwt = false
+
+[functions.reset-password]
+verify_jwt = false
+
+# Resend signs this webhook with Svix; the function verifies the signature
+# itself, so the gateway must not require a Supabase JWT.
+[functions.resend-webhook]
+verify_jwt = false
+
+# Meta calls this with no Supabase JWT (GET handshake + signed POST events).
+# The function verifies Meta's own verify-token / X-Hub-Signature-256, so the
+# gateway must not require a JWT.
+[functions.whatsapp-webhook]
+verify_jwt = false
+
+# Triggered by an operator with the X-Blast-Token header (the function guards
+# itself), so the gateway must not require a Supabase JWT.
+[functions.whatsapp-blast]
+verify_jwt = false
+
+[functions.seed-test-answers]
+verify_jwt = false
+
+[functions.submit-mini-quiz]
+verify_jwt = false
+
+# Repassa ao CRM (Clint) cada mini quiz concluído — público como o submit.
+[functions.clint-mini-quiz-webhook]
+verify_jwt = false
+
+[functions.update-user-email]
+verify_jwt = false
+
+[functions.track-mini-quiz-progress]
+verify_jwt = false
+
+# Turing test functions — same JWT-handling pattern as maestro activities.
+# Each function does its own auth via anonClient.auth.getUser(token).
+[functions.turing-ai-reply]
+verify_jwt = false
+
+[functions.turing-assign-participants]
+verify_jwt = false
+
+[functions.turing-tts-elevenlabs]
+verify_jwt = false
+
+[functions.turing-event-lifecycle]
+verify_jwt = false
+
+# Maestro profile-lookup batch — same pattern as the rest of maestro-activity-*,
+# each function validates the bearer token internally via anonClient.auth.getUser.
+[functions.maestro-activity-mkt-canais-midia]
+verify_jwt = false
+
+[functions.maestro-activity-mkt-ia-anuncios]
+verify_jwt = false
+
+[functions.maestro-activity-mkt-stack-marketing]
+verify_jwt = false
+
+[functions.maestro-activity-mkt-email-nutricao]
+verify_jwt = false
+
+[functions.maestro-activity-mkt-dashboard]
+verify_jwt = false
+
+[functions.maestro-activity-mkt-isca-digital]
+verify_jwt = false
+
+[functions.maestro-activity-vendas-icp]
+verify_jwt = false
+
+[functions.maestro-activity-vendas-script]
+verify_jwt = false
+
+[functions.maestro-activity-touchpoints]
+verify_jwt = false
+
+[functions.maestro-activity-calendario-conteudo]
+verify_jwt = false
+
+[functions.maestro-activity-impacto-branding]
+verify_jwt = false
+
+# Capstone module — Playbook (the walk-through document over all 40 blocos).
+# Verifies the bearer token internally via anonClient.auth.getUser.
+[functions.maestro-playbook]
+verify_jwt = false
+
+# Capstone module — Planejamento (a standalone 30-day implementation PDF,
+# separate document from the Playbook walk-through). Verifies the bearer
+# token internally via anonClient.auth.getUser.
+[functions.maestro-planejamento]
+verify_jwt = false
+
+# Match — peer-to-peer match notification.
+# Verifies the bearer token internally via anonClient.auth.getUser so it can
+# resolve the requester's company server-side.
+[functions.match-notify]
+verify_jwt = false
+
+# Chamada pelo trigger match.kick_new_company_alerts (Bearer MATCH_ALERTS_SECRET).
+[functions.match-interest-alerts]
+verify_jwt = false
+
+# Webhook da instância uazapi do Match: cliques nos botões Match / Recomendar /
+# Ignorar. Valida o evento pelo token da instância (não há JWT).
+[functions.match-whatsapp-webhook]
+verify_jwt = false
+
+# Match › Configurações › WhatsApp (admin). Verifica o token no próprio código.
+[functions.match-whatsapp-settings]
+verify_jwt = false
+
+# Push "nova mensagem" do PWA do Match (/m). Verifica o token no próprio código.
+[functions.match-dm-notify]
+verify_jwt = false
+
+# CS valida contato staged do BRL Mail (cria empresa/vincula + bootstrap user
+# + email branded "Defina sua senha"). Admin-only — checa role internamente.
+[functions.cs-validate-intake]
+verify_jwt = false
+
+# CS dispara convite de cadastro pra cliente futuro (grava client_invites +
+# email branded com link). Admin/CS-only — checa role internamente.
+[functions.cs-send-client-invite]
+verify_jwt = false
+
+# Hub › Configurações › Convite por WhatsApp: instância uazapi por onde o
+# convite também sai. Admin/diretor salvam, equipe interna lê — checa no código.
+[functions.convite-whatsapp-settings]
+verify_jwt = false
+
+# Endpoint público do link do email de convite: marca opened_at e redireciona
+# pro /login?signup=1. Sem auth — identifica o convite pelo token.
+[functions.cs-invite-open]
+verify_jwt = false
+
+# Trilhas: pulls videos from Panda Video into trilha_aulas. Admin-only —
+# verifies the caller is public.user_roles.role = 'admin' internally.
+[functions.sync-panda-videos]
+verify_jwt = false
+
+# Trilhas: imports courses+modules+lessons from AlpaClass LMS. Admin-only —
+# verifies the caller is public.user_roles.role = 'admin' internally.
+[functions.sync-alpaclass]
+verify_jwt = false
+
+# Trilhas: busca metadados (duração) de um vídeo do Panda para o dialog
+# "Adicionar Aula". Verifica is_internal_staff internamente.
+[functions.get-panda-video]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 2): pulls Meet transcripts into
+# core.meetings. Authorizes via service_role internally — invoked by
+# the core-poll-meeting-transcripts cron + the staff override button.
+[functions.core-fetch-meeting-artifacts]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 2): scheduled poller, fan-out to
+# core-fetch-meeting-artifacts for any interview without a transcript.
+# Schedule lives in migration 20260521180000 (pg_cron); this entry only
+# disables the Supabase gateway JWT verify since the cron uses the
+# service_role from vault.secrets.
+[functions.core-poll-meeting-transcripts]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 4): per-pillar consultant agent.
+# Reads extracted interviews for a cycle, asks Claude (Opus 4.7) to
+# emit notas 1-5 per (subcritério, respondente) and persists to
+# core.subcriterio_scores. Internal auth via SUPABASE_SERVICE_ROLE_KEY
+# or the shared cron secret.
+[functions.core-score-pilar]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 5): aggregator + matriz de decisão.
+# Pure compute — reads core.subcriterio_scores, applies §A2-A9 math,
+# upserts core.matriz_decisao. No AI call. Same internal auth.
+[functions.core-compute-matriz]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 6): derive signals §A4-§A8 from
+# extracted interviews (dono + líderes). Reads meetings.extraction,
+# asks Claude (Sonnet 4.6) using CORE_REF_CALCULO_PROMPT as system,
+# chains core-compute-matriz with the derived signals. Same internal auth.
+[functions.core-derive-signals]
+verify_jwt = false
+
+[functions.core-debug-fetch-transcript]
+verify_jwt = false
+
+# CORE Diagnostic Pipeline (Phase 7): document evidence analyzer.
+# Reads ONE uploaded onboarding document, asks Claude (Sonnet 4.6) to
+# emit notas 1-5 per subcritério, persists with respondent_kind='document'
+# (which OUTRANKS dono+leader per §B4). Chains core-compute-matriz on
+# success. Same internal auth.
+[functions.core-analyze-document]
+verify_jwt = false
+
+# core-score-document — HUMAN counterpart of core-analyze-document. Staff
+# submits notas 1-5 per subcritério when approving a document; persists with
+# respondent_kind='document', scored_by_model=NULL. Verifies staff in-fn and
+# chains core-compute-matriz. verify_jwt=false: the fn checks the bearer itself.
+[functions.core-score-document]
+verify_jwt = false
+
+# core-move-document — move um documento para outra categoria (slot) quando o
+# cliente enviou no lugar errado. NÃO move o objeto no storage (file_path é
+# ponteiro opaco; staff só tem SELECT no bucket). Apaga as notas do documento
+# (o slot decide o pilar), remove o marker "não possuo" do destino, volta o doc
+# para pending e limpa o sign-off imersao_docs_validated_at. Staff-only in-fn.
+[functions.core-move-document]
+verify_jwt = false
+
+# core-reopen-document — desfaz a avaliação de um documento (aprovação OU
+# reprovação) de volta para 'pending'. Apaga as notas do documento em
+# subcriterio_scores (senão elas ficariam órfãs e seguiriam vencendo a
+# narrativa por §B4), limpa o sign-off imersao_docs_validated_at e recalcula
+# a matriz. Staff-only, verificado in-fn.
+[functions.core-reopen-document]
+verify_jwt = false
+
+# core-conclude-doc-validation — "Concluir validação dos documentos" do
+# consultor. Estampa cycles.imersao_docs_validated_at, último critério de
+# fase_complete('imersao'). Revalida server-side: todo slot com arquivo
+# aprovado E toda aprovação com ao menos uma nota. Espelho staff-side do
+# core-confirm-imersao-docs (que é do cliente). Staff-only, verificado in-fn.
+[functions.core-conclude-doc-validation]
+verify_jwt = false
+
+# core-analyze-imersao — end-of-Imersão AI analysis. Cruza dono × líderes ×
+# dados (notas) e gera os artifacts matriz_coerencia + matriz_validacao que a
+# tela "Imersão concluída" renderiza. Staff-triggered; verifies bearer in-fn.
+[functions.core-analyze-imersao]
+verify_jwt = false
+
+# academia-importar-diagnostico — lê um PDF do questionário empresarial e propõe
+# os blocos/perguntas do diagnóstico da Academia. Verifica o bearer e checa
+# academia.is_admin() em-função (o gateway não valida os JWTs ES256 do usuário).
+[functions.academia-importar-diagnostico]
+verify_jwt = false
+
+# list-course-videos — lista pastas/vídeos do Panda e cursos/aulas do AlpaClass
+# para o admin ESCOLHER um vídeo em vez de saber o ID de cor. Proxy puro,
+# product-agnostic (boas-vindas da Academia, "Adicionar aula" da trilha).
+# Verifica o bearer e is_internal_staff em-função, como get-panda-video.
+[functions.list-course-videos]
+verify_jwt = false
+
+# Agendamento da devolutiva da Academia. As três verificam o bearer
+# em-função, como as demais (o gateway não valida os JWTs ES256 do usuário).
+#
+# academia-get-availability — horários livres do pool de consultores da
+# Academia, já cruzados com o Google Calendar pessoal de cada um. Impõe no
+# servidor a RN01 (3 dias entre diagnóstico e devolutiva).
+[functions.academia-get-availability]
+verify_jwt = false
+
+# academia-book-devolutiva — confirma o horário: revalida prazo e
+# disponibilidade, escolhe o consultor menos carregado e insere a reunião.
+[functions.academia-book-devolutiva]
+verify_jwt = false
+
+# academia-create-meeting — cria o evento no Calendar com Meet (transcrição
+# ligada) para uma linha de academia.meetings. Espelha core-create-meeting.
+[functions.academia-create-meeting]
+verify_jwt = false
+
+# Transcrição e ata da devolutiva da Academia.
+#
+# academia-poll-meeting-transcripts é chamada pelo pg_cron com um segredo
+# dedicado (academia_poll_cron_secret) — o gateway não pode pré-verificar isso.
+[functions.academia-poll-meeting-transcripts]
+verify_jwt = false
+
+[functions.academia-fetch-meeting-artifacts]
+verify_jwt = false
+
+[functions.generate-academia-ata]
+verify_jwt = false
+
+# generate-academia-relatorio — rascunha o relatório do diagnóstico. Verifica o
+# bearer em função (staff ou service role), como as outras da Academia: o
+# gateway não consegue pré-verificar os JWTs ES256 dos usuários.
+[functions.generate-academia-relatorio]
+verify_jwt = false
+
+# clicksign-webhook — recebe eventos de documentos da ClickSign (contratos
+# assinados por todos: auto_close/close/document_closed) e grava cada entrega
+# verificada em automations.clicksign_events (via RPC ingest_clicksign_event).
+# Fail-closed: sem CLICKSIGN_WEBHOOK_SECRET ou sem HMAC válido (Content-Hmac)
+# → 401. ClickSign não manda JWT do Supabase, então o gateway não pode
+# verificar — a autenticação é o HMAC dentro da função.
+[functions.clicksign-webhook]
+verify_jwt = false
+
+# clicksign-extract-contract — fase 3: extrai os campos dos PDFs assinados do
+# bucket contratos-clicksign para automations.clicksign_contract_data (regex
+# ancorada + validação determinística). Invocada por pg_cron a cada 5 min;
+# fail-closed no bearer CLICKSIGN_EXTRACT_CRON_SECRET em-função (o gateway não
+# valida o bearer do cron), padrão gsengage-sync. Fase 4: a mesma run processa
+# a fila pending_send dos magic links de onboarding (e-mail via Resend).
+[functions.clicksign-extract-contract]
+verify_jwt = false
+
+# vanguard-chat-email-notify — aviso por e-mail de mensagem não lida no chat do
+# Vanguard. Chamada pelo pg_cron (valida o bearer do cron), mesmo padrão acima.
+[functions.vanguard-chat-email-notify]
+verify_jwt = false
+
+# onboarding-form-context / onboarding-form-submit — fase 4: formulário
+# público de onboarding pós-contrato (/onboarding/<token>). Chamados pela
+# página pública com o anon key; a autenticação é o token do magic link
+# (só o sha256 vive no banco) + desafio do e-mail com bloqueio em 5 erros,
+# resolvidos atomicamente nas RPCs get_onboarding_form_context /
+# submit_onboarding_form.
+[functions.onboarding-form-context]
+verify_jwt = false
+
+[functions.onboarding-form-submit]
+
+# Pixel de visualização do e-mail de onboarding: o client de e-mail busca a
+# imagem sem JWT nenhum; a função sempre responde o GIF 1x1 e o pior que um
+# UUID chutado faz é uma notificação interna falsa (dedupe 1 por link).
+[functions.onboarding-track]
+verify_jwt = false
+
+# Checkout pagar.me (Pix, cobrança única, LPs externas). Os quatro são
+# necessariamente públicos: o comprador vem de uma landing page de fora e não
+# tem sessão nenhuma, e a pagar.me não manda JWT do Supabase. Cada um faz a
+# própria porta:
+#   checkout-offer        — só devolve dados de vitrine da oferta ativa.
+#   pagarme-create-order  — preço lido do banco (nunca do request) + rate limit
+#                           por e-mail e por IP.
+#   pagarme-order-status  — autenticado pelo status_token opaco do pedido.
+#   pagarme-webhook       — confere a credencial da pagar.me E re-consulta
+#                           GET /orders/{id} antes de liberar qualquer acesso.
+[functions.checkout-offer]
+verify_jwt = false
+
+[functions.checkout-quote]
+verify_jwt = false
+
+[functions.pagarme-create-order]
+verify_jwt = false
+
+[functions.pagarme-order-status]
+verify_jwt = false
+
+[functions.pagarme-webhook]
+verify_jwt = false
+
+# academia-delete-meeting — cancela a reunião: apaga o evento do Google e marca
+# a linha como cancelada. Staff-only (a do CORE aceita qualquer autenticado; a
+# da Academia não, porque o aluno não tem caminho de cancelar na interface).
+[functions.academia-delete-meeting]
+verify_jwt = false
+
+# academia-reschedule-meeting — move a reunião de horário. Cria o evento novo
+# antes de apagar o velho, e confere choque somando os três produtos.
+[functions.academia-reschedule-meeting]
+verify_jwt = false
+
+# maestro-metrics-oauth — Maestro › Métricas: início e callback do OAuth do
+# Meta Business / Google Ads / GA4. O GET do callback vem da plataforma, sem JWT.
+[functions.maestro-metrics-oauth]
+verify_jwt = false
+
+# maestro-metrics-sync — importa os últimos N dias da plataforma conectada e
+# grava o snapshot normalizado (verifica o JWT do aluno em função). Também é
+# chamada pelo pg_cron (job maestro-metrics-sync-weekly) com o bearer
+# MAESTRO_METRICS_CRON_SECRET, que reimporta todas as conexões.
+[functions.maestro-metrics-sync]
+verify_jwt = false
+
+# Fase 0 da migração Supabase -> Railway: funções publicadas em produção que
+# não estavam no repo (código trazido do download de produção). O verify_jwt
+# de cada uma é o que está em produção hoje, não o padrão deste arquivo.
+# (cleanup-ended-meetings e core-backfill-transcript vieram antes, pelo PR #456.)
+
+# core-cleanup-orphan-events — manutenção pontual (staff): apaga eventos
+# "(reagendada)" órfãos do Google Calendar. Dry-run por padrão.
+[functions.core-cleanup-orphan-events]
+verify_jwt = false
+
+# htmltest — parece teste manual (página HTML fixa).
+[functions.htmltest]
+verify_jwt = false
+
+# Atividades do Maestro que saíram do app em abr/2026 (diagnóstico comercial,
+# OKRs de branding, plano de 30 dias). plano-30-dias está com verify_jwt = true
+# em produção (o gateway confere o JWT antes); a função também valida o
+# usuário por conta própria com auth.getUser.
+[functions.maestro-activity-diagnostico-comercial]
+verify_jwt = false
+
+[functions.maestro-activity-okrs-branding]
+verify_jwt = false
+
+[functions.maestro-activity-plano-30-dias]
+verify_jwt = true
+
+# match-vanguard-notify — legado do Match, substituída por match-notify
+# (BRL Match como produto próprio); grava nas views public.match_vanguard_*.
+[functions.match-vanguard-notify]
+verify_jwt = false
+
+# precificacao — página pública da calculadora de precificação para clínicas
+# (e ?file=xlsx para a planilha). Sem JWT e sem chamador no código.
+[functions.precificacao]
+verify_jwt = false
+
+# turing-transcribe — transcreve (Whisper) o áudio de um participante do Teste
+# de Turing. verify_jwt = true em produção; também valida o usuário na função.
+[functions.turing-transcribe]
+verify_jwt = true
+
+# academia-lembrete-reuniao — cron de 30 em 30 min; manda o e-mail de lembrete
+# ao consultor quando a devolutiva está a ~24h. Autentica in-function com
+# ACADEMIA_LEMBRETE_CRON_SECRET (vault: academia_lembrete_cron_secret) ou a
+# service role, igual ao academia-poll-meeting-transcripts.
+[functions.academia-lembrete-reuniao]
+verify_jwt = false
