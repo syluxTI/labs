@@ -1,0 +1,1938 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System Minimal - Linear/Vercel Style */
+
+@layer base {
+  :root {
+    /* Light Mode - Clean White Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+
+    /* Cards/Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Primary - Coral médio (matiz entre laranja, vermelho, ciano, verde) */
+    --primary: 18 70% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 15% 96%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 210 15% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 210 15% 94%;
+    --accent-foreground: 220 15% 15%;
+
+    --destructive: 4 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 90%;
+    --input: 220 12% 90%;
+    --ring: 18 70% 52%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Light */
+    --sidebar-background: 210 15% 98%;
+    --sidebar-foreground: 220 10% 45%;
+    --sidebar-primary: 18 70% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 94%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 220 12% 92%;
+    --sidebar-ring: 18 70% 52%;
+
+    /* Cores dos 5 Pilares - tons derivados */
+    --pilar-estrategia: 18 70% 52%;
+    --pilar-pessoas: 200 55% 50%;
+    --pilar-lideranca: 90 45% 45%;
+    --pilar-receita: 25 65% 50%;
+    --pilar-processos: 350 55% 50%;
+    --pilar-marketing: 4 65% 52%;
+    --pilar-financeiro: 45 55% 50%;
+
+    /* Status colors */
+    --status-pending: 35 65% 50%;
+    --status-completed: 90 45% 45%;
+    --status-blocked: 220 10% 70%;
+    --status-active: 18 70% 52%;
+
+    /* BRL Match brand — vermelho institucional. Token único pra trocar do hardcoded #93000E. */
+    --brl-primary: 354 100% 29%;        /* #93000E */
+    --brl-primary-hover: 354 100% 24%;  /* #7A000C */
+  }
+
+  .dark {
+    /* Dark Mode */
+    --background: 220 15% 8%;
+    --foreground: 0 0% 98%;
+    --card: 220 15% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 15% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 18 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 220 15% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 4 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 18 70% 55%;
+    --sidebar-background: 220 15% 6%;
+    --sidebar-foreground: 220 10% 60%;
+    --sidebar-primary: 18 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 18 70% 55%;
+
+    /* BRL Match brand (dark mode) — leve clareada pra contraste em fundos escuros */
+    --brl-primary: 354 90% 38%;
+    --brl-primary-hover: 354 90% 32%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Brand Audit Report — PDF-matching scope */
+.brand-audit-report {
+  font-family: 'Sora', sans-serif;
+  --ba-bordeaux: #93000E;
+  --ba-bordeaux-light: #b8001a;
+  --ba-bordeaux-tint: #faf0f0;
+  --ba-text-dark: #1a1a1a;
+  --ba-text-med: #555555;
+  --ba-text-light: #686868;
+  --ba-border: #e8e8e8;
+}
+
+/* Devolutiva Report — PDF-matching scope */
+.devolutiva-report {
+  font-family: 'Sora', sans-serif;
+  --ba-bordeaux: #93000E;
+  --ba-bordeaux-light: #b8001a;
+  --ba-bordeaux-tint: #faf0f0;
+  --ba-text-dark: #1a1a1a;
+  --ba-text-med: #555555;
+  --ba-text-light: #686868;
+  --ba-border: #e8e8e8;
+}
+
+/* ==========================================
+   MaestroIA Theme — Scoped to .maestro-theme
+   Primary: Trustfire Red #E63534 → 0 78% 55%
+   Secondary: Heavy Grey #2B2B2B → 0 0% 17%
+   ========================================== */
+.maestro-theme {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 17%;
+  --primary: 0 78% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 5% 94%;
+  --accent-foreground: 0 0% 17%;
+  --destructive: 0 78% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 0 78% 55%;
+  --radius: 0.75rem;
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 0 0% 45%;
+  --sidebar-primary: 0 78% 55%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 3% 94%;
+  --sidebar-accent-foreground: 0 0% 17%;
+  --sidebar-border: 0 0% 91%;
+  --sidebar-ring: 0 78% 55%;
+}
+
+.maestro-theme.dark {
+  --background: 0 0% 7%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 78% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 0 3% 14%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 78% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 0 78% 58%;
+  --sidebar-background: 0 0% 5%;
+  --sidebar-foreground: 0 0% 60%;
+  --sidebar-primary: 0 78% 58%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 2% 12%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 0 0% 15%;
+  --sidebar-ring: 0 78% 58%;
+}
+
+/* ==========================================
+   CORE Theme — Scoped to .core-theme
+   Primary:   Pineapple Yellow #FFCD01 → 48 100% 50%
+   Secondary: Heavy Grey      #2B2B2B → 0   0%   17%
+   Note: --primary-foreground stays dark (Heavy Grey) because pure
+   white on Pineapple Yellow fails AA contrast. Sidebar keeps Heavy
+   Grey as background for premium feel + yellow as the active accent.
+   ========================================== */
+.core-theme {
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  --background: 0 0% 99%;
+  --foreground: 0 0% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 12%;
+  --primary: 48 100% 50%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 48 30% 96%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 48 60% 92%;
+  --accent-foreground: 0 0% 17%;
+  --destructive: 0 78% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 48 100% 50%;
+  --radius: 0.75rem;
+  --sidebar-background: 0 0% 12%;
+  --sidebar-foreground: 0 0% 75%;
+  --sidebar-primary: 48 100% 50%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 18%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 22%;
+  --sidebar-ring: 48 100% 50%;
+  /* Tokens do design system da visão do cliente (ver `.core-cliente` abaixo).
+     Repetidos aqui só para que as peças de `components/core/cliente` também
+     funcionem dentro do shell do staff. */
+  --core-brand: 48 100% 50%;
+  --core-brand-ink: 40 100% 29%;
+  --core-brand-soft: 48 100% 94%;
+  --core-success: 152 55% 32%;
+  --core-success-soft: 148 45% 94%;
+  --core-warning: 30 85% 38%;
+  --core-warning-soft: 38 90% 94%;
+  --core-danger: 2 68% 46%;
+  --core-danger-soft: 4 80% 96%;
+  --core-info: 214 65% 45%;
+  --core-info-soft: 214 80% 96%;
+  --core-subtle: 0 0% 96%;
+  --core-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.05);
+  --core-shadow-md: 0 4px 16px -2px hsl(0 0% 0% / 0.08);
+  --core-shadow-lg: 0 12px 40px -8px hsl(0 0% 0% / 0.18);
+}
+
+.core-theme.dark {
+  --background: 0 0% 8%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 48 100% 55%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 48 30% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 78% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 48 100% 55%;
+  --sidebar-background: 0 0% 6%;
+  --sidebar-foreground: 0 0% 70%;
+  --sidebar-primary: 48 100% 55%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 13%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-ring: 48 100% 55%;
+  --core-brand: 48 100% 55%;
+  --core-brand-ink: 48 100% 58%;
+  --core-brand-soft: 48 40% 13%;
+  --core-success: 150 50% 58%;
+  --core-success-soft: 150 30% 12%;
+  --core-warning: 36 90% 62%;
+  --core-warning-soft: 34 40% 12%;
+  --core-danger: 2 80% 68%;
+  --core-danger-soft: 2 40% 13%;
+  --core-info: 214 85% 72%;
+  --core-info-soft: 214 35% 14%;
+  --core-subtle: 0 0% 9.5%;
+  --core-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+  --core-shadow-md: 0 8px 24px -6px hsl(0 0% 0% / 0.45);
+  --core-shadow-lg: 0 16px 48px -8px hsl(0 0% 0% / 0.6);
+}
+
+/* ==========================================
+   CORE · Visão do cliente — Scoped to .core-cliente
+   Aplicado pelo `CoreLayout` (junto de `.core-theme`) quando quem entra é o
+   DONO; `.dark` vem do seletor de tema da barra lateral.
+
+   Claro: papel quente (#FBFAF7), cartões brancos, grafite no texto.
+   Escuro: carvão quente (#131211), cartões um degrau acima.
+   O amarelo CORE (#FFCC00) é PREENCHIMENTO — botão, item ativo, progresso.
+   Em texto, no tema claro, ele vira `--core-brand-ink` (ouro escuro), porque
+   amarelo sobre branco não passa em contraste.
+
+   Tokens semânticos extras (`--core-*`, viram `bg-core-*` / `text-core-*`
+   no Tailwind): brand · brand-ink · brand-soft · success · warning · danger
+   · info (cada um com `-soft` para fundo de etiqueta) · subtle (superfície
+   rebaixada, ex.: coluna do quadro) · shadow-sm/md/lg (`shadow-core-*`).
+   ========================================== */
+.core-cliente {
+  color-scheme: light;
+  --background: 40 20% 98%;
+  --foreground: 30 8% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 8% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 8% 11%;
+  --primary: 48 100% 50%;
+  --primary-foreground: 30 8% 11%;
+  --secondary: 40 14% 93%;
+  --secondary-foreground: 30 8% 11%;
+  --muted: 40 16% 95%;
+  --muted-foreground: 30 5% 40%;
+  --accent: 40 16% 94%;
+  --accent-foreground: 30 8% 11%;
+  --destructive: 2 70% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 38 14% 89%;
+  --input: 38 12% 85%;
+  --ring: 42 100% 38%;
+  --radius: 0.75rem;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 30 5% 36%;
+  --sidebar-primary: 48 100% 50%;
+  --sidebar-primary-foreground: 30 8% 11%;
+  --sidebar-accent: 40 18% 95%;
+  --sidebar-accent-foreground: 30 8% 11%;
+  --sidebar-border: 38 14% 91%;
+  --sidebar-ring: 42 100% 38%;
+
+  --core-brand: 48 100% 50%;
+  --core-brand-ink: 40 100% 29%;
+  --core-brand-soft: 48 100% 94%;
+  --core-success: 152 55% 32%;
+  --core-success-soft: 148 45% 94%;
+  --core-warning: 30 85% 38%;
+  --core-warning-soft: 38 90% 94%;
+  --core-danger: 2 68% 46%;
+  --core-danger-soft: 4 80% 96%;
+  --core-info: 214 65% 45%;
+  --core-info-soft: 214 80% 96%;
+  --core-subtle: 40 16% 96%;
+  --core-shadow-sm: 0 1px 2px hsl(30 15% 15% / 0.05), 0 1px 1px hsl(30 15% 15% / 0.03);
+  --core-shadow-md: 0 1px 2px hsl(30 15% 15% / 0.04), 0 6px 20px -4px hsl(30 15% 15% / 0.09);
+  --core-shadow-lg: 0 16px 44px -10px hsl(30 15% 15% / 0.22);
+}
+
+.core-cliente.dark {
+  color-scheme: dark;
+  --background: 30 5% 7%;
+  --foreground: 40 12% 95%;
+  --card: 30 4% 10%;
+  --card-foreground: 40 12% 95%;
+  --popover: 30 4% 11%;
+  --popover-foreground: 40 12% 95%;
+  --primary: 48 100% 52%;
+  --primary-foreground: 30 8% 9%;
+  --secondary: 30 4% 17%;
+  --secondary-foreground: 40 12% 95%;
+  --muted: 30 4% 14%;
+  --muted-foreground: 36 6% 63%;
+  --accent: 30 4% 15%;
+  --accent-foreground: 40 12% 95%;
+  --destructive: 2 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 4% 17%;
+  --input: 30 4% 21%;
+  --ring: 48 100% 52%;
+  --sidebar-background: 30 5% 8.5%;
+  --sidebar-foreground: 36 6% 66%;
+  --sidebar-primary: 48 100% 52%;
+  --sidebar-primary-foreground: 30 8% 9%;
+  --sidebar-accent: 30 4% 13%;
+  --sidebar-accent-foreground: 40 12% 95%;
+  --sidebar-border: 30 4% 14%;
+  --sidebar-ring: 48 100% 52%;
+
+  --core-brand: 48 100% 52%;
+  --core-brand-ink: 47 100% 62%;
+  --core-brand-soft: 45 45% 13%;
+  --core-success: 150 50% 58%;
+  --core-success-soft: 150 30% 12%;
+  --core-warning: 36 90% 62%;
+  --core-warning-soft: 34 40% 12%;
+  --core-danger: 2 80% 68%;
+  --core-danger-soft: 2 40% 13%;
+  --core-info: 214 85% 72%;
+  --core-info-soft: 214 35% 14%;
+  --core-subtle: 30 5% 8.5%;
+  --core-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+  --core-shadow-md: 0 1px 2px hsl(0 0% 0% / 0.3), 0 8px 24px -6px hsl(0 0% 0% / 0.45);
+  --core-shadow-lg: 0 16px 48px -8px hsl(0 0% 0% / 0.6);
+}
+
+/* Adaptador do tema CLARO para peças escritas só para o escuro (diálogos de
+   prova do quadro, chat com a equipe): o amarelo e os tons -300/-400 do
+   Tailwind são claros demais sobre branco, então viram os tokens de texto
+   correspondentes. No escuro nada muda. */
+.core-cliente:not(.dark) .text-primary { color: hsl(var(--core-brand-ink)); }
+.core-cliente:not(.dark) .text-emerald-300,
+.core-cliente:not(.dark) .text-emerald-400,
+.core-cliente:not(.dark) .text-emerald-500 { color: hsl(var(--core-success)); }
+.core-cliente:not(.dark) .text-orange-400 { color: hsl(var(--core-warning)); }
+.core-cliente:not(.dark) .text-amber-300,
+.core-cliente:not(.dark) .text-amber-400 { color: hsl(var(--core-warning)); }
+.core-cliente:not(.dark) .text-red-400,
+.core-cliente:not(.dark) .text-red-400\/90 { color: hsl(var(--core-danger)); }
+.core-cliente:not(.dark) .text-blue-300 { color: hsl(var(--core-info)); }
+
+/* ==========================================
+   ATLAS Theme — Scoped to .atlas-theme
+   Primary:   Insight Green #8BBF4A → 87 48% 52%
+   Secondary: Heavy Grey    #2B2B2B → 0  0%  17%
+   Note: --primary-foreground stays dark (Heavy Grey) — white on Insight
+   Green fails AA contrast (2.27:1). Sidebar mirrors Core's high-contrast
+   pattern: dark slate background with the green as the active accent.
+   ========================================== */
+.atlas-theme {
+  --background: 0 0% 99%;
+  --foreground: 0 0% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 12%;
+  --primary: 87 48% 52%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 87 25% 96%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 87 40% 92%;
+  --accent-foreground: 0 0% 17%;
+  --destructive: 0 78% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 87 48% 52%;
+  --radius: 0.75rem;
+  --sidebar-background: 0 0% 12%;
+  --sidebar-foreground: 0 0% 75%;
+  --sidebar-primary: 87 48% 52%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 18%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 22%;
+  --sidebar-ring: 87 48% 52%;
+}
+
+.atlas-theme.dark {
+  --background: 0 0% 8%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 87 50% 58%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 87 30% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 78% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 87 50% 58%;
+  --sidebar-background: 0 0% 6%;
+  --sidebar-foreground: 0 0% 70%;
+  --sidebar-primary: 87 50% 58%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 13%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-ring: 87 50% 58%;
+}
+
+/* ==========================================
+   SALUS Theme — Scoped to .salus-theme
+   Primary:   Mindful Blue #5EC3E6 → 195 73% 64%
+   Secondary: Heavy Grey   #2B2B2B → 0   0%  17%
+   Note: --primary-foreground stays dark (Heavy Grey) — white on Mindful Blue
+   fails AA contrast. Sidebar keeps the high-contrast dark-slate pattern with
+   the blue as the active accent.
+   ========================================== */
+.salus-theme {
+  --background: 0 0% 99%;
+  --foreground: 0 0% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 12%;
+  --primary: 195 73% 64%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 195 45% 96%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 195 60% 92%;
+  --accent-foreground: 0 0% 17%;
+  --destructive: 0 78% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --ring: 195 73% 64%;
+  --radius: 0.75rem;
+  --sidebar-background: 0 0% 12%;
+  --sidebar-foreground: 0 0% 75%;
+  --sidebar-primary: 195 73% 64%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 18%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 22%;
+  --sidebar-ring: 195 73% 64%;
+}
+
+.salus-theme.dark {
+  --background: 0 0% 8%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 195 75% 68%;
+  --primary-foreground: 0 0% 12%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 195 35% 20%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 78% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 195 75% 68%;
+  --sidebar-background: 0 0% 6%;
+  --sidebar-foreground: 0 0% 70%;
+  --sidebar-primary: 195 75% 68%;
+  --sidebar-primary-foreground: 0 0% 12%;
+  --sidebar-accent: 0 0% 13%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-ring: 195 75% 68%;
+}
+
+/* ==========================================
+   MATCH Theme — Scoped to .match-theme
+   Design System "Match Premium" — paleta navy editorial.
+   Primary:    Navy           #183870 → 217 65% 27%
+   Hover:      Navy light     #2a5197 → 216 56% 38%
+   Text 2nd:   Grey medium    #686868 → 0 0% 41%
+   Text dark:  Grey shadow    #2B2B2B → 0 0% 17%
+   Page bg:    Off-white      #F4F5F7 → 220 11% 96%
+   Border:     Soft grey      #E3E6EB → 220 14% 91%
+   Success:    Green          #2E7D4F → 144 47% 33%
+   ========================================== */
+.match-theme {
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  --background: 220 11% 96%;
+  --foreground: 0 0% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 17%;
+  --primary: 217 65% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 0 0% 41%;
+  --accent: 217 65% 96%;
+  --accent-foreground: 217 65% 27%;
+  --destructive: 0 78% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 14% 91%;
+  --input: 220 14% 91%;
+  /* Tokens canônicos do Match (hex pra usar em inline styles e components) */
+  --match-navy: #183870;
+  --match-navy-light: #2a5197;
+  --match-grey-medium: #686868;
+  --match-grey-shadow: #2b2b2b;
+  --match-page-bg: #f4f5f7;
+  --match-border: #e3e6eb;
+  --match-success: #2e7d4f;
+  --match-white: #ffffff;
+  --match-accent-soft: rgba(24, 56, 112, 0.06);
+  --ring: 217 65% 27%;
+  --radius: 0.625rem;
+  --sidebar-background: 0 0% 17%;
+  --sidebar-foreground: 0 0% 75%;
+  --sidebar-primary: 217 65% 35%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 22%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 24%;
+  --sidebar-ring: 217 65% 35%;
+  /* BRL tokens dentro do Match → re-mapeados pra navy */
+  --brl-primary: 217 65% 27%;
+  --brl-primary-hover: 216 56% 38%;
+}
+
+/* ==========================================
+   MATCH Theme — overrides globais
+   Substitui os hex hardcoded (#93000E etc.) e classes bg-brl-primary
+   usados nos componentes legados do Match. Cobre toda a sub-árvore
+   .match-theme sem precisar refatorar cada arquivo.
+   ========================================== */
+
+/* Sora inherited em todos os filhos */
+.match-theme,
+.match-theme * {
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+}
+/* Mas elementos `font-mono` (códigos, JWTs, hex inputs) mantêm monospace */
+.match-theme .font-mono,
+.match-theme [class*="font-mono"] {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace !important;
+}
+
+/* Primary hex BRL Red → Match Navy */
+.match-theme .bg-\[\#93000E\],
+.match-theme .bg-brl-primary {
+  background-color: var(--match-navy) !important;
+}
+.match-theme .hover\:bg-\[\#93000E\]:hover,
+.match-theme .hover\:bg-brl-primary:hover {
+  background-color: var(--match-navy) !important;
+}
+.match-theme .bg-\[\#7a000b\],
+.match-theme .bg-\[\#7a000c\],
+.match-theme .bg-brl-primary-hover {
+  background-color: var(--match-navy-light) !important;
+}
+.match-theme .hover\:bg-\[\#7a000b\]:hover,
+.match-theme .hover\:bg-\[\#7a000c\]:hover,
+.match-theme .hover\:bg-brl-primary-hover:hover {
+  background-color: var(--match-navy-light) !important;
+}
+.match-theme .bg-\[\#b8001a\] {
+  background-color: var(--match-navy-light) !important;
+}
+
+.match-theme .text-\[\#93000E\],
+.match-theme .text-brl-primary {
+  color: var(--match-navy) !important;
+}
+.match-theme .hover\:text-\[\#93000E\]:hover {
+  color: var(--match-navy) !important;
+}
+.match-theme .text-\[\#7a000b\] {
+  color: var(--match-navy-light) !important;
+}
+
+.match-theme .border-\[\#93000E\] {
+  border-color: var(--match-navy) !important;
+}
+.match-theme .border-brl-primary {
+  border-color: var(--match-navy) !important;
+}
+
+/* Gradientes (from/via/to) — redireciona pros tons navy */
+.match-theme .from-\[\#93000E\],
+.match-theme .from-brl-primary {
+  --tw-gradient-from: var(--match-navy) !important;
+  --tw-gradient-to: rgba(24, 56, 112, 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+.match-theme .from-\[\#7a000c\] {
+  --tw-gradient-from: var(--match-navy-light) !important;
+  --tw-gradient-to: rgba(42, 81, 151, 0) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+.match-theme .via-\[\#93000E\] {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--match-navy), var(--tw-gradient-to) !important;
+}
+.match-theme .to-\[\#7a000c\],
+.match-theme .to-brl-primary-hover {
+  --tw-gradient-to: var(--match-navy-light) !important;
+}
+.match-theme .to-\[\#b8001a\] {
+  --tw-gradient-to: var(--match-navy-light) !important;
+}
+
+/* Ring/outline pra focus states */
+.match-theme .ring-\[\#93000E\]\/40 {
+  --tw-ring-color: rgba(24, 56, 112, 0.4) !important;
+}
+.match-theme .ring-\[\#93000E\]\/50 {
+  --tw-ring-color: rgba(24, 56, 112, 0.5) !important;
+}
+.match-theme .focus-visible\:ring-\[\#93000E\]\/50:focus-visible {
+  --tw-ring-color: rgba(24, 56, 112, 0.5) !important;
+}
+
+/* Sidebar escura: ajusta cores de texto e hover pra serem visíveis no dark bg */
+.match-theme aside[aria-label*="Match"] .text-muted-foreground,
+.match-theme aside[aria-label*="Match"] .hover\:text-foreground:hover {
+  color: hsl(var(--sidebar-foreground)) !important;
+}
+.match-theme aside[aria-label*="Match"] .hover\:bg-muted:hover {
+  background-color: hsl(var(--sidebar-accent)) !important;
+  color: hsl(var(--sidebar-accent-foreground)) !important;
+}
+.match-theme aside[aria-label*="Match"] .border-border,
+.match-theme aside[aria-label*="Match"] [aria-hidden].border-t {
+  border-color: hsl(var(--sidebar-border)) !important;
+}
+
+/* Card editorial: borda mais suave e raio um pouco maior */
+.match-theme [data-slot="card"],
+.match-theme .rounded-xl.border.bg-card,
+.match-theme .rounded-lg.border.bg-card {
+  border-color: var(--match-border) !important;
+}
+
+.match-theme.dark {
+  --background: 0 0% 8%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 354 90% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 60%;
+  --accent: 354 30% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 78% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 354 90% 45%;
+  --sidebar-background: 0 0% 6%;
+  --sidebar-foreground: 0 0% 70%;
+  --sidebar-primary: 354 90% 45%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 13%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-ring: 354 90% 45%;
+}
+
+/* Utility classes - minimal */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(to right, hsl(24 95% 53%), hsl(38 95% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* AI suggestion glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px 0 hsl(var(--primary) / 0.4); }
+  50% { box-shadow: 0 0 16px 4px hsl(var(--primary) / 0.6); }
+}
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Fundo ambiente da Academia: uma varredura verde da esquerda para a direita.
+ *
+ * O laço tem que fechar SEM salto, e a versão anterior saltava. Ela usava
+ * `background-size: 200%` com as duas pontas do gradiente iguais, na crença de
+ * que ponta igual = emenda invisível. Não basta, por dois motivos:
+ *
+ * 1. O desenho todo precisa ser periódico no deslocamento, não só coincidir nas
+ *    bordas. As paradas iam 0.10 / 0.42 / 0.08 / 0.38 / 0.10 / 0.42 / 0.08 e
+ *    então voltavam a 0.10 — o último trecho quebrava o padrão, então o quadro
+ *    final não era igual ao inicial e a volta aparecia.
+ * 2. O gradiente é INCLINADO (100deg). O deslocamento ao longo do eixo do
+ *    gradiente é `dx · sen(θ)`, não `dx`, e o comprimento do eixo cresce com a
+ *    altura da caixa. Com `background-position` em porcentagem não há valor que
+ *    feche o ciclo em todas as alturas de janela.
+ *
+ * A versão atual resolve os dois: `repeating-linear-gradient` com período fixo
+ * em PIXELS (2000px ao longo do eixo) e `transform: translate3d` de exatamente
+ * 2000 / sen(100°) = 2030,9px na horizontal — um período inteiro, em qualquer
+ * tamanho de janela. A camada é esticada 2100px para cada lado (no JSX) para o
+ * deslocamento não descobrir a borda; o pai tem `overflow-hidden`.
+ *
+ * As paradas NÃO são simétricas de propósito: o verde forte fica num platô
+ * largo (340px–960px) e o claro estica no resto. Com um pico estreito entre
+ * dois vales, o fundo lia como uma listra passando; com o platô, lê como uma
+ * área verde que atravessa a tela.
+ *
+ * O período é maior que a maioria das janelas (2000px), de propósito: numa tela
+ * de 1440px o aluno vê UMA área verde entrando e saindo, não um padrão que se
+ * repete. Repetição visível denuncia o truque. A duração (40s) sai de manter os
+ * ~50px/s dos ajustes anteriores — período maior no mesmo ritmo pede mais
+ * tempo, senão a varredura acelera.
+ *
+ * `transform` também é mais barato que `background-position`: compõe na GPU em
+ * vez de repintar um gradiente de tela cheia a cada quadro. */
+@keyframes academia-aurora-sweep {
+  from { transform: translate3d(-2030.9px, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.academia-aurora {
+  background-image: repeating-linear-gradient(
+    100deg,
+    hsl(var(--academia-varredura) / 0.12) 0px,
+    hsl(var(--academia-varredura) / 0.30) 140px,
+    hsl(var(--academia-varredura) / 0.42) 340px,
+    hsl(var(--academia-varredura) / 0.42) 960px,
+    hsl(var(--academia-varredura) / 0.30) 1180px,
+    hsl(var(--academia-varredura) / 0.14) 1450px,
+    hsl(var(--academia-varredura) / 0.12) 1750px,
+    hsl(var(--academia-varredura) / 0.12) 2000px
+  );
+  animation: academia-aurora-sweep 40s linear infinite;
+  will-change: transform;
+}
+
+/* O `useReducedMotion` do framer-motion não alcança animação CSS, e este
+ * arquivo não tem um guard global de movimento — daí o media query aqui.
+ * A cor fica; só o movimento sai. */
+@media (prefers-reduced-motion: reduce) {
+  .academia-aurora {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Vidro da Academia: os cartões que flutuam sobre a varredura verde.
+ *
+ * O visual pedido é "Frutiger Aero, só que verde" — vidro molhado, brilho no
+ * topo, fio de luz na borda. Três camadas, todas em `background-image` e não em
+ * pseudo-elemento: camada de fundo pinta ABAIXO do conteúdo por definição,
+ * enquanto um `::before` posicionado pintaria por cima do texto e obrigaria a
+ * mexer em z-index de cada filho.
+ *
+ * 1. O brilho: branco forte no topo que CORTA SECO em 46%. O corte é a
+ *    assinatura do dialeto — degradê suave até embaixo lê como cartão
+ *    desbotado; o corte lê como reflexo numa superfície.
+ * 2. Uma lavagem verde diagonal, para o vidro pegar a cor do fundo em vez de
+ *    ficar cinza.
+ * 3. `backdrop-filter: blur + saturate` — o `saturate(160%)` é o que faz a
+ *    varredura atrás parecer água colorida e não borrão cinza.
+ *
+ * O piso continua sendo legibilidade: o `--card` a 78% (e não os 55-60% de um
+ * vidro "de verdade") é o mínimo que mantém `muted-foreground` acima de 4,5:1
+ * quando o pico da varredura passa por trás do cartão.
+ *
+ * `saturate` no backdrop obriga o navegador a promover a camada; por isso este
+ * efeito fica nos POUCOS cartões que ficam sobre a varredura, não em toda
+ * superfície do produto. */
+.academia-vidro {
+  background-color: hsl(var(--card) / 0.78);
+  background-image:
+    linear-gradient(
+      to bottom,
+      hsl(0 0% 100% / 0.55) 0%,
+      hsl(0 0% 100% / 0.18) 45%,
+      hsl(0 0% 100% / 0) 46%,
+      hsl(0 0% 100% / 0) 100%
+    ),
+    linear-gradient(
+      160deg,
+      hsl(var(--academia-aurora) / 0.10) 0%,
+      hsl(var(--academia-aurora) / 0.02) 100%
+    );
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid hsl(0 0% 100% / 0.6);
+  box-shadow:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.75),
+    0 1px 2px 0 hsl(var(--academia-aurora) / 0.18),
+    0 12px 28px -14px hsl(var(--academia-aurora) / 0.45);
+}
+
+/* No escuro o brilho branco vira mancha leitosa: cai para um fio. A borda
+   também — 60% de branco sobre fundo escuro desenha um contorno duro. */
+.dark .academia-vidro {
+  background-color: hsl(var(--card) / 0.72);
+  background-image:
+    linear-gradient(
+      to bottom,
+      hsl(0 0% 100% / 0.10) 0%,
+      hsl(0 0% 100% / 0.04) 45%,
+      hsl(0 0% 100% / 0) 46%,
+      hsl(0 0% 100% / 0) 100%
+    ),
+    linear-gradient(
+      160deg,
+      hsl(var(--academia-aurora) / 0.16) 0%,
+      hsl(var(--academia-aurora) / 0.04) 100%
+    );
+  border-color: hsl(0 0% 100% / 0.12);
+  box-shadow:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.14),
+    0 12px 28px -14px hsl(0 0% 0% / 0.6);
+}
+
+/* Variante tingida do vidro, para o cartão que precisa se anunciar como
+   convite (a devolutiva, no fim do diagnóstico). Mais opaca que o vidro
+   neutro de propósito: aqui o texto é miúdo e de apoio, e a transparência que
+   embeleza um painel grande apaga um parágrafo pequeno. */
+.academia-vidro-verde {
+  background-color: hsl(var(--card) / 0.9);
+  background-image:
+    linear-gradient(
+      to bottom,
+      hsl(0 0% 100% / 0.5) 0%,
+      hsl(0 0% 100% / 0.16) 45%,
+      hsl(0 0% 100% / 0) 46%,
+      hsl(0 0% 100% / 0) 100%
+    ),
+    linear-gradient(
+      160deg,
+      hsl(var(--brl-primary) / 0.12) 0%,
+      hsl(var(--brl-primary) / 0.04) 100%
+    );
+  border-color: hsl(var(--brl-primary) / 0.35);
+}
+.dark .academia-vidro-verde {
+  background-color: hsl(var(--card) / 0.88);
+  border-color: hsl(var(--brl-primary) / 0.45);
+}
+
+/* Vidro fino, para superfície cujo CONTEÚDO carrega o próprio fundo — o chat,
+   onde o texto vive dentro de balões opacos. Aí dá para descer de 78% para
+   62% de opacidade e o vidro finalmente se lê como vidro, sem custo de
+   leitura. Não usar em cartão de texto corrido: lá os 78% são o piso. */
+.academia-vidro-fino {
+  background-color: hsl(var(--card) / 0.62);
+  /* Sem o brilho do vidro padrão. Aquele corte seco em 46% funciona num cartão
+     baixo, onde lê como reflexo; numa superfície ALTA como o chat ele vira uma
+     faixa horizontal atravessando o meio da conversa. No lugar dele, uma
+     lavagem verde CHAPADA — as duas paradas iguais são o que a torna plana. */
+  background-image: linear-gradient(
+    hsl(var(--brl-primary) / 0.12),
+    hsl(var(--brl-primary) / 0.12)
+  );
+}
+.dark .academia-vidro-fino {
+  background-color: hsl(var(--card) / 0.58);
+  background-image: linear-gradient(
+    hsl(var(--brl-primary) / 0.18),
+    hsl(var(--brl-primary) / 0.18)
+  );
+}
+
+/* Sem suporte a `backdrop-filter` (Firefox com a flag desligada, WebViews
+   antigas) o cartão ficaria translúcido SEM o desfoque — ou seja, texto sobre
+   a varredura crua. Aí ele vira sólido. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .academia-vidro {
+    background-color: hsl(var(--card));
+  }
+  .dark .academia-vidro {
+    background-color: hsl(var(--card));
+  }
+}
+
+/* Quem pede menos transparência no sistema (acessibilidade, e não gosto)
+   recebe o cartão sólido. O brilho fica: ele é cor, não transparência. */
+@media (prefers-reduced-transparency: reduce) {
+  .academia-vidro {
+    background-color: hsl(var(--card));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .dark .academia-vidro {
+    background-color: hsl(var(--card));
+  }
+}
+
+/* Maestro module unlock animations */
+@keyframes lock-break {
+  0% { transform: rotate(0deg); opacity: 1; }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-8deg); opacity: 0.6; }
+  80% { transform: rotate(4deg); opacity: 0.3; }
+  100% { transform: rotate(0deg) scale(0.8); opacity: 0; }
+}
+.animate-lock-break {
+  animation: lock-break 0.6s ease-out forwards;
+}
+
+@keyframes card-glow {
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+  30% { box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.3); }
+  70% { box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.2); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+}
+.animate-card-glow {
+  animation: card-glow 3s ease-out;
+}
+
+@keyframes maestro-flash {
+  0% { box-shadow: 0 0 0 3px hsl(var(--primary) / 0.6), 0 0 40px 8px hsl(var(--primary) / 0.25); }
+  12% { box-shadow: 0 0 0 4px hsl(var(--primary) / 0.45), 0 0 48px 12px hsl(var(--primary) / 0.2); }
+  25% { box-shadow: 0 0 0 2px hsl(var(--primary) / 0.55), 0 0 28px 4px hsl(var(--primary) / 0.15); }
+  40% { box-shadow: 0 0 0 4px hsl(var(--primary) / 0.4), 0 0 44px 10px hsl(var(--primary) / 0.18); }
+  55% { box-shadow: 0 0 0 2px hsl(var(--primary) / 0.35), 0 0 24px 4px hsl(var(--primary) / 0.1); }
+  70% { box-shadow: 0 0 0 3px hsl(var(--primary) / 0.25), 0 0 32px 6px hsl(var(--primary) / 0.08); }
+  85% { box-shadow: 0 0 0 2px hsl(var(--primary) / 0.12), 0 0 16px 2px hsl(var(--primary) / 0.04); }
+  100% { box-shadow: 0 0 0 2px hsl(var(--primary) / 0), 0 0 0 0 hsl(var(--primary) / 0); }
+}
+.maestro-flash {
+  animation: maestro-flash 5s ease-in-out;
+  border-radius: 1rem;
+}
+
+/* Pipeline kanban — visible horizontal scrollbar (proxy above cards) */
+.pipeline-scrollbar {
+  scrollbar-color: #93000E hsl(var(--muted) / 0.7);
+  scrollbar-width: auto;
+}
+.pipeline-scrollbar::-webkit-scrollbar {
+  height: 24px;
+}
+.pipeline-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted) / 0.8);
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--border));
+}
+.pipeline-scrollbar::-webkit-scrollbar-thumb {
+  background: #93000E;
+  border-radius: 9999px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  min-width: 120px;
+}
+.pipeline-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #7a000b;
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+/* Hide native scrollbar (used on the actual kanban row; proxy above handles UX) */
+.pipeline-scrollbar-hidden {
+  scrollbar-width: none;
+}
+.pipeline-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide native scrollbar em qualquer região com scroll horizontal por swipe
+   (navs mobile). Genérico — não é específico de produto. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thin neutral scrollbar — Maestro side nav. Matches Firefox's default thin look on Chromium. */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* ============================================================================
+   BRL Match — Barra de busca (MatchSearchBar)
+   ============================================================================
+   Borda navy 2px com box-shadow pulsando, ícone na esquerda e botão arrow
+   navy à direita. Espelha o mockup MATCH - HOME CLIENTE.html.
+*/
+
+.match-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.match-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 2px solid var(--match-navy, #183870);
+  border-radius: 14px;
+  padding: 8px 10px 8px 18px;
+  /* min() evita que o min-width estoure viewports estreitas (iPhone ~393px)
+     independente do valor que o caller passar em --match-search-min. */
+  min-width: min(var(--match-search-min, 420px), 100%);
+  color: var(--match-grey-medium, #686868);
+  font-size: 14px;
+  cursor: text;
+  box-shadow: 0 0 0 3px rgba(24, 56, 112, 0.10);
+  animation: match-search-pulse 2.6s ease-in-out infinite;
+  transition: border-color 0.15s ease;
+}
+
+.match-search:hover {
+  border-color: var(--match-navy-light, #2a5197);
+}
+
+.match-search:focus-within {
+  border-color: var(--match-navy, #183870);
+  box-shadow: 0 0 0 4px rgba(24, 56, 112, 0.18);
+  animation: none;
+}
+
+@keyframes match-search-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(24, 56, 112, 0.10);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(24, 56, 112, 0.045);
+  }
+}
+
+.match-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  color: var(--match-shadow, #2b2b2b);
+}
+
+.match-search-input::placeholder {
+  color: var(--match-grey-medium, #686868);
+  opacity: 1;
+}
+
+.match-search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.match-search-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--match-navy, #183870);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.match-search-go:hover {
+  background: #122c5a;
+  transform: translateX(2px);
+}
+
+.match-search-go:active {
+  transform: translateX(0);
+}
+
+@media (max-width: 900px) {
+  .match-search-wrap {
+    width: 100%;
+  }
+  .match-search {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+/* BRL Hub — paleta oficial Pineapple Yellow + Shadow Grey.
+   Os tokens são compartilhados entre o shell do hub (.brl-shell) e o chrome de
+   produto do staff (.brl-chrome) para que a topbar BRL renderize com as cores
+   certas também por cima dos portais de produto. */
+.brl-shell,
+.brl-chrome {
+  /* Paleta dark do CORE trazida para o Hub (near-black + Pineapple Yellow vivo).
+     Espelha .core-theme.dark do produto CORE. */
+  --brl-rail-bg: #141414;
+  --brl-sidebar-bg: #0F0F0F;
+  --brl-content-bg: #141414;
+  --brl-surface: #1C1C1C;
+  --brl-surface-2: #242424;
+  --brl-border: #2E2E2E;
+  --brl-border-2: #383838;
+  --brl-yellow: #FFD633;
+  --brl-text-1: #FAFAFA;
+  --brl-text-2: #B3B3B3;
+  --brl-text-3: #666666;
+  --brl-product-vanguard: #93000E;
+  --brl-product-maestro: #E63534;
+  --brl-product-core: #E6BE29;
+}
+
+/* O zoom/dark só no shell do hub — não afeta os portais de produto. */
+.brl-shell {
+  color-scheme: dark;
+  /* Fonte Sora — mesma identidade tipográfica do produto CORE. */
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  /* Zoom-in leve: Tailwind usa rem; aumentar a base aqui escala texto,
+     paddings, alturas e gaps de todo o shell proporcionalmente. Default
+     do browser é 16px → 17.5px = ~9% maior. */
+  font-size: 17.5px;
+}
+
+/* Gaveta (Sheet) do Hub — paleta CORE só aqui.
+   O painel AdminCarteiraClientePanel é hardcoded p/ tema CLARO
+   (text-[#1a1a1a]/[#686868] + vermelho Vanguard [#93000E]) e renderiza num
+   portal Radix, fora do .core-theme do Hub. Marcamos o SheetContent do Hub com
+   `core-theme dark hub-drawer`: a classe de tema resolve os tokens (bg/muted/
+   destructive); estas regras reescrevem os hex hardcoded p/ a paleta CORE. O
+   seletor por substring de classe pega também as variantes (data-[state=active]:…).
+   O MESMO painel no Vanguard NÃO tem .hub-drawer, então fica intocado. */
+.hub-drawer [class*="text-[#1a1a1a]"] { color: #FAFAFA !important; }
+.hub-drawer [class*="text-[#686868]"] { color: #B3B3B3 !important; }
+.hub-drawer [class*="text-[#93000E]"] { color: #FFD633 !important; }
+.hub-drawer [class*="border-[#93000E]"] { border-color: #FFD633 !important; }
+.hub-drawer [class*="bg-[#93000E]"] { background-color: rgba(255, 214, 51, 0.7) !important; }
+
+/* StaffShell — área de conteúdo abaixo da topbar de produto do staff.
+   `transform` cria um containing block para a sidebar fixa (shadcn,
+   position:fixed/inset-y-0/h-svh) ancorar ABAIXO da topbar, sem cobri-la.
+   Modais Radix usam portal no <body>, então não são capturados pelo transform. */
+.brl-staff-frame {
+  transform: translateZ(0);
+}
+/* Reescopa utilidades de altura de VIEWPORT para a área de conteúdo (frame),
+   evitando overflow de 56px e sidebar/rodapé cortados sob a topbar. */
+.brl-staff-frame .h-svh,
+.brl-staff-frame .min-h-svh,
+.brl-staff-frame .h-dvh,
+.brl-staff-frame .min-h-dvh,
+.brl-staff-frame .h-screen,
+.brl-staff-frame .min-h-screen {
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+/* ==========================================
+   ACADEMIA DO GESTOR Theme — Scoped to .academia-theme
+
+   Marca própria: verde #233f26, com os cinzas #686868 e #2b2b2b.
+
+   Este é o ponto ÚNICO de cor da Academia. Nenhum componente dela tem hex
+   fixo — as telas usam `brl-primary`, `primary` e os neutros —, então trocar
+   os valores daqui rebranda o produto inteiro.
+
+   Os tokens neutros (background, card, border, radius...) NÃO são
+   redeclarados: herdam de :root/.dark. Duplicá-los criaria divergência
+   silenciosa quando o design system global mudasse.
+
+   Duas exceções, ambas porque a cor é DA MARCA e não do design system:
+
+   - `--muted-foreground` vai a 41%, o #686868 exato do logo. O global é 45%;
+     a diferença é pequena, mas aqui o valor tem dono.
+   - O cinza escuro #2b2b2b NÃO aparece abaixo porque já é o `--foreground`
+     global (`0 0% 17%`). A marca e o design system coincidem nesse ponto.
+   ========================================== */
+.academia-theme {
+  --primary: 126 29% 19%;            /* #233f26 */
+  --primary-foreground: 0 0% 100%;
+  --ring: 126 29% 19%;
+  --sidebar-primary: 126 29% 19%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-ring: 126 29% 19%;
+  --brl-primary: 126 29% 19%;        /* #233f26 */
+  --brl-primary-hover: 126 29% 14%;
+  --muted-foreground: 0 0% 41%;      /* #686868 */
+
+  /* Faixa: fundo dos cabeçalhos da jornada do aluno. Token PRÓPRIO, e não
+     `--brl-primary`, porque no escuro aquele clareia para 42% — texto pequeno
+     branco em cima disso fica em ~3,4:1, que reprova. Como faixa é SUPERFÍCIE
+     e não acento, ela continua escura nos dois temas. */
+  --brl-band: 126 29% 19%;
+  --brl-band-foreground: 0 0% 100%;
+
+  /* Varredura de fundo (`.academia-aurora`). Token próprio pelo mesmo motivo da
+     faixa: se herdasse `--brl-primary`, no escuro subiria para 42% e o fundo
+     ficaria forte demais justamente onde ele deve sumir. Aqui no claro é um
+     verde mais VIVO que o da marca — a 19% de luminosidade, diluído em pouca
+     opacidade, o #233f26 vira cinza sujo em vez de verde.
+
+     Desceu 34% → 27% → 22% → 18%, com as opacidades subindo 14% → 20% → 30%
+     → 42%. Nos três primeiros degraus a varredura continuava indistinguível
+     do branco; agora o pico fica em ~0,41 de luminância, ou seja, verde
+     visível de verdade e não branco esverdeado.
+
+     Duas consequências que vêm no pacote, não são opcionais:
+
+     - O texto DIRETO sobre a varredura (subtítulo e contagem do módulo, na
+       trilha) usa `foreground` cheio, não `muted-foreground` nem opacidade:
+       sobre o pico, `foreground/80` já cai para ~4,2:1.
+     - Os cartões da Academia sobem de `bg-card/70` para `/85`. A 70% o pico
+       atravessava o cartão e o `muted-foreground` de dentro caía para ~4,4:1
+       — o fundo passou a ser forte o bastante para importar através do vidro. */
+  --academia-aurora: 126 45% 18%;
+
+  /* A cor da VARREDURA do fundo (`.academia-aurora`), separada da variável
+     acima apesar do nome parecido — e a separação é o ponto.
+
+     `--academia-aurora` continua alimentando os `.academia-vidro`: são seis
+     usos, nos degradês e nas sombras dos cartões, e o contraste deles já está
+     calibrado contra esse verde. Trocar a variável mexeria nos cartões junto,
+     que não é o que se pediu.
+
+     `0 0% 72%` saiu de medição, não de gosto. Composto sobre o branco da
+     página, com os mesmos alfas de 0,12 a 0,42 que a varredura já usava, o
+     verde ia de rgb(219,225,219) a rgb(158,175,160) — o ponto mais escuro dele
+     é um verde médio, não claro. Este cinza vai de rgb(244,244,244) a
+     rgb(224,224,224): fica visível como textura e some como cor. */
+  --academia-varredura: 0 0% 72%;
+
+  --academia-verde-claro: 126 44% 90%;
+  --academia-verde-claro-borda: 126 30% 68%;
+  --academia-verde-claro-texto: 126 35% 15%;
+}
+
+/* No escuro o verde da marca (19% de luminosidade) praticamente some contra o
+   fundo: vira um borrão preto em barra de progresso e botão. Mesmo tom, mais
+   claro — é o que o tema anterior já fazia com o vermelho (29% → 38%). */
+.academia-theme.dark,
+.dark .academia-theme {
+  --primary: 126 29% 42%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 126 29% 42%;
+  --sidebar-primary: 126 29% 42%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-ring: 126 29% 42%;
+  --brl-primary: 126 29% 42%;
+  --brl-primary-hover: 126 29% 36%;
+  --muted-foreground: 0 0% 65%;      /* o #686868 sumiria no escuro */
+  /* Um passo acima do claro: contra um fundo quase preto, o verde a 19% quase
+     não se separa da página. */
+  --brl-band: 126 29% 24%;
+  --brl-band-foreground: 0 0% 100%;
+
+  /* No escuro a varredura precisa ser mais clara para EXISTIR (verde escuro
+     sobre fundo quase preto não aparece). Recua de 48% para 40% porque as
+     opacidades da classe subiram (agora até 42%): mantendo 48% o fundo escuro
+     viraria um lençol verde. */
+  --academia-aurora: 126 38% 26%;
+  /* No escuro a varredura precisa CLAREAR o fundo, não escurecer — por isso um
+     cinza alto. Hoje este bloco não é alcançável na Academia (só CoreLayout e
+     HubShell põem `dark` no <html>, e ambos removem no unmount), mas deixar a
+     variável só no claro seria uma armadilha para o dia em que for. */
+  --academia-varredura: 0 0% 45%;
+
+  --academia-verde-claro: 126 26% 20%;
+  --academia-verde-claro-borda: 126 26% 38%;
+  --academia-verde-claro-texto: 126 40% 78%;
+}
+
+/* ===========================================================================
+   Checkout público — tema próprio, escopado em .brl-checkout
+   ---------------------------------------------------------------------------
+   A página de venda não segue o tema do app: ela é sempre CLARA (é a mesma
+   escolha da Eduzz e da maioria dos checkouts brasileiros — fundo claro reduz
+   atrito e não depende da preferência de tema de quem chegou de um anúncio).
+   Por isso as cores aqui são literais, e não tokens do shadcn: o dark mode do
+   app não pode inverter uma página de pagamento.
+
+   PRIMÁRIA: amarelo abacaxi #FFCD01.
+   Contraste importa mais do que gosto aqui: branco sobre #FFCD01 dá ~1.7:1 e
+   reprova em qualquer critério de acessibilidade, então o botão principal usa
+   TINTA ESCURA sobre o amarelo (~11:1). E como o amarelo puro também é
+   ilegível como texto sobre branco, links e rótulos de destaque usam
+   #8A6D00 — o mesmo amarelo escurecido até passar em AA (~4.9:1).
+   =========================================================================== */
+.brl-checkout {
+  --chk-primary: #FFCD01;
+  --chk-primary-hover: #EFBF00;
+  --chk-ink-on-primary: #1A1A1A;
+  --chk-accent: #8A6D00;
+  --chk-heading: #37474F;
+  --chk-text: rgba(0, 0, 0, 0.85);
+  --chk-muted: rgba(0, 0, 0, 0.45);
+  --chk-border: #ECEFF1;
+  --chk-border-input: #BFBFBF;
+  --chk-surface: #FFFFFF;
+  --chk-fill: #ECEFF1;
+  --chk-page: #FFFFFF;
+  --chk-danger: #C0392B;
+  --chk-success: #4CAF50;
+
+  background: var(--chk-page);
+  color: var(--chk-text);
+  color-scheme: light;
+  font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+}
+
+.brl-checkout .chk-card {
+  background: var(--chk-surface);
+  border: 1px solid var(--chk-border);
+  border-radius: 4px;
+}
+
+/* Faixa da marca no topo do cartão — é onde o amarelo aparece sem competir
+   com a leitura do conteúdo. */
+.brl-checkout .chk-card--primary {
+  border-top: 4px solid var(--chk-primary);
+}
+
+.brl-checkout .chk-label {
+  display: block;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--chk-text);
+  margin-bottom: 4px;
+}
+
+.brl-checkout .chk-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+  color: var(--chk-text);
+  background: var(--chk-surface);
+  border: 1px solid var(--chk-border-input);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.brl-checkout textarea.chk-input {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+.brl-checkout .chk-input::placeholder { color: #9AA1AC; }
+.brl-checkout .chk-input:focus {
+  border-color: var(--chk-primary);
+  /* Anel amarelo é suficiente como indicação de foco porque a borda também
+     muda — não depende só de cor. */
+  box-shadow: 0 0 0 3px rgba(255, 205, 1, .35);
+}
+.brl-checkout .chk-input[aria-invalid="true"] { border-color: var(--chk-danger); }
+
+.brl-checkout .chk-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--chk-heading);
+}
+
+.brl-checkout .chk-divider {
+  height: 1px;
+  background: var(--chk-border);
+  border: 0;
+}
+
+.brl-checkout .chk-fill {
+  background: var(--chk-fill);
+  border-radius: 4px;
+}
+
+/* Botão de meio de pagamento */
+.brl-checkout .chk-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 53px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--chk-text);
+  background: var(--chk-surface);
+  border: 1px solid var(--chk-border-input);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.brl-checkout .chk-method:hover { border-color: #C3C8D0; }
+.brl-checkout .chk-method[data-active="true"] {
+  border-color: var(--chk-primary);
+  background: rgba(255, 205, 1, .12);
+  box-shadow: inset 0 0 0 1px var(--chk-primary);
+  font-weight: 700;
+}
+
+/* CTA — tinta escura sobre o amarelo, pelo contraste. */
+.brl-checkout .chk-cta {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--chk-ink-on-primary);
+  background: var(--chk-primary);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.brl-checkout .chk-cta:hover:not(:disabled) { background: var(--chk-primary-hover); }
+.brl-checkout .chk-cta:active:not(:disabled) { transform: translateY(1px); }
+.brl-checkout .chk-cta:disabled { opacity: .6; cursor: not-allowed; }
+.brl-checkout .chk-cta:focus-visible {
+  outline: 3px solid rgba(255, 205, 1, .5);
+  outline-offset: 2px;
+}
+
+.brl-checkout .chk-link {
+  color: var(--chk-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.brl-checkout .chk-link:hover { text-decoration: underline; }
+
+/* Tabela do resumo — cabeçalho cinza, linhas brancas, como na Eduzz. */
+.brl-checkout .chk-summary {
+  width: 100%;
+  border: 1px solid var(--chk-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.brl-checkout .chk-summary-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--chk-fill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chk-heading);
+}
+.brl-checkout .chk-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--chk-border);
+}
+.brl-checkout .chk-summary-total {
+  font-weight: 700;
+  background: var(--chk-fill);
+}
+
+/* ── Aba Eventos: a MESMA linguagem visual do checkout, aplicada ao admin ──
+   Quem cria o evento vê os mesmos cartões, bordas e amarelo que o comprador
+   vai ver — o formulário é literalmente um espelho da página de venda.
+   Classes extras que só o admin usa: */
+
+/* Diálogos Radix portam para o <body>, fora do root .brl-checkout da página —
+   por isso a classe vai no próprio DialogContent, e esta regra troca o fundo
+   cinza de página pelo branco de cartão. */
+.brl-checkout.chk-dialog {
+  background: var(--chk-surface);
+  border-color: var(--chk-border);
+}
+
+.brl-checkout .chk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chk-text);
+  background: var(--chk-surface);
+  border: 1px solid var(--chk-border-input);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.brl-checkout .chk-btn:hover { border-color: #C3C8D0; background: var(--chk-fill); }
+.brl-checkout .chk-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.brl-checkout .chk-btn--sm { height: 28px; padding: 0 10px; font-size: 12px; }
+
+.brl-checkout .chk-cta--auto {
+  width: auto;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+.brl-checkout .chk-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  background: var(--chk-fill);
+  color: var(--chk-muted);
+}
+
+/* ── Elementos da réplica fiel do layout de checkout ─────────────────────── */
+
+/* Cartão com sombra suave (o chk-card base é só borda). */
+/* Sem sombra no cartão: o original usa só a borda. */
+
+/* Faixa do timer de reserva, no topo do cartão. */
+.brl-checkout .chk-timer {
+  background: var(--chk-fill);
+  border-radius: 6px;
+  text-align: center;
+  padding: 10px 12px;
+}
+.brl-checkout .chk-timer-count {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--chk-accent);
+  font-variant-numeric: tabular-nums;
+}
+.brl-checkout .chk-timer-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--chk-muted);
+}
+
+/* O número grande do preço — verde, como todo "de/por" de checkout BR. */
+.brl-checkout .chk-price-big {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chk-success);
+}
+
+/* Input com ícone à esquerda (número do cartão). */
+.brl-checkout .chk-input-icon { position: relative; }
+.brl-checkout .chk-input-icon > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: #9AA1AC;
+  pointer-events: none;
+}
+.brl-checkout .chk-input-icon > .chk-input { padding-left: 38px; }
+
+/* Selos redondos do rodapé. */
+.brl-checkout .chk-seal { display: flex; align-items: center; gap: 8px; }
+.brl-checkout .chk-seal-circle {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #E4E7EB;
+  color: var(--chk-muted);
+}
+.brl-checkout .chk-seal-text {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--chk-muted);
+}
+
+/* Pill estática do país (só operamos BR — sem dropdown de mentira). */
+.brl-checkout .chk-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--chk-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--chk-muted);
+}
+
+/* O sol da aula atual — a luz gira, a caixa não.
+   A primeira versão animava `rotate` no elemento, e os dois defeitos vinham
+   daí: como o elemento é um retângulo, girá-lo faz as QUINAS varrerem a tela,
+   e o que se vê é um retângulo rodando em vez de um brilho contornando o
+   vídeo. Aqui a caixa fica parada, com o mesmo raio de borda da miniatura, e
+   só o ÂNGULO do gradiente cônico anda — a luz corre pela borda e a silhueta
+   nunca muda.
+   Sendo animação de CSS, ela pinta no primeiro quadro em que o elemento
+   existe; a de JS dependia de quando o componente montava, e por isso só
+   pegava depois de fechar e abrir o painel. */
+@property --brl-sol-angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes brl-sol-girar {
+  to {
+    --brl-sol-angulo: 360deg;
+  }
+}
+
+@keyframes brl-sol-pulsar {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* O gradiente é um FACHO, não uma volta inteira de verdes parecidos: um ponto
+   claro que some no verde escuro. Espalhar o brilho pelos 360° dá um anel de
+   luminância quase constante — ele gira, mas ninguém vê girar, que foi
+   exatamente o que aconteceu na primeira tentativa. */
+.academia-sol {
+  background: conic-gradient(
+    from var(--brl-sol-angulo),
+    #233f26 0deg,
+    #46914d 30deg,
+    #8fd39a 62deg,
+    #eafff0 80deg,
+    #8fd39a 98deg,
+    #46914d 130deg,
+    #233f26 185deg,
+    #233f26 360deg
+  );
+  animation: brl-sol-girar 4s linear infinite;
+}
+
+.academia-sol-halo {
+  animation: brl-sol-pulsar 2.6s ease-in-out infinite;
+}
+
+/* Quem pediu menos movimento continua vendo QUAL é a aula da vez — o brilho
+   fica, parado. Tirar o destaque junto com a animação puniria o ajuste. */
+@media (prefers-reduced-motion: reduce) {
+  .academia-sol,
+  .academia-sol-halo {
+    animation: none;
+  }
+  .academia-sol-halo {
+    opacity: 0.5;
+  }
+}
+
+/* A travessia das folhas — os quadros saem da thread principal.
+   ==========================================================================
+
+   Estas keyframes existem porque a versão anterior animava as cinco folhas
+   pelo framer, e o framer anima na THREAD PRINCIPAL: ele calcula o valor a
+   cada quadro e escreve `style` no elemento. Isso põe a animação na fila atrás
+   do trabalho do React — e o trabalho do React aqui é justamente trocar de
+   rota e montar o player de vídeo, que roda no meio da travessia.
+
+   Animação de CSS em `transform` o Chrome entrega ao compositor, que é outra
+   thread. A partir daí a thread principal pode travar à vontade que as folhas
+   continuam andando. É a diferença entre "fica fluido num PC rápido" e "fica
+   fluido em qualquer PC".
+
+   Os três pontos do percurso chegam como custom properties porque cada folha
+   para num lugar diferente (`--folha-repouso`) — e as porcentagens de uma
+   keyframe não aceitam `var()`, então a variação tem que estar no VALOR.
+   Como nenhuma dessas variáveis é animada, elas são resolvidas uma vez, no
+   começo da animação, e não impedem a composição.
+
+   A ordem `translateX(...) rotate(...)` é a mesma que o framer escrevia. Ela
+   importa: invertida, a folha giraria em torno de outro ponto e a inclinação
+   de 8° deixaria de fechar nas bordas. */
+@keyframes academia-folha-entra {
+  from {
+    transform: translateX(var(--folha-de)) rotate(var(--folha-giro));
+  }
+  to {
+    transform: translateX(var(--folha-repouso)) rotate(var(--folha-giro));
+  }
+}
+
+@keyframes academia-folha-sai {
+  from {
+    transform: translateX(var(--folha-repouso)) rotate(var(--folha-giro));
+  }
+  to {
+    transform: translateX(var(--folha-ate)) rotate(var(--folha-giro));
+  }
+}
+
+.talentos-theme {
+  font-family: "Plus Jakarta Sans", "Sora", system-ui, -apple-system, sans-serif;
+
+  --tal-canvas: #f3f3f1;
+  --tal-card: #ffffff;
+  --tal-dark: #0d0d0d;
+  --tal-ink: #111111;
+  --tal-ink-2: #767676;
+  --tal-warm: #d99b38;
+  --tal-slate: #4b748a;
+  --tal-alert: #e84e1b;
+  --tal-hairline: rgba(0, 0, 0, 0.12);
+  --tal-pill-line: rgba(0, 0, 0, 0.15);
+  --tal-hairline-dark: rgba(255, 255, 255, 0.14);
+  --tal-radius-card: 26px;
+  --tal-radius-inner: 16px;
+  --tal-pad-card: 22px;
+
+  --background: 60 8% 95%;
+  --foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 7%;
+  --primary: 0 0% 5%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 60 8% 92%;
+  --secondary-foreground: 0 0% 7%;
+  --muted: 60 8% 93%;
+  --muted-foreground: 0 0% 46%;
+  --accent: 37 68% 94%;
+  --accent-foreground: 0 0% 7%;
+  --destructive: 15 82% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 60 5% 89%;
+  --input: 60 5% 89%;
+  --ring: 37 68% 54%;
+  --radius: 1rem;
+  --sidebar-background: 0 0% 5%;
+  --sidebar-foreground: 0 0% 72%;
+  --sidebar-primary: 37 68% 54%;
+  --sidebar-primary-foreground: 0 0% 5%;
+  --sidebar-accent: 0 0% 12%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-ring: 37 68% 54%;
+}
+
+.tal-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tal-score {
+  font-size: clamp(2.75rem, 2rem + 3.4vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.tal-page-title {
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tal-kpi {
+  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tal-kpi-fracao {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tal-card-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.tal-micro {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.tal-brilho-quente {
+  background:
+    radial-gradient(60% 60% at 22% 30%, rgba(217, 155, 56, 0.28), transparent 70%),
+    radial-gradient(55% 55% at 78% 72%, rgba(75, 116, 138, 0.18), transparent 72%);
+}
+
+.tal-gradiente-destaque {
+  background:
+    radial-gradient(90% 120% at 12% 8%, rgba(217, 155, 56, 0.95), transparent 62%),
+    linear-gradient(135deg, #8a6134 0%, #5c5f61 52%, #3f5d6e 100%);
+}
+
+.tal-gradiente-frio {
+  background: linear-gradient(135deg, #4b748a 0%, #2f4a59 100%);
+}
+
+.tal-painel-escuro {
+  background: var(--tal-dark);
+  border-top-left-radius: 34px;
+  border-top-right-radius: 34px;
+}
+
+.tal-rolagem-horizontal {
+  scrollbar-width: none;
+}
+.tal-rolagem-horizontal::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,33 @@
+import { RotateCcw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useSalusRole } from '@/hooks/salus/useSalusRole';
+
+/** Pulso equivalent of the Maestro AdminRedoButton.
+ *
+ * Pulso admins always see "Refazer (admin)". Students see "Refazer" while
+ * `retriesLeft > 0` — the cap is enforced by useSalusActivitySubmission. */
+export function AdminRedoButton({
+  onRedo,
+  disabled,
+  label,
+  retriesLeft = 0,
+}: {
+  onRedo: () => void;
+  disabled?: boolean;
+  label?: string;
+  retriesLeft?: number;
+}) {
+  const { isSalusAdmin } = useSalusRole();
+  const studentCanRetry = !isSalusAdmin && retriesLeft > 0;
+  if (!isSalusAdmin && !studentCanRetry) return null;
+
+  const buttonLabel = label ?? (isSalusAdmin ? 'Refazer (admin)' : 'Refazer');
+  return (
+    <div className="flex justify-end">
+      <Button variant="outline" size="sm" onClick={onRedo} disabled={disabled} className="gap-2">
+        <RotateCcw className="w-3.5 h-3.5" />
+        {buttonLabel}
+      </Button>
+    </div>
+  );
+}

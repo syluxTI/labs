@@ -1,0 +1,56 @@
+# Verificação (lint + testes + build). NÃO faz deploy do front.
+#
+# O deploy de produção é da própria integração Git do Netlify, que builda
+# direto do repo com o `netlify.toml` da raiz. O job `deploy` que existia aqui
+# baixava o artifact `dist` e publicava com production-deploy: true — nunca
+# rodava (dependia de `test`, que caía no upload do artifact) e, se rodasse,
+# seria um segundo deploy de produção concorrendo com o do Netlify.
+#
+# Motivo de ter saído: a cota de armazenamento de artifacts do Actions vive
+# estourada (é por conta/org, não por repo — este repo guarda zero artifacts),
+# então `upload-artifact` do dist falhava e derrubava o CI inteiro em todo push
+# na main. Sem o artifact, o `download-artifact` do deploy também não teria
+# como funcionar. Se um dia o deploy voltar pra cá, builde no próprio job em
+# vez de trafegar `dist` por artifact — e desligue a integração Git do Netlify
+# antes, pra não publicar duas vezes.
+name: CI/CD
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run test:coverage
+
+      # Relatório de cobertura é informativo: se o armazenamento de artifacts
+      # do Actions estourar a cota, não derruba o CI (continue-on-error).
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      # O build fica como verificação: quebrou o build, quebrou o CI. O `dist`
+      # não vira artifact — quem publica é o Netlify, que builda do próprio Git.
+      - run: npm run build
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"

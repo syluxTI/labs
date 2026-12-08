@@ -1,0 +1,76 @@
+name: Deploy Supabase (migrations + edge functions)
+
+# Auto-syncs Supabase prod with main. Applies any pending migrations and
+# deploys only the edge functions whose files actually changed in the merge
+# — no more "I forgot to deploy" or "I forgot to push migrations" cycles.
+#
+# Required GitHub repo secrets:
+#   SUPABASE_ACCESS_TOKEN  — Personal Access Token (sbp_…) from
+#                            supabase.com/dashboard/account/tokens
+#   SUPABASE_DB_PASSWORD   — Postgres password from Project Settings → Database
+
+on:
+  push:
+    branches: [main]
+
+env:
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+  SUPABASE_PROJECT_REF: blrufsaciiefiujeeifn
+
+jobs:
+  # The migrations step is currently disabled because of supabase integration
+  # migrations:
+  #   name: Apply pending migrations
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: supabase/setup-cli@v1
+  #       with:
+  #         version: latest
+  #     - name: supabase db push
+  #       run: supabase db push --linked --project-ref "$SUPABASE_PROJECT_REF"
+
+  edge-functions:
+    name: Deploy changed edge functions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # fetch enough history to diff this push's range
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Identify changed function directories
+        id: changed
+        run: |
+          # github.event.before is the SHA of main before this push.
+          # On the very first push to a branch it's all-zeros; fall back to
+          # diffing against HEAD~1 in that case.
+          base="${{ github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            base="HEAD~1"
+          fi
+          changed=$(git diff --name-only "$base" "${{ github.sha }}" -- 'supabase/functions/' \
+            | awk -F/ 'NF >= 4 && $3 != "_shared" {print $3}' \
+            | sort -u)
+          echo "Changed functions:"
+          echo "${changed:-<none>}"
+          {
+            echo "list<<__EOF__"
+            echo "$changed"
+            echo "__EOF__"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Deploy each changed function
+        if: steps.changed.outputs.list != ''
+        run: |
+          while IFS= read -r fn; do
+            [ -z "$fn" ] && continue
+            echo "::group::Deploying $fn"
+            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_REF"
+            echo "::endgroup::"
+          done <<< "${{ steps.changed.outputs.list }}"

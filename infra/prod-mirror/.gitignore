@@ -1,0 +1,11 @@
+# Credenciais e dados da produção — NUNCA versionar (contêm dados pessoais).
+.env
+dumps/
+storage-cache/
+storage-failures.json
+# Gerados pelo mirror.sh / CLI
+supabase/config.toml
+supabase/.temp/
+supabase/.branches/
+supabase/snippets/
+.prod-link/

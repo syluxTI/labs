@@ -1,0 +1,59 @@
+# Espelho da produção — stack Supabase separado do stack de dev.
+#
+# NÃO edite supabase/config.toml: ele é gerado por `mirror.sh up` a partir
+# deste arquivo + as entradas [functions.*] do supabase/config.toml do repo
+# (para as edge functions do espelho terem o mesmo verify_jwt da produção).
+#
+# Portas na faixa 554xx para rodar junto com o stack de dev (543xx).
+
+project_id = "brllabs-prod-mirror"
+
+[api]
+port = 55421
+schemas = ["public", "shared", "maestro", "core", "leads", "match", "atlas", "salus", "vanguard", "academia"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+port = 55422
+shadow_port = 55420
+# Substituído por `mirror.sh up` pela versão maior da produção (dumps/latest/versions.env).
+major_version = 17
+
+[db.migrations]
+# O banco vem do dump da produção, não das migrations do repo.
+enabled = false
+
+[db.seed]
+enabled = false
+
+[studio]
+port = 55423
+
+[inbucket]
+# E-mails do Auth do espelho (recuperação de senha etc.) caem aqui, nunca saem.
+port = 55424
+
+[analytics]
+enabled = false
+
+[edge_runtime]
+inspector_port = 8183
+
+[auth]
+site_url = "http://localhost:8081"
+additional_redirect_urls = [
+  "http://localhost:8081",
+  "http://localhost:8081/**",
+  "http://127.0.0.1:8081",
+  "http://127.0.0.1:8081/**",
+]
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+[auth.email]
+enable_confirmations = false
+otp_expiry = 3600
+max_frequency = "10s"
